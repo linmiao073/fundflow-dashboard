@@ -85,7 +85,7 @@
   // 旧口径候选表
   let h='<thead><tr><th>技能</th><th>代表板块</th><th>5日</th><th>今日</th><th>连流入</th></tr></thead><tbody>';
   (D.flowCandidates||[]).forEach(c=>{
-    h+=`<tr><td>${esc((c.line||'').split(' / ')[0])}</td><td style="text-align:left;color:#9fb0c9">${esc(c.rep||'')}</td>
+    h+=`<tr><td>${esc((c.line||'').split(' / ')[0])}</td><td style="text-align:left;color:var(--dim)">${esc(c.rep||'')}</td>
       <td class="${cls(c.d5)}">${fmt(c.d5)}</td><td class="${cls(c.today)}">${fmt(c.today)}</td><td>${c.streak}天</td></tr>`;
   });
   $('fcTable').innerHTML=h+'</tbody>';

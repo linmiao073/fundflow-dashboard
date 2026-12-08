@@ -10,6 +10,8 @@
 - `qushi.html` 趋势波段：**主线监控（题材口径 × 行业资金印证）**、今日与12日板块资金榜、行业资金候选（旧口径）、已退潮板块
 - `guojia.html` 国家队/ETF：ETF 净申购四个选项卡（全A / 宽基 / 行业 / 黄金）、沪深300ETF 二级市场主力净流入、每支 ETF 缩略图与热力图、监控 ETF 明细、个股 TOP10
 
+顶部右侧「☀️ 浅色 / 🌙 暗色」按钮切换配色，选择存在浏览器 localStorage（`ff-theme`）。
+
 ## 文件
 
 - `index.html` / `huisu.html` / `duanxian.html` / `qushi.html` / `guojia.html` 五个页面

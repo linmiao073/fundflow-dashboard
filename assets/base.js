@@ -2,6 +2,10 @@
 (function () {
   const D = window.DATA || {};
   const $ = id => document.getElementById(id);
+  const html = document.documentElement;
+  const savedTheme = localStorage.getItem('ff-theme');
+  if (savedTheme === 'light' || savedTheme === 'dark') html.dataset.theme = savedTheme;
+  const themeLabel = () => html.dataset.theme === 'light' ? '🌙 暗色' : '☀️ 浅色';
   const fmt = (v, d = 1) => (v == null ? '-' : (v > 0 ? '+' : '') + Number(v).toFixed(d));
   const fmt0 = v => fmt(v, 0);
   const cls = v => (v > 0 ? 'up' : (v < 0 ? 'dn' : ''));
@@ -24,8 +28,17 @@
     document.body.insertAdjacentHTML('afterbegin', '<div class="wrap" id="wrap"></div>');
     const wrap = $('wrap');
     wrap.insertAdjacentHTML('beforeend', nav(opt.page) +
-      `<header><h1>${esc(opt.title)}<span id="dt"></span></h1><div class="badges" id="badges"></div></header>` +
+      `<header><h1>${esc(opt.title)}<span id="dt"></span></h1>
+        <div class="hd-right"><div class="badges" id="badges"></div>
+          <button class="theme-btn" id="themeBtn" type="button" title="切换暗色/浅色">${themeLabel()}</button></div></header>` +
       '<div id="body"></div><footer id="foot"></footer>');
+    const tb = $('themeBtn');
+    if (tb) tb.onclick = () => {
+      const next = html.dataset.theme === 'light' ? 'dark' : 'light';
+      html.dataset.theme = next;
+      localStorage.setItem('ff-theme', next);
+      tb.textContent = themeLabel();
+    };
     const t = D.today || {};
     const rg = D.regime || {};
     const s = D.sentiment || {};

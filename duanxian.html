@@ -30,7 +30,7 @@
       </div>
       <div class="card">
         <h2>题材主线榜<em>同花顺涨停板块 ・ 涨停家数 / 连板数</em></h2>
-        <div id="thWarn" class="note" style="color:#ffca6b;margin:0 0 8px"></div>
+        <div id="thWarn" class="note" style="color:var(--warn);margin:0 0 8px"></div>
         <div class="th-list" id="themeList"></div>
         <div class="sub">子题材（归入上方主线）</div>
         <div class="chips" id="subThemes"></div>
@@ -179,18 +179,18 @@
   let h='<thead><tr><th>个股</th><th>连板</th><th>封单</th><th>行业</th><th>题材</th></tr></thead><tbody>';
   hi.forEach(x=>{
     const th=(sc[x.code]||{}).themes||[];
-    h+=`<tr><td>${esc(x.name)}<span style="color:#5d6879;font-size:11px"> ${x.code}</span></td>
+    h+=`<tr><td>${esc(x.name)}<span style="color:var(--dim2);font-size:11px"> ${x.code}</span></td>
       <td class="up" style="font-weight:600">${x.lbc}</td>
       <td>${x.fund?(x.fund/1e8).toFixed(2)+'亿':'-'}</td>
-      <td style="color:#8a95a8;font-size:11px">${esc(x.board||'')}</td>
-      <td style="color:#9fb0c9;font-size:11px">${esc(th.slice(0,2).join(' / '))}</td></tr>`;
+      <td style="color:var(--dim);font-size:11px">${esc(x.board||'')}</td>
+      <td style="color:var(--dim);font-size:11px">${esc(th.slice(0,2).join(' / '))}</td></tr>`;
   });
-  $('highTable').innerHTML = hi.length ? h+'</tbody>' : '<tbody><tr><td style="color:#5d6879">无 3 板及以上个股</td></tr></tbody>';
+  $('highTable').innerHTML = hi.length ? h+'</tbody>' : '<tbody><tr><td style="color:var(--dim2)">无 3 板及以上个股</td></tr></tbody>';
 
   // 跌停板块
   const dtb=D.dtBoards||[];
   $('dtBox').innerHTML = dtb.length ? dtb.map(b=>`<div class="xu" style="background:rgba(34,181,115,.06);border-color:rgba(34,181,115,.22)">
-      <b style="color:#7fdcb0">${esc(b.name)}</b><span style="color:#8a95a8">跌停 ${b.n} 家 ・ ${esc((b.stocks||[]).map(s2=>s2.name).join('、'))}</span></div>`).join('')
+      <b style="color:var(--ok)">${esc(b.name)}</b><span style="color:var(--dim)">跌停 ${b.n} 家 ・ ${esc((b.stocks||[]).map(s2=>s2.name).join('、'))}</span></div>`).join('')
     : '<div class="note">今日无跌停，无退潮板块。</div>';
 
   const dtc=s.dtCount||0, zbc=s.zbCount||0, ztc=s.ztCount||0;
