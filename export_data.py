@@ -107,6 +107,30 @@ def pack_cum(items):
     return [{"name": n, "v": round(s / 1e8, 1), "days": p} for n, s, p in items]
 
 # 近10日大盘流向明细（全市场 + 每日板块流入/流出前5）+ 近5日板块累计
+def _base_name(n):
+    import re
+    return re.sub(r"[ⅡⅢⅣ]+$", "", n)
+
+def _dedup(items):
+    seen, out = set(), []
+    for n, v in items:
+        b = _base_name(n)
+        if b in seen:
+            continue
+        seen.add(b)
+        out.append((n, v))
+    return out
+
+def _dedup3(items):
+    seen, out = set(), []
+    for n, s, p in items:
+        b = _base_name(n)
+        if b in seen:
+            continue
+        seen.add(b)
+        out.append((n, s, p))
+    return out
+
 hist_dates = dates[-10:]
 hist_days = []
 for d in hist_dates:
@@ -117,8 +141,8 @@ for d in hist_dates:
         "total": round(tv, 1),
         "inCount": sum(1 for n in uni if flow[n].get(d, 0) > 0),
         "outCount": sum(1 for n in uni if flow[n].get(d, 0) < 0),
-        "top": [{"name": n, "v": round(v / 1e8, 1)} for n, v in vals[:5]],
-        "bottom": [{"name": n, "v": round(v / 1e8, 1)} for n, v in vals[-5:][::-1]],
+        "top": [{"name": n, "v": round(v / 1e8, 1)} for n, v in _dedup(vals)[:5]],
+        "bottom": [{"name": n, "v": round(v / 1e8, 1)} for n, v in _dedup(vals[::-1])[:5]],
     })
 
 def cum_pack(n_days):
@@ -128,8 +152,8 @@ def cum_pack(n_days):
         s = sum(flow[n].get(d, 0) for d in ds)
         posd = sum(1 for d in ds if flow[n].get(d, 0) > 0)
         arr.append((n, s, posd))
-    up = sorted(arr, key=lambda x: -x[1])[:12]
-    dn = sorted(arr, key=lambda x: x[1])[:12]
+    up = _dedup3(sorted(arr, key=lambda x: -x[1]))[:12]
+    dn = _dedup3(sorted(arr, key=lambda x: x[1]))[:12]
     return {"days": n_days, "up": pack_cum(up), "down": pack_cum(dn)}
 
 history = {
