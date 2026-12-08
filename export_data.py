@@ -54,6 +54,10 @@ dates = sorted({d for s in flow.values() for d in s})
 today = dates[-1]
 last30 = dates[-30:]
 
+# 情绪数据必须与资金流同日，否则不复用（盘中重跑时资金流仍是上一交易日）
+if sentiment and sentiment.get("date") and str(sentiment["date"]) != today.replace("-", ""):
+    sentiment = None
+
 # 题材数据必须与当日行情同日，否则不复用（避免拿旧题材当今日主线）
 if ths_date and ths_date != today.replace("-", ""):
     ths_stale = True
