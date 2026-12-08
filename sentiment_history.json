@@ -243,13 +243,13 @@
  },
  {
   "date": "20261208",
-  "ztCount": 55,
-  "dtCount": 10,
-  "zbCount": 13,
-  "zbr": 19.1,
-  "maxLbc": 3,
-  "lianban": 9,
-  "phase": "分歧",
-  "score": 58
+  "ztCount": 108,
+  "dtCount": 4,
+  "zbCount": 25,
+  "zbr": 18.8,
+  "maxLbc": 4,
+  "lianban": 13,
+  "phase": "加速",
+  "score": 79
  }
 ]

@@ -367,3 +367,93 @@
 [2026-12-08 10:54:53] push gh-pages: To https://github.com/linmiao073/fundflow-dashboard.git
 [2026-12-08 10:54:53] push gh-pages:    ae8dca1..dbdf20c  main -> gh-pages
 [2026-12-08 10:54:53] === done ===
+[2026-12-08 16:00:04] === start ===
+[2026-12-08 16:00:04] flow: klineHost=https://push2delay.eastmoney.com
+[2026-12-08 16:00:06] flow: clist https://push2delay.eastmoney.com fail: fetch failed
+[2026-12-08 16:00:09] flow: clist https://push2.eastmoney.com fail: fetch failed
+[2026-12-08 16:00:09] flow: cache boards=496
+[2026-12-08 16:00:24] flow: etfs=0
+[2026-12-08 16:00:31] flow: flow ok=496 fail=0
+[2026-12-08 16:00:31] flow: history boards=496 dates=99 today=2026-12-08
+[2026-12-08 16:00:31] flow: DONE
+[2026-12-08 16:00:31] flowCount=496
+[2026-12-08 16:00:31] sent: zt=108 dt=4 zb=25
+[2026-12-08 16:00:36] sent: breadth fail fetch failed
+[2026-12-08 16:00:36] sent: saved C:\Users\game-netease\lobsterai\project\fundflow\sentiment.json
+[2026-12-08 16:00:36] sent: {"zt":108,"dt":4,"zb":25,"zbr":18.8,"max":4,"lb":13,"phase":"鍔犻€?,"score":79}
+[2026-12-08 16:00:41] ths: limit_up_pool skip: status_code=-1
+[2026-12-08 16:00:41] ths: date=20261208 themes=12 xuanxue=3 boardTheme=10 dtBoards=3 shortReason=False
+[2026-12-08 16:00:41] ths: top: 鏈哄櫒浜烘蹇?29娑ㄥ仠/6杩炴澘 4澶?鏉? 鏂拌兘婧愭苯杞?27娑ㄥ仠/4杩炴澘 4澶?鏉? 鍗庝负姒傚康 27娑ㄥ仠/4杩炴澘 7澶?鏉? 浜哄伐鏅鸿兘 20娑ㄥ仠/4杩炴澘 7澶?鏉? 涓€甯︿竴璺?20娑ㄥ仠/4杩炴澘 4澶?鏉? 姣斾簹杩蹇?23娑ㄥ仠/2杩炴澘 2澶?鏉?
+[2026-12-08 16:00:41] ths: 鐜勫: 鍏夋磱鑲′唤(琛屼笟鍘熷洜锛?12鏈?鏃ワ紝鍦ㄧ壒鏂媺鑲′笢澶т細涓婏紝椹柉鍏嬮璁′汉), 瑗勯槼杞存壙(琛屼笟鍘熷洜锛?12鏈?鏃ワ紝鍦ㄧ壒鏂媺鑲′笢澶т細涓婏紝椹柉鍏嬮璁′汉), 鐧炬磱鑲′唤(琛屼笟鍘熷洜锛?鎹柊鍗庣ぞ锛屼腑鍏变腑澶斂娌诲眬12鏈?鏃ュ彫寮€浼氳锛?
+[2026-12-08 16:00:41] strength: ok 20261208 boards 12 groups 9 hy 55 pool 108
+[2026-12-08 16:00:41] strength: -- 鏄庣粏棰樻潗 --
+[2026-12-08 16:00:41] strength:   鍗庝负姒傚康         score100 27娑ㄥ仠  3杩炴澘 7澶?鏉?  榫欏ご 鎹疯崳鎶€鏈?3鏉?tags=2
+[2026-12-08 16:00:41] strength:   浜哄伐鏅鸿兘         score 84 20娑ㄥ仠  3杩炴澘 7澶?鏉?  榫欏ご 鍗庣珛鑲′唤 3鏉?tags=2
+[2026-12-08 16:00:41] strength:   鏈哄櫒浜烘蹇?       score 83 29娑ㄥ仠  4杩炴澘 4澶?鏉?  榫欏ご 鏂板潗鏍?2鏉?tags=4
+[2026-12-08 16:00:41] strength:   鑺墖姒傚康         score 78 22娑ㄥ仠  1杩炴澘 7澶?鏉?  榫欏ご 璇氶偊鑲′唤 1鏉?tags=2
+[2026-12-08 16:00:41] strength:   鏂拌兘婧愭苯杞?       score 77 27娑ㄥ仠  3杩炴澘 4澶?鏉?  榫欏ご 杩滅▼鑲′唤 1鏉?tags=3
+[2026-12-08 16:00:41] strength:   娑堣垂鐢靛瓙姒傚康       score 72 17娑ㄥ仠  2杩炴澘 7澶?鏉?  榫欏ご 鎹疯崳鎶€鏈?3鏉?tags=2
+[2026-12-08 16:00:41] strength:   涓€甯︿竴璺?        score 69 20娑ㄥ仠  2杩炴澘 4澶?鏉?  榫欏ご 闀胯櫣缇庤彵 3鏉?tags=3
+[2026-12-08 16:00:41] strength:   鍟嗕笟鑸ぉ         score 69 18娑ㄥ仠  1杩炴澘 7澶?鏉?  榫欏ご 濂ユ櫘鍏夌數 1鏉?tags=4
+[2026-12-08 16:00:41] strength:   瑗块儴澶у紑鍙?       score 68 16娑ㄥ仠  3杩炴澘 8澶?鏉?  榫欏ご 鑸彂绉戞妧 1鏉?tags=1
+[2026-12-08 16:00:41] strength:   DeepSeek姒傚康   score 67 19娑ㄥ仠  2杩炴澘 3澶?鏉?  榫欏ご 闀胯櫣缇庤彵 3鏉?tags=3
+[2026-12-08 16:00:41] strength: -- 鍚堝苟鍚庝富绾跨粍 --
+[2026-12-08 16:00:41] strength:   鍗庝负姒傚康         score100 38娑ㄥ仠  5杩炴澘 鏈€楂?鏉?榫欏ご 鎹疯崳鎶€鏈?3鏉?瀛?浜哄伐鏅鸿兘,DeepSeek姒傚康
+[2026-12-08 16:00:41] strength:   鏂拌兘婧愭苯杞?       score 64 30娑ㄥ仠  3杩炴澘 鏈€楂?鏉?榫欏ご 杩滅▼鑲′唤 1鏉?瀛?姣斾簹杩蹇?
+[2026-12-08 16:00:41] strength:   鏈哄櫒浜烘蹇?       score 63 29娑ㄥ仠  4杩炴澘 鏈€楂?鏉?榫欏ご 鏂板潗鏍?2鏉?瀛?-
+[2026-12-08 16:00:41] strength:   鑺墖姒傚康         score 60 22娑ㄥ仠  1杩炴澘 鏈€楂?鏉?榫欏ご 璇氶偊鑲′唤 1鏉?瀛?-
+[2026-12-08 16:00:41] strength:   娑堣垂鐢靛瓙姒傚康       score 55 17娑ㄥ仠  2杩炴澘 鏈€楂?鏉?榫欏ご 鎹疯崳鎶€鏈?3鏉?瀛?-
+[2026-12-08 16:00:41] strength:   涓€甯︿竴璺?        score 53 20娑ㄥ仠  2杩炴澘 鏈€楂?鏉?榫欏ご 闀胯櫣缇庤彵 3鏉?瀛?-
+[2026-12-08 16:00:41] strength:   鍟嗕笟鑸ぉ         score 53 18娑ㄥ仠  1杩炴澘 鏈€楂?鏉?榫欏ご 濂ユ櫘鍏夌數 1鏉?瀛?-
+[2026-12-08 16:00:41] strength:   瑗块儴澶у紑鍙?       score 52 16娑ㄥ仠  3杩炴澘 鏈€楂?鏉?榫欏ご 鑸彂绉戞妧 1鏉?瀛?-
+[2026-12-08 16:00:41] strength:   涓撶簿鐗规柊         score 42 18娑ㄥ仠  2杩炴澘 鏈€楂?鏉?榫欏ご 鏂板潗鏍?2鏉?瀛?-
+[2026-12-08 16:00:41] strength: -- 琛屼笟 --
+[2026-12-08 16:00:41] strength:   閫氱敤璁惧       score100 11娑ㄥ仠 榫欏ご 澶忓帵绮惧瘑 2鏉?
+[2026-12-08 16:00:41] strength:   姹借溅闆堕儴       score 82  8娑ㄥ仠 榫欏ご 鏂板潗鏍?2鏉?
+[2026-12-08 16:00:41] strength:   鎴垮湴浜у紑       score 57  7娑ㄥ仠 榫欏ご 鑽ｄ赴鎺ц偂 1鏉?
+[2026-12-08 16:00:41] strength:   鍗婂浣?       score 51  6娑ㄥ仠 榫欏ご 璇氶偊鑲′唤 1鏉?
+[2026-12-08 16:00:41] strength:   涓撶敤璁惧       score 45  5娑ㄥ仠 榫欏ご 鍏扮煶閲嶈 1鏉?
+[2026-12-08 16:00:41] strength:   涓€鑸浂鍞?      score 53  3娑ㄥ仠 榫欏ご 涓ぎ鍟嗗満 2鏉?
+[2026-12-08 16:00:41] strength: -- 楂樺害 --
+[2026-12-08 16:00:41] strength:   4鏉?1瀹? 鐢电缃戝畨(閫氱敤绁疯绠楁満璁?
+[2026-12-08 16:00:41] strength:   3鏉?3瀹? 鎹疯崳鎶€鏈?鍗庝负姒傚康)銆佸崕绔嬭偂浠?鍗庝负姒傚康)銆侀暱铏圭編鑿?澶氶鏉惵风櫧鑹插鐢?
+[2026-12-08 16:00:41] strength:   2鏉?9瀹? 瑗垮畨楗(瑗块儴澶у紑鍙?銆佷腑澶晢鍦?-)銆佺豢搴风敓鍖?-)銆佷細绋藉北(-)銆佸ぉ鍏冩櫤鑳?澶氶鏉惵峰伐绋嬫満姊?銆佹柊鐤嗙伀鐐?瑗块儴澶у紑鍙?
+[2026-12-08 16:00:43] breadth: ok 2026-12-08 boards 90 up 5235 down 312 ratio 94.4
+[2026-12-08 16:00:43] breadth:   姹借溅闆堕儴浠?     up268 dn  9  4.07%  鍏嗕赴鑲′唤
+[2026-12-08 16:00:43] breadth:   閫氱敤璁惧       up249 dn  6  4.78%  鍗庤景瑁呭
+[2026-12-08 16:00:43] breadth:   涓撶敤璁惧       up198 dn  4  4.22%  鍗庝緷绉戞妧
+[2026-12-08 16:00:43] breadth:   鍗婂浣?       up181 dn  9  4.79%  鑱旇姼绉戞妧
+[2026-12-08 16:00:43] breadth:   鍖栧鍒跺搧       up180 dn  4  3.75%  鍗庡疂鑲′唤
+[2026-12-08 16:00:43] breadth:   鍖栧鍒惰嵂       up157 dn  3  3.18%  鍝堣嵂鑲′唤
+[2026-12-08 16:00:43] breadth:   鍖荤枟鍣ㄦ       up134 dn  7  2.96%  濂ョ簿鍖荤枟
+[2026-12-08 16:00:43] breadth:   鐢电綉璁惧       up131 dn  8  3.19%  杩滅▼鑲′唤
+[2026-12-08 16:00:43] breadth: -- 鏈€寮?--
+[2026-12-08 16:00:43] breadth:   鐧介厭         up  7 dn 12  -0.67%
+[2026-12-08 16:00:43] breadth:   閾惰         up 18 dn 20  -0.25%
+[2026-12-08 16:00:43] breadth:   淇濋櫓         up  4 dn  1  0.76%
+[2026-12-08 16:00:43] breadth:   鏈哄満鑸繍       up  9 dn  3  1.06%
+[2026-12-08 16:00:43] breadth:   榛戣壊瀹剁數       up  8 dn  1  4.04%
+[2026-12-08 16:00:49] share: no reachable host
+[2026-12-08 16:00:49] shhist: Traceback (most recent call last):
+[2026-12-08 16:00:49] shhist:   File "C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\collect_etf_share_hist.py", line 152, in <module>
+[2026-12-08 16:00:49] shhist:     main()
+[2026-12-08 16:00:49] shhist:   File "C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\collect_etf_share_hist.py", line 95, in main
+[2026-12-08 16:00:49] shhist:     days = trading_days(START, END)
+[2026-12-08 16:00:49] shhist:            ^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-08 16:00:49] shhist:   File "C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\collect_etf_share_hist.py", line 41, in trading_days
+[2026-12-08 16:00:49] shhist:     j = json.loads(get(u, {"User-Agent": "Mozilla/5.0"}, 20).decode("utf-8"))
+[2026-12-08 16:00:49] shhist:                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-08 16:00:49] shhist:   File "C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\collect_etf_share_hist.py", line 34, in get
+[2026-12-08 16:00:49] shhist:     return urllib.request.urlopen(req, timeout=timeout).read()
+[2026-12-08 16:00:49] shhist:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-08 16:00:49] shhist:   File "urllib\request.py", line 216, in urlopen
+[2026-12-08 16:00:49] shhist:   File "urllib\request.py", line 525, in open
+[2026-12-08 16:00:49] shhist:   File "urllib\request.py", line 634, in http_response
+[2026-12-08 16:00:49] shhist:   File "urllib\request.py", line 563, in error
+[2026-12-08 16:00:49] shhist:   File "urllib\request.py", line 496, in _call_chain
+[2026-12-08 16:00:49] shhist:   File "urllib\request.py", line 643, in http_error_default
+[2026-12-08 16:00:49] shhist: urllib.error.HTTPError: HTTP Error 501: Not Implemented
+[2026-12-08 16:01:14] subflow: price ok=0 miss=['588200', '159361', '159206', '510880', '513300', '513090', '512000', '562500', '588050', '159952', '515450', '517520', '588000', '512690', '159659', '512480', '512660', '560780', '512050', '512400', '588060', '510330', '159937', '510310', '159352', '515120', '518680', '159201', '515790', '512800', '512980', '510210', '510300', '512720', '159501', '513500', '159351', '159338', '513330', '563360', '510350', '588710', '512200', '512100', '515330', '513130', '510500', '159509', '510180', '159513', '512010', '159819', '513120', '159941', '513310', '518850', '512880', '159562', '588170', '513010', '512580', '515080', '518800', '515050', '159934', '515030', '159632', '159992', '563020', '588080', '159516', '159869', '513630', '159928', '159792', '159949', '513050', '159781', '159326', '520920', '510050', '159995', '563300', '513100', '513180', '159915', '159925', '515180', '512070', '512170', '518880', '159740', '515880', '512890', '159570', '563800', '159919', '159530']
+[2026-12-08 16:01:14] subflow: WARN no tabs (prices unavailable?), keep previous sub_flow.json
+[2026-12-08 16:01:14] export: date= 2026-12-08 market points= 30 mainline= 6 etf= 13
+[2026-12-08 16:01:14] export: bytes= 104010
