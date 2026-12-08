@@ -240,5 +240,16 @@
   "lianban": 14,
   "phase": "分歧",
   "score": 46
+ },
+ {
+  "date": "20261208",
+  "ztCount": 55,
+  "dtCount": 10,
+  "zbCount": 13,
+  "zbr": 19.1,
+  "maxLbc": 3,
+  "lianban": 9,
+  "phase": "分歧",
+  "score": 58
  }
 ]

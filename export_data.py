@@ -102,6 +102,38 @@ cum_dn = sorted(cum, key=lambda x: x[1])[:12]
 def pack_cum(items):
     return [{"name": n, "v": round(s / 1e8, 1), "days": p} for n, s, p in items]
 
+# 近10日大盘流向明细（全市场 + 每日板块流入/流出前5）+ 近5日板块累计
+hist_dates = dates[-10:]
+hist_days = []
+for d in hist_dates:
+    vals = sorted(((n, flow[n].get(d, 0)) for n in uni), key=lambda x: -x[1])
+    tv = sum(flow[n].get(d, 0) for n in level1) / 1e8
+    hist_days.append({
+        "d": d,
+        "total": round(tv, 1),
+        "inCount": sum(1 for n in uni if flow[n].get(d, 0) > 0),
+        "outCount": sum(1 for n in uni if flow[n].get(d, 0) < 0),
+        "top": [{"name": n, "v": round(v / 1e8, 1)} for n, v in vals[:5]],
+        "bottom": [{"name": n, "v": round(v / 1e8, 1)} for n, v in vals[-5:][::-1]],
+    })
+
+def cum_pack(n_days):
+    ds = dates[-n_days:]
+    arr = []
+    for n in uni:
+        s = sum(flow[n].get(d, 0) for d in ds)
+        posd = sum(1 for d in ds if flow[n].get(d, 0) > 0)
+        arr.append((n, s, posd))
+    up = sorted(arr, key=lambda x: -x[1])[:12]
+    dn = sorted(arr, key=lambda x: x[1])[:12]
+    return {"days": n_days, "up": pack_cum(up), "down": pack_cum(dn)}
+
+history = {
+    "days": hist_days,
+    "cum5": cum_pack(5),
+    "cum10": cum_pack(10),
+}
+
 # 资金面候选（旧口径，行业板块组；保留作趋势页次要参考）
 flow_candidates = []
 for c in (watch.get("candidates") or []):
@@ -403,6 +435,7 @@ payload = {
         "detailSum": round(sum(v for _, v in today_vals) / 1e8, 1),
     },
     "cum": {"days": 12, "up": pack_cum(cum_up), "down": pack_cum(cum_dn)},
+    "history": history,
     "mainline": mainline,
     "subThemes": sub_themes,
     "flowCandidates": flow_candidates,
