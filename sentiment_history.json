@@ -251,5 +251,16 @@
   "lianban": 13,
   "phase": "加速",
   "score": 79
+ },
+ {
+  "date": "20261209",
+  "ztCount": 53,
+  "dtCount": 7,
+  "zbCount": 21,
+  "zbr": 28.4,
+  "maxLbc": 5,
+  "lianban": 15,
+  "phase": "修复",
+  "score": 66
  }
 ]
