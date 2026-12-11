@@ -15,6 +15,7 @@
     ['index.html', '今日整体'],
     ['huisu.html', '近几日回顾'],
     ['duanxian.html', '短线情绪'],
+    ['fishpond.html', '养鱼池'],
     ['qushi.html', '趋势波段'],
     ['guojia.html', '国家队/ETF'],
   ];

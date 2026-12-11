@@ -645,3 +645,120 @@
 [2026-12-10 16:01:26] subflow: WARN no tabs (prices unavailable?), keep previous sub_flow.json
 [2026-12-10 16:01:27] export: date= 2026-12-10 market points= 30 mainline= 6 etf= 13
 [2026-12-10 16:01:27] export: bytes= 101412
+[2026-12-10 16:01:27] git: [main b99f039] data: 2026-12-10 fund flow update
+[2026-12-10 16:01:27] git:  6 files changed, 2880 insertions(+), 3182 deletions(-)
+[2026-12-10 16:01:27] git:  create mode 100644 .cowork-temp/digest.ps1
+[2026-12-10 16:01:31] push main: To https://github.com/linmiao073/fundflow-dashboard.git
+[2026-12-10 16:01:31] push main:    c1ada7c..b99f039  main -> main
+[2026-12-10 16:01:33] push gh-pages: To https://github.com/linmiao073/fundflow-dashboard.git
+[2026-12-10 16:01:33] push gh-pages:    c1ada7c..b99f039  main -> gh-pages
+[2026-12-10 16:01:33] === done ===
+[2026-12-11 16:00:02] === start ===
+[2026-12-11 16:00:05] flow: C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\collect_node2.js:37
+[2026-12-11 16:00:05] flow:   if (!klineHost) throw new Error('kline host unavailable');
+[2026-12-11 16:00:05] flow:                         ^
+[2026-12-11 16:00:05] flow: System.Management.Automation.RemoteException
+[2026-12-11 16:00:05] flow: Error: kline host unavailable
+[2026-12-11 16:00:05] flow:     at C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\collect_node2.js:37:25
+[2026-12-11 16:00:05] flow: System.Management.Automation.RemoteException
+[2026-12-11 16:00:05] flow: Node.js v24.19.0
+[2026-12-11 16:00:05] flowCount=496
+[2026-12-11 16:00:05] sent: zt=57 dt=6 zb=15
+[2026-12-11 16:00:11] sent: breadth fail fetch failed
+[2026-12-11 16:00:11] sent: saved C:\Users\game-netease\lobsterai\project\fundflow\sentiment.json
+[2026-12-11 16:00:11] sent: {"zt":57,"dt":6,"zb":15,"zbr":20.8,"max":5,"lb":15,"phase":"淇","score":71}
+[2026-12-11 16:00:15] ths: limit_up_pool skip: status_code=-1
+[2026-12-11 16:00:15] ths: date=20261211 themes=12 xuanxue=0 boardTheme=7 dtBoards=6 shortReason=False
+[2026-12-11 16:00:15] ths: top: 瑗块儴澶у紑鍙?11娑ㄥ仠/8杩炴澘 8澶?鏉? 浜哄伐鏅鸿兘 13娑ㄥ仠/4杩炴澘 6澶?鏉? DeepSeek姒傚康 12娑ㄥ仠/4杩炴澘 6澶?鏉? 鏈哄櫒浜烘蹇?12娑ㄥ仠/4杩炴澘 5澶?鏉? 涔℃潙鎸叴 10娑ㄥ仠/5杩炴澘 9澶?鏉? 鍌ㄨ兘 8娑ㄥ仠/5杩炴澘 3澶?鏉?
+[2026-12-11 16:00:15] strength: ok 20261211 boards 12 groups 8 hy 39 pool 57
+[2026-12-11 16:00:15] strength: -- 鏄庣粏棰樻潗 --
+[2026-12-11 16:00:15] strength:   瑗块儴澶у紑鍙?       score100 11娑ㄥ仠  8杩炴澘 8澶?鏉?  榫欏ご 宄ㄧ湁灞憋肌 3鏉?tags=1
+[2026-12-11 16:00:15] strength:   鏈哄櫒浜烘蹇?       score 72 12娑ㄥ仠  3杩炴澘 5澶?鏉?  榫欏ご 瀵屽ゥ鑲′唤 2鏉?tags=3
+[2026-12-11 16:00:15] strength:   鍌ㄨ兘           score 62  8娑ㄥ仠  4杩炴澘 3澶?鏉?  榫欏ご 鍗庢柊绮剧 3鏉?tags=3
+[2026-12-11 16:00:15] strength:   鐗╄仈缃?         score 61  9娑ㄥ仠  2杩炴澘 6澶?鏉?  榫欏ご 鍔插槈鑲′唤 1鏉?tags=1
+[2026-12-11 16:00:15] strength:   鍗庝负姒傚康         score 61  9娑ㄥ仠  2杩炴澘 3澶?鏉?  榫欏ご 棰嗗厛鑲′唤 1鏉?tags=1
+[2026-12-11 16:00:15] strength:   浜哄伐鏅鸿兘         score 60 13娑ㄥ仠  2杩炴澘 6澶?鏉?  榫欏ご 娴欏ぇ缃戞柊 2鏉?tags=6
+[2026-12-11 16:00:15] strength:   姣斾簹杩蹇?       score 59  7娑ㄥ仠  4杩炴澘 3澶?鏉?  榫欏ご 鍗庢柊绮剧 3鏉?tags=3
+[2026-12-11 16:00:15] strength:   DeepSeek姒傚康   score 57 12娑ㄥ仠  2杩炴澘 6澶?鏉?  榫欏ご 妗傛灄鏃呮父 2鏉?tags=2
+[2026-12-11 16:00:15] strength:   涓€甯︿竴璺?        score 57  7娑ㄥ仠  3杩炴澘 6澶?鏉?  榫欏ご 涓滀俊鍜屽钩 3鏉?tags=3
+[2026-12-11 16:00:15] strength:   涔℃潙鎸叴         score 53 10娑ㄥ仠  3杩炴澘 9澶?鏉?  榫欏ご 閲戝仴绫充笟 1鏉?tags=1
+[2026-12-11 16:00:15] strength: -- 鍚堝苟鍚庝富绾跨粍 --
+[2026-12-11 16:00:15] strength:   瑗块儴澶у紑鍙?       score100 11娑ㄥ仠  8杩炴澘 鏈€楂?鏉?榫欏ご 宄ㄧ湁灞憋肌 3鏉?瀛?-
+[2026-12-11 16:00:15] strength:   浜哄伐鏅鸿兘         score 87 20娑ㄥ仠  5杩炴澘 鏈€楂?鏉?榫欏ご 娴欏ぇ缃戞柊 2鏉?瀛?DeepSeek姒傚康,鏁板瓧缁忔祹,鍒涙姇
+[2026-12-11 16:00:15] strength:   鏈哄櫒浜烘蹇?       score 80 14娑ㄥ仠  4杩炴澘 鏈€楂?鏉?榫欏ご 瀵屽ゥ鑲′唤 2鏉?瀛?姣斾簹杩蹇?
+[2026-12-11 16:00:15] strength:   鍌ㄨ兘           score 62  8娑ㄥ仠  4杩炴澘 鏈€楂?鏉?榫欏ご 鍗庢柊绮剧 3鏉?瀛?-
+[2026-12-11 16:00:15] strength:   鐗╄仈缃?         score 61  9娑ㄥ仠  2杩炴澘 鏈€楂?鏉?榫欏ご 鍔插槈鑲′唤 1鏉?瀛?-
+[2026-12-11 16:00:15] strength:   鍗庝负姒傚康         score 61  9娑ㄥ仠  2杩炴澘 鏈€楂?鏉?榫欏ご 棰嗗厛鑲′唤 1鏉?瀛?-
+[2026-12-11 16:00:15] strength:   涓€甯︿竴璺?        score 57  7娑ㄥ仠  3杩炴澘 鏈€楂?鏉?榫欏ご 涓滀俊鍜屽钩 3鏉?瀛?-
+[2026-12-11 16:00:15] strength:   涔℃潙鎸叴         score 53 10娑ㄥ仠  3杩炴澘 鏈€楂?鏉?榫欏ご 閲戝仴绫充笟 1鏉?瀛?-
+[2026-12-11 16:00:15] strength: -- 琛屼笟 --
+[2026-12-11 16:00:15] strength:   鍖呰鍗板埛       score 60  4娑ㄥ仠 榫欏ご 闄曡タ閲戝彾 2鏉?
+[2026-12-11 16:00:15] strength:   鐢靛姏         score 40  4娑ㄥ仠 榫欏ご 寤婂潑鍙戝睍 1鏉?
+[2026-12-11 16:00:15] strength:   鏃呮父鍙婃櫙       score 84  3娑ㄥ仠 榫欏ご 宄ㄧ湁灞憋肌 3鏉?
+[2026-12-11 16:00:15] strength:   IT鏈嶅姟鈪?     score 54  3娑ㄥ仠 榫欏ご 淇￠泤杈?1鏉?
+[2026-12-11 16:00:15] strength:   涓€鑸浂鍞?      score 54  3娑ㄥ仠 榫欏ご 鍗楀畞鐧捐揣 2鏉?
+[2026-12-11 16:00:15] strength:   姹借溅闆堕儴       score 52  2娑ㄥ仠 榫欏ご 瀵屽ゥ鑲′唤 2鏉?
+[2026-12-11 16:00:15] strength: -- 楂樺害 --
+[2026-12-11 16:00:15] strength:   5鏉?1瀹? 瑗垮畨楗(瑗块儴澶у紑鍙?
+[2026-12-11 16:00:15] strength:   3鏉?3瀹? 宄ㄧ湁灞憋肌(瑗块儴澶у紑鍙?銆佸崕鏂扮簿绉?澶氶鏉惵风數鏈衡叀)銆佷笢淇″拰骞?澶氶鏉惵烽€氫俊璁惧)
+[2026-12-11 16:00:15] strength:   2鏉?11瀹? 瀵屽ゥ鑲′唤(鏈哄櫒浜烘蹇?銆佹鏋楁梾娓?瑗块儴澶у紑鍙?銆佷竴楦ｉ鍝?涔℃潙鎸叴)銆佸啺灞卞喎鐑?澶氶鏉惵烽€氱敤璁惧)銆佺櫨娲嬭偂浠?澶氶鏉惵烽ゲ鏂?銆侀檿瑗块噾鍙?澶氶鏉惵峰寘瑁呭嵃鍒?
+[2026-12-11 16:00:17] breadth: ok 2026-12-11 boards 90 up 2924 down 2479 ratio 54.1
+[2026-12-11 16:00:17] breadth:   姹借溅闆堕儴浠?     up184 dn 84  0.62%  绂忚揪鑲′唤
+[2026-12-11 16:00:17] breadth:   閫氱敤璁惧       up111 dn139  -0.32%  鍐板北鍐风儹
+[2026-12-11 16:00:17] breadth:   鍖栧鍒跺搧       up109 dn 68  0.45%  鍗庡疂鑲′唤
+[2026-12-11 16:00:17] breadth:   涓撶敤璁惧       up108 dn 86  -0.02%  鑵句俊绮惧瘑
+[2026-12-11 16:00:17] breadth:   鍖栧鍒惰嵂       up 97 dn 56  0.41%  娴风繑鑽笟
+[2026-12-11 16:00:17] breadth:   鐢靛姏         up 91 dn 15  1.58%  鍗庣數杈借兘
+[2026-12-11 16:00:17] breadth:   寤虹瓚瑁呴グ       up 90 dn 47  0.48%  姹熸渤闆嗗洟
+[2026-12-11 16:00:17] breadth:   鐢电綉璁惧       up 87 dn 49  0.63%  鏈涘彉鐢垫皵
+[2026-12-11 16:00:17] breadth: -- 鏈€寮?--
+[2026-12-11 16:00:17] breadth:   鍗婂浣?       up 26 dn162  -2.31%
+[2026-12-11 16:00:17] breadth:   杞欢寮€鍙?      up 31 dn107  -1.16%
+[2026-12-11 16:00:17] breadth:   IT鏈嶅姟       up 32 dn 94  -1.25%
+[2026-12-11 16:00:17] breadth:   閫氫俊璁惧       up 17 dn 76  -1.93%
+[2026-12-11 16:00:17] breadth:   鍏冧欢         up  8 dn 54  -1.39%
+[2026-12-11 16:00:23] share: no reachable host
+[2026-12-11 16:00:23] shhist: Traceback (most recent call last):
+[2026-12-11 16:00:23] shhist:   File "C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\collect_etf_share_hist.py", line 152, in <module>
+[2026-12-11 16:00:23] shhist:     main()
+[2026-12-11 16:00:23] shhist:   File "C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\collect_etf_share_hist.py", line 95, in main
+[2026-12-11 16:00:23] shhist:     days = trading_days(START, END)
+[2026-12-11 16:00:23] shhist:            ^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-11 16:00:23] shhist:   File "C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\collect_etf_share_hist.py", line 41, in trading_days
+[2026-12-11 16:00:23] shhist:     j = json.loads(get(u, {"User-Agent": "Mozilla/5.0"}, 20).decode("utf-8"))
+[2026-12-11 16:00:23] shhist:                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-11 16:00:23] shhist:   File "C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\collect_etf_share_hist.py", line 34, in get
+[2026-12-11 16:00:23] shhist:     return urllib.request.urlopen(req, timeout=timeout).read()
+[2026-12-11 16:00:23] shhist:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-11 16:00:23] shhist:   File "urllib\request.py", line 216, in urlopen
+[2026-12-11 16:00:23] shhist:   File "urllib\request.py", line 525, in open
+[2026-12-11 16:00:23] shhist:   File "urllib\request.py", line 634, in http_response
+[2026-12-11 16:00:23] shhist:   File "urllib\request.py", line 563, in error
+[2026-12-11 16:00:23] shhist:   File "urllib\request.py", line 496, in _call_chain
+[2026-12-11 16:00:23] shhist:   File "urllib\request.py", line 643, in http_error_default
+[2026-12-11 16:00:23] shhist: urllib.error.HTTPError: HTTP Error 501: Not Implemented
+[2026-12-11 16:00:48] subflow: price ok=0 miss=['512480', '512010', '159928', '159352', '513090', '512660', '159530', '159570', '588060', '515790', '563360', '588200', '563800', '512170', '512690', '588050', '520920', '159632', '513180', '159937', '510210', '512050', '517520', '159351', '563020', '159740', '513300', '159509', '562500', '515080', '159941', '159326', '513310', '515050', '159952', '159562', '159992', '563300', '510050', '510300', '512100', '518850', '512580', '588080', '515880', '512070', '510310', '159995', '159869', '515180', '159659', '159949', '512400', '512720', '513010', '588000', '159201', '159819', '159206', '159516', '159501', '510180', '560780', '159915', '512880', '588170', '512980', '515450', '512800', '513630', '588710', '159361', '159792', '159919', '510330', '159338', '510500', '515330', '513500', '513330', '159513', '513120', '513050', '512000', '515120', '518800', '515030', '512200', '510350', '159781', '510880', '513100', '518880', '513130', '159934', '518680', '159925', '512890']
+[2026-12-11 16:00:48] subflow: WARN no tabs (prices unavailable?), keep previous sub_flow.json
+[2026-12-11 16:00:52] fish: OK ponds=20 date=2026-12-11 up=31 down=17
+[2026-12-11 16:00:52] fish:  1 鐢靛瓙鍣ㄤ欢          -2.67%    953.1浜?score=43 streak=0 | 鍥藉厜鐢靛櫒 +10.02% / 鑱斿缓鍏夌數 +3.32% / 閲戣繍婵€鍏?+2.53%
+[2026-12-11 16:00:52] fish:  2 鐢靛瓙淇℃伅          -1.80%   1566.3浜?score=46 streak=0 | 淇￠泤杈?+10.05% / 娴欏ぇ缃戞柊 +10.01% / 涓滀俊鍜屽钩 +10.00%
+[2026-12-11 16:00:52] fish:  3 鏈夎壊            -2.07%    378.2浜?score=44 streak=0 | 瀵岄偊鏂版潗 +2.52% / 绮捐壓鑲′唤 +1.67% / 缃楁櫘鏂噾 +0.90%
+[2026-12-11 16:00:52] fish:  4 瀹剁數            +3.02%    268.1浜?score=92 streak=1 | 闀胯櫣缇庤彵 +10.06% / 灏忓揣鑲′唤 +8.31% / 鑰佹澘鐢靛櫒 +7.60%
+[2026-12-11 16:00:52] fish:  5 鍐滀笟            +1.37%    237.0浜?score=79 streak=1 | 澶╁北鐢熺墿 +20.00% / 濂藉綋瀹?+10.09% / 鐧炬磱鑲′唤 +10.06%
+[2026-12-11 16:00:52] fish:  6 鐢靛姏            +1.14%    247.4浜?score=75 streak=1 | 鍗庣數杈借兘 +10.04% / 鍗庣數鑳芥簮 +5.82% / 闂戒笢鐢靛姏 +4.28%
+[2026-12-11 16:00:52] fish:  7 鍟嗕笟鐧捐揣          +1.02%    242.3浜?score=73 streak=1 | 鍗楀畞鐧捐揣 +10.11% / 鍗椾含鏂扮櫨 +10.06% / 涓櫨闆嗗洟 +9.96%
+[2026-12-11 16:00:52] fish:  8 姹借溅            +0.58%    345.5浜?score=67 streak=1 | 绂忚揪鑲′唤 +9.97% / 瀵屽ゥ鑲′唤 +9.97% / 涔呬簨鍔ㄥū +6.68%
+[2026-12-11 16:00:52] fish:  9 澶ч噾铻?          -0.30%    449.6浜?score=53 streak=0 | 棣欐孩铻嶉€?+2.81% / 娴﹀彂閾惰 +1.07% / 灞辫タ璇佸埜 +0.83%
+[2026-12-11 16:00:52] fish: 10 鍖栧伐            -0.47%    326.3浜?score=50 streak=0 | 鑸敠绉戞妧 +10.02% / 鏂板彾鑲′唤 +7.22% / 宸ㄥ寲鑲′唤 +6.87%
+[2026-12-11 16:00:52] fish: 11 鏈烘璁惧          -0.20%    712.4浜?score=54 streak=0 | 鍐板北鍐风儹 +9.98% / 寤婂潑鍙戝睍 +9.95% / 绾㈢浉鑲′唤 +7.38%
+[2026-12-11 16:00:52] fish: 12 鏃呮父閰掑簵          +1.99%    105.2浜?score=79 streak=1 | 鏇叉睙鏂囨梾 +10.04% / 妗傛灄鏃呮父 +10.02% / 宄ㄧ湁灞憋肌 +9.99%
+[2026-12-11 16:00:52] fish: 13 浠櫒浠〃          -1.02%    174.9浜?score=42 streak=0 | 绱楂樼 +5.51% / 鍗楀崕浠櫒 +3.35% / 涓夋槦鐢垫皵 +3.18%
+[2026-12-11 16:00:52] fish: 14 鍖荤枟鍣ㄦ          +2.42%     71.5浜?score=79 streak=1 | 涔濆畨鍖荤枟 +10.00% / 涓囦笢鍖荤枟 +5.94% / 涓夎鐢熺墿 +5.55%
+[2026-12-11 16:00:52] fish: 15 浜よ繍            +0.64%    175.3浜?score=62 streak=1 | 鍗椾含鍏敤 +6.20% / 涓夊场鏃呮父 +4.67% / 涓浗涓滆埅 +4.37%
+[2026-12-11 16:00:52] fish: 16 鐧介厭            +0.16%    268.4浜?score=56 streak=1 | 浼婂姏鐗?+1.81% / 璐靛窞鑼呭彴 +1.08% / 灞辫タ姹鹃厭 +0.26%
+[2026-12-11 16:00:52] fish: 17 鍖昏嵂            -0.08%    283.1浜?score=52 streak=0 | 娴风繑鑽笟 +10.00% / 姘稿畨鑽笟 +5.23% / 鍗庣壒杈惧洜 +4.08%
+[2026-12-11 16:00:52] fish: 18 浼犲獟            +1.26%     92.6浜?score=70 streak=1 | 鍏夌嚎浼犲獟 +6.06% / 鍗庡獟鎺ц偂 +3.98% / 鍑ゅ嚢浼犲獟 +3.24%
+[2026-12-11 16:00:52] fish: 19 鐓ょ偔            -0.33%    189.8浜?score=48 streak=0 | 閮戝窞鐓ょ數 +3.77% / 浜戠叅鑳芥簮 +2.95% / 鐧捐姳鍖昏嵂 +2.35%
+[2026-12-11 16:00:52] fish: 20 椋熷搧楗枡          +0.73%    173.1浜?score=63 streak=1 | 姹よ嚕鍊嶅仴 +8.92% / 鐖辨櫘鑲′唤 +6.13% / 娴锋椋熷搧 +5.49%
+[2026-12-11 16:00:52] export: date= 2026-12-11 market points= 30 mainline= 6 etf= 10
+[2026-12-11 16:00:52] export: bytes= 103692
