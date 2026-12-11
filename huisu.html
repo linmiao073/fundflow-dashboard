@@ -42,16 +42,27 @@
     </div>
 
     <div class="card">
-      <div class="card-h"><h2>逐日明细</h2><em>流入 / 流出前 5 板块</em></div>
-      ${tbl(['日期','全市场','流入','流出','最强板块','最弱板块'],
-        days.slice().reverse().map(d=>[
-          `<span class="nm">${esc(d.d)}</span>`,
-          `<span class="${cls(d.total)}">${fmt0(d.total)}</span>`,
-          `<span class="muted">${d.inCount}</span>`,
-          `<span class="muted">${d.outCount}</span>`,
-          `${esc((d.top[0]||{}).name||'—')} <span class="up">${fmt((d.top[0]||{}).v||0,1)}</span>`,
-          `${esc((d.bottom[0]||{}).name||'—')} <span class="dn">${fmt((d.bottom[0]||{}).v||0,1)}</span>`
-        ]))}
+      <div class="card-h"><h2>逐日明细</h2><em>近 10 个交易日</em></div>
+      <div class="dlist">
+      ${days.slice().reverse().map(d=>{
+        const t = d.top[0] || {}, b = d.bottom[0] || {};
+        return `<div class="drow">
+          <div class="dh">
+            <span class="dd">${esc(d.d)}</span>
+            <span class="dv ${cls(d.total)}">${fmt0(d.total)} <small>亿</small></span>
+          </div>
+          <div class="dw">
+            <span class="tag">最强</span>
+            <span class="who">${esc(t.name || '—')}</span>
+            <b class="up">${fmt(t.v || 0, 1)}</b>
+            <span class="tag">最弱</span>
+            <span class="who">${esc(b.name || '—')}</span>
+            <b class="dn">${fmt(b.v || 0, 1)}</b>
+          </div>
+          <div class="dc">流入 <b>${d.inCount}</b> 个板块 · 流出 <b>${d.outCount}</b> 个</div>
+        </div>`;
+      }).join('')}
+      </div>
     </div>
 
     <div class="card">

@@ -46,7 +46,7 @@
     </div>
 
     <div class="card">
-      <div class="card-h"><h2>监控 ETF</h2><em>主力净额 / 成交额 / 5 日累计</em></div>
+      <div class="card-h"><h2>监控 ETF</h2><em>主力净额 / 5 日累计</em></div>
       ${etf.length?tbl(['名称','涨跌','主力净额','成交额','5日累计'],
         etf.map(e=>[
           `<span class="nm">${esc(e.name)}</span>`,
@@ -54,7 +54,7 @@
           `<span class="${cls(e.flow)}">${fmt(e.flow,2)}</span>`,
           `<span class="muted">${num(e.amount)}</span>`,
           `<span class="${cls(e.cum5)}">${fmt(e.cum5,2)}</span>`
-        ])):'<div class="empty">无</div>'}
+        ]), 'h4'):'<div class="empty">无</div>'}
       <div class="note" style="margin-top:8px">单位亿元；主力净额为二级市场超大单+大单，成交额为当日成交金额。</div>
     </div>
 
@@ -82,7 +82,7 @@
     const rows = series.map(x=>{ c += (x.v||0); return {d:x.d, v:x.v, cum: Math.round(c*10)/10}; });
     const members = (t.members||[]).slice(0,8);
     $('subBody').innerHTML = `
-      <div class="kpis" style="grid-template-columns:repeat(4,1fr);margin-bottom:10px">
+      <div class="kpis kpis4" style="margin-bottom:10px">
         <div class="kpi"><div class="k">今日</div><div class="v ${cls(t.today)}" style="font-size:17px">${pad(t.today)}</div><div class="s">亿元</div></div>
         <div class="kpi"><div class="k">5 日</div><div class="v ${cls(t.d5)}" style="font-size:17px">${pad(t.d5)}</div><div class="s">亿元</div></div>
         <div class="kpi"><div class="k">20 日</div><div class="v ${cls(t.d20)}" style="font-size:17px">${pad(t.d20)}</div><div class="s">亿元</div></div>

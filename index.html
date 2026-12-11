@@ -126,11 +126,11 @@
     $('bwUp').innerHTML = (br.upBoards||[]).slice(0,6).map(x=>`<div class="row">
       <div class="nm">${esc(x.name)}</div>
       <div class="bar"><i style="width:${(x.up/umx*100).toFixed(0)}%"></i></div>
-      <div class="val up">${x.up}</div></div>`).join('');
+      <div class="val up">${x.up}<span class="pct">${x.upPct != null ? x.upPct + '%' : ''}</span></div></div>`).join('');
     $('bwDn').innerHTML = (br.downBoards||[]).slice(0,6).map(x=>`<div class="row">
       <div class="nm">${esc(x.name)}</div>
       <div class="bar"><i class="dn" style="width:${(x.down/dmx*100).toFixed(0)}%"></i></div>
-      <div class="val dn">${x.down}</div></div>`).join('');
+      <div class="val dn">${x.down}<span class="pct">${x.downPct != null ? x.downPct + '%' : ''}</span></div></div>`).join('');
   }
 
   $('topRows').innerHTML = rowsHtml((t.top||[]).slice(0,10), {withPct:true});

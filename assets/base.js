@@ -25,8 +25,8 @@
     ['index.html', '今日整体'],
     ['huisu.html', '近几日'],
     ['duanxian.html', '短线情绪'],
-    ['fishpond.html', '养鱼池'],
     ['qushi.html', '趋势波段'],
+    ['fishpond.html', '养鱼池'],
     ['guojia.html', 'ETF/国家队'],
   ];
 
@@ -40,8 +40,7 @@
     opt = opt || {};
     document.body.insertAdjacentHTML('afterbegin', '<div class="wrap" id="wrap"></div>');
     const wrap = $('wrap');
-    const s = D.sentiment || {};
-    const badges = [];
+    const s = D.sentiment || {};    const badges = [];
     if (opt.badges) badges.push(...opt.badges);
     if (s.score != null) badges.push(`<span class="badge acc">情绪 ${s.score} · ${esc(s.phase || '')}</span>`);
     if (D.today && D.today.total != null)
@@ -74,6 +73,9 @@
       tb.textContent = themeLabel();
     };
     $('foot').innerHTML = opt.foot || defaultFoot();
+    const nv = $('nav'), on = nv && nv.querySelector('.on');
+    if (nv && on && nv.scrollWidth > nv.clientWidth)
+      nv.scrollLeft = Math.max(0, on.offsetLeft - (nv.clientWidth - on.offsetWidth) / 2);
     return $('body');
   }
 
@@ -184,11 +186,10 @@
     const ang = Math.PI * (1 - v / 100);
     const nx = cx + Math.cos(ang) * (R - 10), ny = cy - Math.sin(ang) * (R - 10);
     return `<svg width="148" height="86" viewBox="0 0 148 86">
-      <path d="M12 74 A62 62 0 0 1 136 74" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10" stroke-linecap="round"/>
-      <path d="M12 74 A62 62 0 0 1 136 74" fill="none" stroke="${c}" stroke-width="10" stroke-linecap="round"
+      <path d="M12 74 A62 62 0 0 1 136 74" fill="none" stroke="var(--line-strong)" stroke-width="9" stroke-linecap="round"/>
+      <path d="M12 74 A62 62 0 0 1 136 74" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round"
         stroke-dasharray="${dash.toFixed(1)} ${len.toFixed(1)}"/>
-      <circle cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="5" fill="${c}"/>
-      <circle cx="${cx}" cy="${cy}" r="3.5" fill="${c}" opacity=".9"/>
+      <circle cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="6" fill="${c}" stroke="var(--card)" stroke-width="2"/>
     </svg>`;
   }
 
@@ -220,8 +221,8 @@
   }
 
   /* ---------- 表格 ---------- */
-  function tbl(head, rows) {
-    return `<div class="scroll"><table class="tbl"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+  function tbl(head, rows, cls) {
+    return `<div class="scroll"><table class="tbl${cls ? ' ' + cls : ''}"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead>
       <tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   }
 

@@ -1,6 +1,6 @@
 window.DATA = {
  "schema": "v2",
- "generatedAt": "2026-12-11 21:10",
+ "generatedAt": "2026-12-11 21:23",
  "date": "2026-12-11",
  "market": [
   {
@@ -3607,6 +3607,9 @@ window.DATA = {
     "name": "汽车零部件",
     "up": 184,
     "down": 84,
+    "n": 268,
+    "upPct": 69.0,
+    "downPct": 31.0,
     "pct": 0.62,
     "leader": "福达股份",
     "leaderPct": 9.97
@@ -3615,6 +3618,9 @@ window.DATA = {
     "name": "通用设备",
     "up": 111,
     "down": 139,
+    "n": 250,
+    "upPct": 44.0,
+    "downPct": 56.0,
     "pct": -0.32,
     "leader": "冰山冷热",
     "leaderPct": 9.98
@@ -3623,6 +3629,9 @@ window.DATA = {
     "name": "化学制品",
     "up": 109,
     "down": 68,
+    "n": 177,
+    "upPct": 62.0,
+    "downPct": 38.0,
     "pct": 0.45,
     "leader": "华宝股份",
     "leaderPct": 11.95
@@ -3631,6 +3640,9 @@ window.DATA = {
     "name": "专用设备",
     "up": 108,
     "down": 86,
+    "n": 194,
+    "upPct": 56.0,
+    "downPct": 44.0,
     "pct": -0.02,
     "leader": "腾信精密",
     "leaderPct": 7.19
@@ -3639,6 +3651,9 @@ window.DATA = {
     "name": "化学制药",
     "up": 97,
     "down": 56,
+    "n": 153,
+    "upPct": 63.0,
+    "downPct": 37.0,
     "pct": 0.41,
     "leader": "海翔药业",
     "leaderPct": 10.0
@@ -3647,6 +3662,9 @@ window.DATA = {
     "name": "电力",
     "up": 91,
     "down": 15,
+    "n": 106,
+    "upPct": 86.0,
+    "downPct": 14.0,
     "pct": 1.58,
     "leader": "华电辽能",
     "leaderPct": 10.04
@@ -3655,6 +3673,9 @@ window.DATA = {
     "name": "建筑装饰",
     "up": 90,
     "down": 47,
+    "n": 137,
+    "upPct": 66.0,
+    "downPct": 34.0,
     "pct": 0.48,
     "leader": "江河集团",
     "leaderPct": 7.79
@@ -3663,6 +3684,9 @@ window.DATA = {
     "name": "电网设备",
     "up": 87,
     "down": 49,
+    "n": 136,
+    "upPct": 64.0,
+    "downPct": 36.0,
     "pct": 0.63,
     "leader": "望变电气",
     "leaderPct": 10.02
@@ -3671,6 +3695,9 @@ window.DATA = {
     "name": "医疗器械",
     "up": 85,
     "down": 53,
+    "n": 138,
+    "upPct": 62.0,
+    "downPct": 38.0,
     "pct": 0.61,
     "leader": "九安医疗",
     "leaderPct": 10.0
@@ -3679,6 +3706,9 @@ window.DATA = {
     "name": "家居用品",
     "up": 77,
     "down": 20,
+    "n": 97,
+    "upPct": 79.0,
+    "downPct": 21.0,
     "pct": 1.51,
     "leader": "邦泽创科",
     "leaderPct": 35.52
@@ -3689,6 +3719,9 @@ window.DATA = {
     "name": "半导体",
     "up": 26,
     "down": 162,
+    "n": 188,
+    "upPct": 14.0,
+    "downPct": 86.0,
     "pct": -2.31,
     "leader": "艾为电子",
     "leaderPct": 20.0
@@ -3697,6 +3730,9 @@ window.DATA = {
     "name": "软件开发",
     "up": 31,
     "down": 107,
+    "n": 138,
+    "upPct": 22.0,
+    "downPct": 78.0,
     "pct": -1.16,
     "leader": "每日互动",
     "leaderPct": 20.0
@@ -3705,6 +3741,9 @@ window.DATA = {
     "name": "IT服务",
     "up": 32,
     "down": 94,
+    "n": 126,
+    "upPct": 25.0,
+    "downPct": 75.0,
     "pct": -1.25,
     "leader": "浙大网新",
     "leaderPct": 10.01
@@ -3713,22 +3752,20 @@ window.DATA = {
     "name": "通信设备",
     "up": 17,
     "down": 76,
+    "n": 93,
+    "upPct": 18.0,
+    "downPct": 82.0,
     "pct": -1.93,
     "leader": "东信和平",
-    "leaderPct": 10.0
-   },
-   {
-    "name": "元件",
-    "up": 8,
-    "down": 54,
-    "pct": -1.39,
-    "leader": "协和电子",
     "leaderPct": 10.0
    },
    {
     "name": "军工装备",
     "up": 19,
     "down": 62,
+    "n": 81,
+    "upPct": 23.0,
+    "downPct": 77.0,
     "pct": -1.07,
     "leader": "威海广泰",
     "leaderPct": 3.78
@@ -3737,14 +3774,31 @@ window.DATA = {
     "name": "计算机设备",
     "up": 24,
     "down": 58,
+    "n": 82,
+    "upPct": 29.0,
+    "downPct": 71.0,
     "pct": -1.13,
     "leader": "电科网安",
     "leaderPct": 5.04
    },
    {
+    "name": "元件",
+    "up": 8,
+    "down": 54,
+    "n": 62,
+    "upPct": 13.0,
+    "downPct": 87.0,
+    "pct": -1.39,
+    "leader": "协和电子",
+    "leaderPct": 10.0
+   },
+   {
     "name": "军工电子",
     "up": 14,
     "down": 48,
+    "n": 62,
+    "upPct": 23.0,
+    "downPct": 77.0,
     "pct": -1.42,
     "leader": "铖昌科技",
     "leaderPct": 5.8

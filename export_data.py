@@ -376,13 +376,18 @@ if brd.get("date") and str(brd.get("date")).replace("-", "") != str(today).repla
 breadth_stock = None
 if brd.get("boards"):
     def _b(x):
-        return {"name": x["name"], "up": x["up"], "down": x["down"],
+        u, d = x.get("up") or 0, x.get("down") or 0
+        return {"name": x["name"], "up": u, "down": d, "n": u + d,
+                "upPct": round(u / (u + d) * 100, 0) if u + d else 0,
+                "downPct": round(d / (u + d) * 100, 0) if u + d else 0,
                 "pct": x.get("pct"), "leader": x.get("leader"), "leaderPct": x.get("leaderPct")}
+    _ups = sorted([_b(x) for x in (brd.get("upBoards") or [])], key=lambda z: (-z["up"], z["name"]))[:10]
+    _dns = sorted([_b(x) for x in (brd.get("downBoards") or [])], key=lambda z: (-z["down"], z["name"]))[:8]
     breadth_stock = {
         "date": brd.get("date"), "up": brd.get("up"), "down": brd.get("down"),
         "total": brd.get("total"), "upRatio": brd.get("upRatio"),
-        "upBoards": [_b(x) for x in (brd.get("upBoards") or [])[:10]],
-        "downBoards": [_b(x) for x in (brd.get("downBoards") or [])[:8]],
+        "upBoards": _ups,
+        "downBoards": _dns,
         "nBoards": len(brd.get("boards") or []),
     }
 

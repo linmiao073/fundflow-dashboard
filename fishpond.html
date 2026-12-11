@@ -60,7 +60,7 @@
       <div class="fish">${fish}</div>
       <div class="meta">
         <span>成交 <b>${num(p.amount)} 亿</b></span>
-        <span>热度 <b>${p.heat??p.act}</b></span>
+        <span>热度 <b>${Number(p.heat ?? p.act).toFixed(1)}</b></span>
         ${streak}
       </div>
     </div>`;
