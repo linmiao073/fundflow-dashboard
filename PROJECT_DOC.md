@@ -1,0 +1,505 @@
+# A股资金流看板 · 完整项目文档
+
+> 用途：项目交接 / 在全新项目里重做一版。本文覆盖架构、数据源、字段口径、前端渲染、发布流程、定时任务、已知坑与重建步骤。
+> 文档生成日期：2026-12-11（数据截至 2026-12-11 收盘）。
+
+---
+
+## 1. 项目概览
+
+- 线上地址：https://linmiao073.github.io/fundflow-dashboard/
+- 代码仓库：`https://github.com/linmiao073/fundflow-dashboard`（`main` 为源码分支，`gh-pages` 为发布分支，内容与 main 相同，靠强制推送同步）
+- 形态：纯静态站点，零构建、零框架、零 CDN 依赖。HTML + 原生 JS + SVG 手绘图表。
+- 本地目录：`C:\Users\game-netease\lobsterai\project\fundflow`
+- 数据工作区（采集脚本 + 原始数据库）：`C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert`
+  - `scripts/` 采集与加工脚本
+  - `data/` 原始历史库（JSON）
+- 更新方式：`update_site.ps1` 一条命令完成「采集 → 加工 → 导出 → 发布」，由定时任务在工作日 16:00 调用。
+- 设计取向：手机优先、单列卡片、深色默认 + 浅色可切换；所有数字来自真实接口，采集不完整就拒绝发布。
+
+### 1.1 目录结构
+
+```
+fundflow/                          # 站点（git 仓库）
+├─ index.html                      # 今日整体
+├─ huisu.html                      # 近几日回顾
+├─ duanxian.html                   # 短线情绪
+├─ fishpond.html                   # 养鱼池
+├─ qushi.html                      # 趋势波段
+├─ guojia.html                     # 国家队/ETF
+├─ assets/
+│  ├─ site.css                     # 共用样式 + 主题变量
+│  └─ base.js                      # 共用工具、导航、图表、主题按钮
+├─ data.js                         # window.DATA = {...}（页面直接 <script> 加载）
+├─ data.json                       # 同一份数据的 JSON（给脚本/定时任务读）
+├─ data/sub_flow.json              # ETF 一级市场净申购（由 build_etf_subflow.py 生成）
+├─ sentiment.json                  # 当日情绪原始数据（collect_sentiment.js 输出）
+├─ sentiment_history.json          # 情绪历史
+├─ fishpond.json / fishpond.js     # 养鱼池数据（window.FISH）
+├─ export_data.py                  # 原始库 → data.js/data.json
+├─ build_fishpond.py               # 新浪行业 → fishpond.json/js
+├─ update_site.ps1                 # 每日更新总入口
+├─ update.log                      # 运行日志
+├─ .nojekyll                       # 关闭 GitHub Pages 的 Jekyll
+└─ README.md                       # 面向读者的简版说明
+
+workspace-stockexpert/
+├─ scripts/
+│  ├─ collect_node2.js             # 东财板块资金流（核心）
+│  ├─ collect_sentiment.js         # 涨停/跌停/炸板/连板（情绪）
+│  ├─ collect_ths.py               # 同花顺涨停板块/题材/玄学
+│  ├─ build_board_strength.py      # 题材强度、龙头、梯队
+│  ├─ collect_breadth.py           # 同花顺行业页 → 全市涨跌家数
+│  ├─ collect_etf_share.js         # ETF 份额快照 + 交易所申赎历史
+│  ├─ collect_etf_share_hist.py    # 交易所日度份额区间抓取
+│  └─ build_etf_subflow.py         # 份额变化×收盘价 → 净申购
+└─ data/
+   ├─ flow_history.json            # 板块×日期 主力净流入（元），约 1.2 MB
+   ├─ daily_flow_raw.json          # 当日快照：flow/meta/stocks/etfs
+   ├─ boards_cache.json            # 板块代码-名称缓存（clist 被封时兜底）
+   ├─ etf_watch.json               # 监控 ETF 清单（secid/name）
+   ├─ etf_daily.json / etf_history.json
+   ├─ etf_share_history.json       # 交易所口径份额历史
+   ├─ ths_sentiment.json           # 同花顺题材/涨停原因/玄学/跌停板块
+   ├─ board_strength.json          # 题材强度与龙头
+   ├─ breadth.json                 # 全市涨跌家数（按行业板块）
+   ├─ zt_pool_YYYYMMDD.json        # 东财涨停池原始快照
+   ├─ fishpond_history.json        # 养鱼池板块涨幅快照（算连涨）
+   └─ mainline_watch.json          # 主线监控的人工/半自动配置
+```
+
+---
+
+## 2. 数据流
+
+```
+东财 push2ex / push2delay / push2his ─┐
+同花顺 10jqka（涨停板块、行业页）  ─┼─> scripts/* 采集 ─> data/*.json 原始库
+新浪行业（养鱼池）                ─┤
+沪深交易所（ETF 份额）            ─┘
+                                        │
+                               export_data.py
+                                        │
+                        data.js (window.DATA) + data.json
+                                        │
+                    6 个 HTML 页面（原生 JS 渲染 SVG/DOM）
+                                        │
+                          git push main + gh-pages
+                                        │
+                              GitHub Pages（CDN）
+```
+
+关键原则：**原始库只追加不覆盖，导出层统一口径，前端只渲染不计算业务规则**（累计、去重、同日校验都在 Python 里做完）。
+
+---
+
+## 3. 数据源与采集脚本
+
+### 3.1 板块资金流：`collect_node2.js`
+
+- 数据源：东方财富
+  - K 线资金流：`https://push2delay.eastmoney.com` 或 `https://push2his.eastmoney.com`
+    `/api/qt/stock/fflow/daykline/get?lmt=0&klt=101&secid=90.<板块代码>&fields1=f1,f2,f3,f7&fields2=f51,f52`
+  - 板块列表：`/api/qt/clist/get?...&fs=m:90+t:2`（`m:90 t:2` 即东财行业板块，约 496 个）
+  - 个股榜：`fs=m:0+t:6` 按 `f62`（主力净额）排序
+- 并发：6 个 worker，单请求 12 ms 间隔，每 100 个 sleep 400 ms；单请求 9 s 超时、3 次重试。
+- 输出：
+  - `daily_flow_raw.json`：`{fetchedAt,total,flowCount,flow,meta,stocks:{marketTop,boards},etfs}`
+  - `flow_history.json`：按板块名合并，`{板块名: {"YYYY-MM-DD": 净流入元}}`，只保留最近 12 日（`lmt=0` 但代码取 `slice(-12)`）
+  - `etf_daily.json` / `etf_history.json`：ETF 当日价格、涨跌幅、成交额、主力净额、近 7 日成交额
+- 兜底：clist 全部失败时读 `boards_cache.json`（只有代码/名称/市值），此时 `meta` 的 pct/turnover 为空、个股榜为空，但资金流仍可跑。
+- 关键校验：`flowCount >= 400`（满额 496）才允许发布，避免半截数据污染历史库。
+
+### 3.2 情绪：`collect_sentiment.js`
+
+- 数据源：东财 `push2ex.eastmoney.com`
+  - 涨停池 `getTopicZTPool`、跌停池 `getTopicDTPool`（`ut=7eea3edcaed734bea9cbfc24409ed989`）
+  - 指数涨跌：`push2.eastmoney.com/api/qt/ulist.np/get?secids=1.000001,0.399001...`
+- 产出：`fundflow/sentiment.json` + `data/sentiment_history.json`
+- 字段：`date(yyyymmdd) / ztCount / dtCount / zbCount / zbr(炸板率) / maxLbc / score / phase / signals[] / high[]（连板梯队）/ dtBoards`
+- 评分：涨停数、连板数、炸板率、最高板、涨跌家数等加权成 0-100 的 `score`，并映射阶段（冰点/分歧/修复/主升等）。
+
+### 3.3 同花顺题材：`collect_ths.py`
+
+- 数据源：
+  - `https://data.10jqka.com.cn/dataapi/...`（涨停板块列表、板块成分、涨停原因）
+  - `https://push2ex.eastmoney.com` 涨停池（补充个股所属行业 `hybk`）
+  - 新浪 K 线（指数备用）
+- 产出 `data/ths_sentiment.json`：
+  - `date`（yyyymmdd）
+  - `themes[]`：`{rank,name,zt,lb,high,codes[],reps[{code,name,reason}]}`
+  - `boardTheme`：行业板块 → `{theme, n, cover}`（该行业涨停股里有多少比例属于某题材）
+  - `xuanxue[]`：公告原文含「羊年/字辈/谐音/生肖/重名」的个股
+  - `dtBoards[]`：跌停板块
+  - `stockConcepts`：个股 → 概念
+- 需要同花顺 cookie/token 时用 `scripts/_ths_token.py` 刷新 `data/ths_token.json`。
+
+### 3.4 题材强度与龙头：`build_board_strength.py`
+
+- 输入：`ths_sentiment.json` + 东财涨停池（并落盘 `zt_pool_YYYYMMDD.json`）
+- 强度指数：`涨停×3 + 连板×2 + 最高板×8 + 三板以上×5`，归一化到 100
+- 只比「合并子题材后的主线组」：子题材与父题材涨停股重合 ≥70% 时并入父题材，同一只票不重复计数
+- 龙头判定：板块内 连板最高 → 首封最早 → 封单最大；且个股所属行业必须在该题材映射的行业里。被多个题材同时收录的「通用票」（如中京电子这种 PCB 票被 7 个题材收录）不当单一板块龙头。
+- 产出 `board_strength.json`：`groups[]`（含 `scoreU/ztU/lbU/maxLbcP/ladderU/leaderU/topTicketU/subs`）、`hyBoards[]`、`topLadder[]`、`summary`、`ztTotal`、`marketMax`
+
+### 3.5 全市涨跌家数：`collect_breadth.py`
+
+- 数据源：同花顺行业页 `https://q.10jqka.com.cn/thshy/`（2 页共 90 个板块）
+- 每板块取：涨跌幅、成交额、净流入、上涨家数、下跌家数、领涨股
+- 合计即全市场（约 580 涨 / 4900 跌时与新浪全市场扫描一致，误差来自停牌与北交所）
+- 为什么不用东财：本机 `push2/push2delay` 常被重置，同花顺行业页稳定。
+- 产出 `breadth.json`：`{date, up, down, total, upRatio, boards[], upBoards[], downBoards[]}`
+
+### 3.6 ETF 份额与净申购
+
+- `collect_etf_share.js`
+  - 上交所：`https://query.sse.com.cn/commonQuery.do?...`（ETF 规模，分页 1000）
+  - 深交所：`https://www.szse.cn/api/report/ShowReport?SHOWTYPE=xlsx&CATALOGID=scsj_fund_jjgm`
+  - 产出/追加 `etf_share_history.json`
+- `collect_etf_share_hist.py <start> <end>`：按区间补抓交易所日度份额（T+1 确认，所以当日份额通常要次日才有）
+- `build_etf_subflow.py`：`净申购 = (当日份额 − 前一日份额) × 收盘价`，聚合为 5 组
+  - 产出 `fundflow/data/sub_flow.json`：`{dates[], note, tabs[{key,name,today,d5,d20,since,series[{d,v,cum}],members,n}]}`
+  - `key`：`all / broad / industry / gold / hs300`（页面只展示前 4 组，`hs300` 预留）
+- 口径提醒：ETF 净申购（一级市场申赎）≠ ETF 二级市场主力净流入，页面上分开展示。
+
+### 3.7 养鱼池：`build_fishpond.py`
+
+- 数据源：新浪行业（49 个行业节点）+ 板块内涨幅榜
+- 活跃度 = 成交额分位 × 65% + |涨跌幅| 分位 × 35%
+- 取 TOP20，每板块取池内最强 3 只（涨幅优先、成交额过滤）
+- 连涨天数读 `data/fishpond_history.json`
+- 产出 `fishpond.json` 与 `fishpond.js`（`window.FISH`，为了 `file://` 本地打开也不跨域）
+
+---
+
+## 4. 数据字典（data.json / data.js）
+
+单位：除特别说明外，资金均为**亿元**，保留 1-2 位小数。原始库为「元」，导出时统一 `/1e8`。
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `generatedAt` | string | 导出时间，北京时间 `YYYY-MM-DD HH:MM` |
+| `date` | string | 数据最新交易日（取 `flow_history.json` 中最大日期） |
+| `market` | array | 近 30 个交易日 `{d, v}`，`v` = 一级行业合计主力净流入 |
+| `today` | object | `{total, top[12], bottom[12], inCount, outCount, detailSum}`；`top/bottom` 元素 `{name,v,pct,rate,cap}` |
+| `cum` | object | `{days:12, up[12], down[12]}`，元素 `{name,v,days}`，`days` = 区间内净流入天数为正的天数 |
+| `history` | object | 见 4.1 |
+| `mainline` | array | 题材主线（真实题材 × 行业资金印证），见 4.2 |
+| `subThemes` | array | 被合并的子题材 `{theme,parent,zt,lb,high}` |
+| `flowCandidates` | array | 旧口径「行业板块组」候选 `{rank,line,rep,boards,d5,d3,today,streak,pct,evidence,upgrade,invalidate,note,series}` |
+| `themes` | array | 同花顺题材前 8：`{rank,name,zt,lb,high,xuanxue,reps[4]}` |
+| `xuanxue` | array | `{code,name,themes,text}`，`text` 为公告原文 |
+| `dtBoards` | array | 跌停板块 |
+| `themesDate` | string | 题材日期 `yyyymmdd` |
+| `themesStale` | bool | 题材日期与行情日期不一致时为 true，且题材字段已被清空 |
+| `breadthStock` | object | `{date,up,down,total,upRatio,upBoards[10],downBoards[8],nBoards}`；板块元素 `{name,up,down,pct,leader,leaderPct}` |
+| `boardStrength` | object | 见 4.3 |
+| `stockConcepts` | object | 个股代码 → 概念数组（只保留当日连板梯队里的票） |
+| `faded` | array | 已退潮 `{line,desc}` |
+| `etf` | array | `{code,name,pct,amount,flow,cum5,vr,isIndex}`，`vr` = 当日成交额 / 近 5 日均额 |
+| `etfSeries` | object | 见 4.4 |
+| `sentiment` | object/null | 情绪原始对象；日期与 `date` 不一致时置 null |
+| `sub` | object | ETF 净申购（同 `data/sub_flow.json` 内容） |
+| `rotation` | array | 近 16 日相邻 TOP10 板块 Jaccard 重合度 `{d,j}` |
+| `stocks` | array | 今日个股主力净流入 TOP10 `{code,name,price,pct,v}` |
+| `regime` | object | 市场状态 `{threeX, ...}`（来自 `mainline_watch.json`） |
+
+### 4.1 `history`（近几日回顾页专用）
+
+```json
+{
+  "days": [
+    {"d":"2026-12-11","total":-277.4,"inCount":190,"outCount":300,
+     "top":[{"name":"其他计算机设备","v":19.1}],
+     "bottom":[{"name":"元件","v":-40.5}]}
+  ],
+  "cum5":  {"days":5,  "up":[{"name":"...","v":34.1,"days":4}], "down":[...]},
+  "cum10": {"days":10, "up":[...], "down":[...]}
+}
+```
+
+- `days` 固定取最近 10 个交易日。
+- `total` 为全市场口径（一级行业合计，与 `market[].v` 同口径）。
+- `inCount/outCount` 为二级及以下板块（去掉 31 个一级行业）中净流入/流出为正/负的个数。
+- `top/bottom` 各 5 个，已按 `_base_name` 去掉 `Ⅱ/Ⅲ/Ⅳ` 后缀去重（避免「白酒Ⅱ」「白酒Ⅲ」同时占榜）。
+- `cum5/cum10` 各取 TOP12/BOTTOM12，同样去重。
+
+### 4.2 `mainline` 元素
+
+```json
+{
+  "rank": 1, "theme": "华为概念", "zt": 12, "lb": 5, "high": "4板",
+  "boards": ["消费电子","光学光电子","通信设备"],
+  "cover": 0.62, "d5": 34.1, "d3": 12.0, "today": 8.2,
+  "reps": [{"code":"002045","name":"国光电器","lb":3,"board":"3板","reason":"..."}],
+  "xuanxue": false,
+  "evidence": "涨停 12 家 / 连板 5 只 / 高度 4板；行业板块 消费电子/光学光电子 涨停股中 62% 属该题材",
+  "upgrade": "题材内出现更高连板 + 板块单日≥20亿净流入",
+  "invalidate": "高位断板无接力，涨停家数连续 2 日缩水 30% 以上",
+  "note": null,
+  "series": [{"d":"2026-12-01","v":3.1}]
+}
+```
+
+- 入选门槛：`zt >= 5` 或 `lb >= 4`。
+- 板块映射优先级：`boardTheme`（同花顺涨停股所属行业）→ `THEME_BOARDS` 关键词兜底（机器人/芯片/人工智能/华为/汽车/消费）。
+- `series` 为映射板块合计的近 10 日资金流。
+
+### 4.3 `boardStrength`
+
+```json
+{
+  "date": "2026-12-11", "ztTotal": 53, "marketMax": "5板", "summary": "...",
+  "groups": [{
+    "name":"机器人","score":100,"zt":14,"lb":6,"maxLbc":4,"maxAny":4,"tag":"主线",
+    "ladder":{"1":10,"2":3,"3":1},
+    "topOwn":"...",
+    "leader":{"code":"...","name":"...","lbc":4,"fbt":"09:31","fund":1.2,"zbc":0,"hybk":"自动化设备","by":"..."},
+    "topTicket":{...},
+    "subs":["人形机器人","减速器"]
+  }],
+  "hyBoards":[{"name":"自动化设备","zt":8,"lb":3,"maxLbc":2,"leader":{...}}],
+  "topLadder":[{"h":"5板","n":2,"stocks":[{"name":"...","owner":"机器人","fbt":"09:35","zbc":1}]}]
+}
+```
+
+- 导出时把内部字段 `scoreU/ztU/lbU/maxLbcP/ladderU/leaderU/topTicketU` 重命名为上表的短名。
+- `hyBoards` 取前 10，`topLadder` 每层最多 8 只。
+
+### 4.4 `etfSeries`
+
+```json
+{
+  "dates": ["2026-11-13", "..."],
+  "rows": [{"code":"510300","name":"沪深300ETF","flows":[1.2,null],"amounts":[30.1,null]}],
+  "total": [{"d":"2026-11-13","v":5.2,"cum":5.2}],
+  "hs300": [{"d":"2026-11-13","v":3.1,"cum":3.1}],
+  "hs300Codes": ["510300"], "hs300Names": ["沪深300ETF(华泰柏瑞)"]
+}
+```
+
+- 窗口 20 个交易日；`null` 表示该 ETF 当日无数据（页面断线处理）。
+- `hs300` 目前只含 `510300`，扩展时在 `export_data.py` 的 `HS300_CODES` 追加（510310 易方达 / 159919 嘉实 / 510330 华夏）。
+
+---
+
+## 5. 口径与业务规则
+
+1. **一级行业列表（`BLACK`）**：31 个申万一级行业名（电子、通信、计算机、医药生物……综合、电力），用于把「全市场」从板块里剥离。计算市场总量时排除 `电力`（避免与「公用事业」重复）。
+2. **市场总量**：`sum(flow[一级行业][d])`，不是所有板块相加（否则二三级板块会重复计入）。
+3. **板块榜**：`uni = flow 中不在 BLACK 的板块`，按当日净流入排序取 TOP12/BOTTOM12。
+4. **去重**：东财存在「白酒Ⅱ/白酒Ⅲ」这类同源分级板块，榜单与累计榜统一用正则 `[ⅡⅢⅣ]+$` 去后缀，同名只保留第一个。
+5. **同日校验（重要）**：
+   - `sentiment.date != date` → `sentiment = null`（页面不显示情绪徽章）
+   - `ths.date != date` → `themesStale = true`，清空 `themes/boardTheme/dtBoards`
+   - `board_strength.date`、`breadth.date` 与 `date` 不一致 → 对应块置空
+   - 原因：盘中重跑时板块 daykline 还是上一交易日，情绪/题材却是当日盘中，混在一起会「串日」。
+6. **情绪展示**：炸板率取整百分比（`>1` 视为已是百分数，`<=1` 乘 100）；最高连板取整。
+7. **题材合并**：子题材与已接受题材的涨停股重合 ≥70% → 记为 `subThemes`，不单独占主线名额。
+8. **玄学**：只在公告原文出现「羊年/字辈/谐音/生肖/重名」等字样时标记，不臆测。
+9. **龙头**：连板最高 → 首封最早 → 封单最大，且行业必须匹配题材映射；多题材通用票不当单一龙头。
+10. **ETF 申赎**：`(当日份额 − 前一日份额) × 收盘价`，份额为交易所 T 日规模、T+1 确认；与二级市场主力净流入不是同一指标。
+11. **涨跌家数**：同花顺行业页 90 个板块逐板块汇总，与全市场扫描有少量误差（停牌、北交所）。
+12. **旋转指标**：相邻两日 TOP10 板块的 Jaccard 系数，衡量轮动速度。
+
+---
+
+## 6. 前端实现
+
+### 6.1 页面清单
+
+| 文件 | 标题 | 主要内容 |
+|---|---|---|
+| `index.html` | A股资金流 · 今日整体 | 4 个 KPI（今日/近5日/流入流出板块数/第一主线）、近 30 日柱状、市场状态与宽度、全市涨跌家数（板块榜）、今日流入/流出 TOP12 |
+| `huisu.html` | 近几日回顾 · 大盘资金流向 | 近 10 日净流入柱 + 累计线、逐日明细表、近 5/10 日板块累计 TOP12（chip 切换） |
+| `duanxian.html` | 短线情绪 · 涨停题材 | 情绪分与阶段、连板高度分布、题材主线榜、板块强度与龙头、玄学炒作、涨停板块 TOP10、连板板块、高位板梯队、跌停/退潮板块 |
+| `fishpond.html` | 养鱼池 · 板块活跃度 TOP20 | 板块排名 + 每板块鱼池格（最强 3 只、红绿强度牌、连涨标记） |
+| `qushi.html` | 趋势波段 · 主线与板块资金 | 主线监控（题材 × 行业印证）、今日与 12 日板块资金榜、旧口径行业候选、已退潮 |
+| `guojia.html` | 国家队 · ETF 申赎与宽基资金 | ETF 净申购 4 个页签（全A/宽基/行业/黄金）、沪深300ETF 主力净流入、每支 ETF 缩略图与热力图、监控 ETF 明细、个股 TOP10 |
+
+每个页面结构统一：
+
+```html
+<script src="data.js"></script>
+<script src="assets/base.js"></script>
+<script>
+  const body = APP.mount({ page: 'index.html', title: 'A股资金流 · 今日整体' });
+  // 然后用 APP.$ / APP.fmt / APP.rows / APP.barLine 渲染
+</script>
+```
+
+`fishpond.html` 额外加载 `fishpond.js`，用 `window.FISH`，并传 `suffix:''`（数据时间与主力资金不同源）。
+
+### 6.2 `assets/base.js` 提供的能力
+
+- `APP.D`：`window.DATA`
+- `APP.$(id)`：`getElementById`
+- `APP.fmt(v,d)` / `APP.fmt0`：带正负号的数字格式化，`null` 显示 `-`
+- `APP.cls(v)`：`up/dn` 类名（红涨绿跌）
+- `APP.esc(s)`：HTML 转义
+- `APP.nav(active)`：顶部 6 页导航
+- `APP.mount({page,title,badges,suffix,foot})`：注入 `nav + header + #body + footer`，写日期、徽章、主题按钮，返回 `#body` 元素
+- `APP.barLine(el, rows, opt)`：SVG 柱 + 累计折线，`rows` 元素 `{d,v,cum}`，自适应零轴、刻度、每 4 日一个 x 标签
+- `APP.rows(el, list, withPct)`：横向条形榜，红涨绿跌，可选显示涨跌幅
+- `APP.defaultFoot()`：默认页脚口径说明
+
+### 6.3 主题系统（2026-12-08 新增）
+
+- 默认深色：`:root { --bg:#0b0e14; --bg2:#121722; --card:#151b27; --card2:#1a2231; --line:#232c3d; --txt:#e6ebf5; --dim:#8a95a8; --dim2:#5d6879; --up:#f0483e; --dn:#22b573; --acc:#4a8cff; --warn:#f5a623; --r:14px }`
+- 浅色：`:root[data-theme="light"] { ... }` 覆盖同一组变量（背景 `#f7f9fc`、卡片白、文字 `#1c2635`、涨 `#d93a30`、跌 `#128a55`、主色 `#2f6fd0`）
+- 因为页面大量用变量，覆盖 `:root` 即可整体换肤；少数硬编码的灰字/标签/热力图底色另有 `[data-theme="light"] .xxx` 逐条覆盖（见 `site.css` 第 1 节末尾）
+- 按钮：`base.js` 在 header 右侧注入 `<button id="themeBtn">`，点击切换 `document.documentElement.dataset.theme`，写 `localStorage['ff-theme']`；页面加载时先读 localStorage 再渲染，避免闪白
+- 页面内联颜色已改为 CSS 变量（`var(--warn)`、`var(--dim)`、`var(--dim2)`、`var(--ok)`、`var(--card2)`）
+
+### 6.4 图表
+
+- 全部手写 SVG，无图表库。
+- 柱状：`barLine` 用 `viewBox="0 0 900 250"`，`preserveAspectRatio` 自适应宽度；零轴居中，左轴为当日值，右轴为累计值。
+- 热力图：`guojia.html` 用单元格背景 `rgba(240,72,62,a)` / `rgba(34,181,115,a)`，透明度按绝对值归一化。
+- 移动端：`.wrap` 最大宽 980px，卡片单列；表格外层 `overflow-x:auto`。
+
+---
+
+## 7. 导出层：`export_data.py`
+
+执行顺序与要点：
+
+1. 读 `flow_history.json`、`daily_flow_raw.json`、`etf_daily.json`、`etf_history.json`、`mainline_watch.json`、`sentiment.json`、`ths_sentiment.json`、`board_strength.json`、`breadth.json`、`sub_flow.json`。
+2. 计算 `dates`（所有板块日期并集排序），`today = dates[-1]`。
+3. 同日校验（情绪/题材/强度/宽度），不一致置空。
+4. 市场序列：近 30 日一级行业合计。
+5. 今日榜：二级板块 TOP12/BOTTOM12，拼 `pct/rate/cap`（来自 `daily_flow_raw.meta`）。
+6. 12 日累计榜。
+7. `history`：近 10 日逐日明细 + 5/10 日累计（去重）。
+8. `mainline`：题材门槛、子题材合并、板块映射、10 日序列、代表股、证据/升级/失效条件。
+9. `flowCandidates`：旧口径行业组。
+10. ETF：今日列表 + `cum5` + 量比；`etfSeries` 20 日矩阵；沪深300 合计。
+11. 轮动、个股 TOP10、regime。
+12. 写出 `data.js`（`window.DATA = ...;`，`ensure_ascii=False, indent=1`）与 `data.json`。
+13. 打印 `date / market points / mainline / etf / bytes` 供日志核对。
+
+重建时最容易漏的三件事：**单位换算（元→亿）**、**一级行业合计口径**、**同日校验**。
+
+---
+
+## 8. 发布流程：`update_site.ps1`
+
+```powershell
+$WS   = "...\workspace-stockexpert"
+$SITE = "...\project\fundflow"
+$env:PYTHONIOENCODING = "utf-8"
+
+node scripts\collect_node2.js          # 板块资金流 + ETF 行情
+# 校验 daily_flow_raw.flowCount >= 400，否则 exit 2（不发布）
+node scripts\collect_sentiment.js      # 情绪
+python scripts\collect_ths.py          # 同花顺题材/玄学/跌停板块
+python scripts\build_board_strength.py # 强度/龙头/梯队
+python scripts\collect_breadth.py      # 全市涨跌家数
+node scripts\collect_etf_share.js      # ETF 份额快照
+python scripts\collect_etf_share_hist.py <今天-12天> <今天>
+python scripts\build_etf_subflow.py    # 净申购
+python build_fishpond.py               # 养鱼池
+python export_data.py                  # data.js / data.json
+git add -A
+git commit -m "data: <日期> fund flow update"
+git push origin main
+git push -f origin main:gh-pages
+```
+
+- 日志逐行写 `update.log`（`[时间] 步骤: 输出`）。
+- 任一采集失败不阻断后续（`$ErrorActionPreference = "Continue"`），但 `flowCount` 校验会阻断发布。
+- `gh-pages` 用强制推送保持与 `main` 完全一致，避免历史分叉。
+- GitHub Pages 静态资源有约 10 分钟 CDN 缓存；刚推送后刷新可能还是旧 `data.js`，加 `?v=时间戳` 可绕过。
+
+首次建站需要：仓库 Settings → Pages → Source 选 `gh-pages` 分支根目录；根目录放 `.nojekyll`。
+
+---
+
+## 9. 定时任务
+
+| 时间（Asia/Shanghai） | Job | 作用 |
+|---|---|---|
+| 工作日 15:35 | `6343b376-9c84-425f-8311-58d081a613dc`「每日资金流向复盘」 | 采集资金流，写 `data/report.md`（只产报告） |
+| 工作日 15:45 | `5bc2fc9b-56b6-4b09-ab17-765a110f5801`「A股每日收盘复盘」 | 跑 `daily_review/daily_review.py`，写 `reports/report_YYYYMMDD.md`（只产报告） |
+| 工作日 16:00 | `e3c7711d-4c9b-4e89-8dae-cc7dcd28e777`「资金流看板每日更新+推送」 | 跑 `update_site.ps1` → 发布 → 读 `data.json` 推 200 字简报 |
+
+16:00 job 配置要点：
+
+```json
+{
+  "schedule": {"kind":"cron","expr":"0 16 * * 1-5","tz":"Asia/Shanghai"},
+  "sessionTarget": "current",
+  "payload": {"kind":"agentTurn","timeoutSeconds":1800,"message":"...运行 update_site.ps1，失败报错不编数据，成功读 data.json 出简报..."},
+  "delivery": {"mode":"announce"}
+}
+```
+
+**历史教训**：早期的 15:35/15:45 两个 job 只「采集 + 写报告」，从不执行 `export_data.py`，也从不 git push，所以站点数据长期停在 11-25。重建时务必把「发布」纳入同一个 job，或单独设一个发布 job。
+
+---
+
+## 10. 已知坑与排障
+
+1. **东财域名不稳定**：本机长期屏蔽/重置 `push2.eastmoney.com`、`push2delay`、`push2his`，但可用性会波动；`collect_node2.js` 已做多 host 轮询 + 缓存兜底。若 `flowCount` 长期 < 400，优先查这三个域名的连通性。
+2. **盘中重跑串日**：板块日 K 资金流在盘中仍是上一交易日，情绪/题材却是当日实时。导出层的同日校验会把不一致的块置空，页面表现为「今天只有资金流，没有情绪/题材」，属预期行为；收盘后重跑即恢复。
+3. **Pages 缓存**：推送成功 ≠ 线上立即生效，约 10 分钟；验证时加 `?v=` 参数，并检查 `data.js` 里的 `generatedAt`。
+4. **ETF 份额 T+1**：当日份额要次日早上才确认，16:00 跑出来的「今日净申购」可能是前一日口径；`sub_flow.json` 的 `note` 已注明。
+5. **同花顺 token 过期**：`collect_ths.py` 报鉴权失败时，先跑 `_ths_token.py` 刷新 `ths_token.json`。
+6. **板块名截断**：东财涨停池的 `hybk` 是截断名（如「汽车零部」），导出层 `board_to_flow()` 用前缀匹配映射回完整板块名。
+7. **分级板块重复**：`白酒Ⅱ/Ⅲ`、`证券Ⅱ/Ⅲ` 等必须去后缀，否则榜单被同源板块刷屏。
+8. **GBK/编码**：Windows 下跑 Python 前设 `PYTHONIOENCODING=utf-8`；写文件统一 `utf-8`、`ensure_ascii=False`。
+9. **`file://` 跨域**：`data.js`/`fishpond.js` 用 `window.DATA`/`window.FISH` 赋值而不是 `fetch`，保证本地双击也能看。
+10. **删除/覆盖原始库**：`flow_history.json` 是唯一历史资产（约 1.2 MB），任何脚本都只应 merge，不应重建。重建项目时先把它整份复制过去。
+
+---
+
+## 11. 在新项目重做一版的步骤
+
+### 阶段一：骨架（半天）
+
+1. 建目录 `fundflow/`，放 `index.html`、`assets/site.css`、`assets/base.js`、`.nojekyll`。
+2. 写 `base.js` 的 `mount/nav/fmt/rows/barLine`，先用假数据把首页跑通。
+3. 定 CSS 变量（深色 + `[data-theme="light"]`），把主题按钮接上 localStorage。
+4. 建 GitHub 仓库，开 Pages（`gh-pages` 分支），确认能访问。
+
+### 阶段二：数据管线（1-2 天）
+
+5. 复制 `flow_history.json`；写 `collect_node2.js`（多 host + 缓存兜底 + `flowCount` 校验）。
+6. 写 `collect_sentiment.js`、`collect_ths.py`、`build_board_strength.py`、`collect_breadth.py`。
+7. 写 `export_data.py`，先只导出 `date/market/today/cum`，页面能显示今日与 30 日趋势。
+8. 加 `history` 与 `huisu.html`，验证近 10 日累计与逐日明细。
+9. 加情绪/题材/强度/宽度，完成 `duanxian.html`。
+10. 加 ETF（`collect_etf_share*.js/py`、`build_etf_subflow.py`）与 `guojia.html`。
+11. 加 `build_fishpond.py` 与 `fishpond.html`。
+12. 加 `qushi.html`（主线 + 旧口径候选 + 退潮）。
+
+### 阶段三：自动化（半天）
+
+13. 写 `update_site.ps1`，本地手动跑通一次，检查 `update.log` 每步都有输出。
+14. 建 16:00 定时任务（agentTurn，`timeoutSeconds: 1800`，`delivery: announce`），首次用 `run` 强制触发验证。
+15. 验证：线上 `data.js` 的 `generatedAt` 是当天、`date` 是最近交易日、`history.days` 长度 10、`cum5.up` 无 Ⅱ/Ⅲ 重复。
+
+### 验收清单
+
+- 首页 4 个 KPI 与 `data.json` 对得上；30 日柱状无断点。
+- `huisu.html` 近 10 日累计与逐日求和一致；chip 切换 5/10 日正常。
+- 情绪徽章只在 `sentiment.date == date` 时出现。
+- 题材页的龙头不属于多个题材（通用票已排除）。
+- 浅色/深色切换后刷新仍保持；表格、热力图、SVG 坐标轴都可读。
+- 手机上 375px 宽无横向溢出。
+- 定时任务连续 2 个交易日成功，`update.log` 有 `=== done ===`。
+
+---
+
+## 12. 维护备忘
+
+- 新增页面：在 `base.js` 的 `PAGES` 数组加一行，`mount({page,title})` 时 `page` 与文件名一致即可高亮导航。
+- 新增板块口径：改 `export_data.py` 的 `BLACK` / `THEME_BOARDS`，不要改前端。
+- 新增 ETF：改 `data/etf_watch.json` 的 `items`（`secid` 形如 `1.510300`），历史会自动从下次采集开始累积。
+- 扩展沪深300 家族：改 `export_data.py` 的 `HS300_CODES`。
+- 改累计窗口：`history.cum5/cum10` 与页面 chip 同步改；`cum`（12 日）是趋势页在用，别混。
+- 数据回补：直接把缺失日期的板块资金写入 `flow_history.json`（元），再跑 `export_data.py`，前端无需改。
+
+---
+
+*本文档由项目现状反向整理，字段与脚本行为以 2026-12-11 版本为准。*
