@@ -1,112 +1,13 @@
 {
  "date": "2026-12-11",
- "generatedAt": "2026-12-11 08:00",
- "source": "新浪行业（49个）+ 板块内涨幅榜；活跃度=成交额分位×65%+|涨跌幅|分位×35%",
- "total": 9071.145933529999,
+ "generatedAt": "2026-12-11 20:59",
+ "source": "新浪行业（49个）+ 板块内涨幅榜；入池热度=成交额分位×60%+涨跌幅方向分位×40%；活跃度另计",
+ "total": 9071.14593353,
  "up": 31,
  "down": 17,
  "ponds": [
   {
    "rank": 1,
-   "node": "new_dzqj",
-   "name": "电子器件",
-   "raw": "电子器件",
-   "tag": "元件·PCB·LED",
-   "pct": -2.67,
-   "amount": 953.1,
-   "act": 97.9,
-   "score": 43,
-   "streak": 0,
-   "fish": [
-    {
-     "code": "002045",
-     "name": "国光电器",
-     "pct": 10.023,
-     "amount": 4.8010273
-    },
-    {
-     "code": "300269",
-     "name": "联建光电",
-     "pct": 3.324,
-     "amount": 1.07676805
-    },
-    {
-     "code": "300220",
-     "name": "金运激光",
-     "pct": 2.527,
-     "amount": 0.28009601
-    }
-   ],
-   "error": null
-  },
-  {
-   "rank": 2,
-   "node": "new_dzxx",
-   "name": "电子信息",
-   "raw": "电子信息",
-   "tag": "软件·通信·算力",
-   "pct": -1.8,
-   "amount": 1566.3,
-   "act": 94.8,
-   "score": 46,
-   "streak": 0,
-   "fish": [
-    {
-     "code": "600571",
-     "name": "信雅达",
-     "pct": 10.046,
-     "amount": 4.25854036
-    },
-    {
-     "code": "600797",
-     "name": "浙大网新",
-     "pct": 10.014,
-     "amount": 11.33790406
-    },
-    {
-     "code": "002017",
-     "name": "东信和平",
-     "pct": 10.0,
-     "amount": 13.39336743
-    }
-   ],
-   "error": null
-  },
-  {
-   "rank": 3,
-   "node": "new_ysjs",
-   "name": "有色",
-   "raw": "有色金属",
-   "tag": "铜铝·稀土·贵金属",
-   "pct": -2.07,
-   "amount": 378.2,
-   "act": 92.2,
-   "score": 44,
-   "streak": 0,
-   "fish": [
-    {
-     "code": "600768",
-     "name": "富邦新材",
-     "pct": 2.515,
-     "amount": 0.27468497
-    },
-    {
-     "code": "002295",
-     "name": "精艺股份",
-     "pct": 1.667,
-     "amount": 0.28486596
-    },
-    {
-     "code": "002333",
-     "name": "罗普斯金",
-     "pct": 0.897,
-     "amount": 0.14171126
-    }
-   ],
-   "error": null
-  },
-  {
-   "rank": 4,
    "node": "new_jdhy",
    "name": "家电",
    "raw": "家电行业",
@@ -114,6 +15,7 @@
    "pct": 3.02,
    "amount": 268.1,
    "act": 87.6,
+   "heat": 88.5,
    "score": 92,
    "streak": 1,
    "fish": [
@@ -139,40 +41,7 @@
    "error": null
   },
   {
-   "rank": 5,
-   "node": "new_nlmy",
-   "name": "农业",
-   "raw": "农林牧渔",
-   "tag": "养殖·种植",
-   "pct": 1.37,
-   "amount": 237.0,
-   "act": 76.7,
-   "score": 79,
-   "streak": 1,
-   "fish": [
-    {
-     "code": "300313",
-     "name": "天山生物",
-     "pct": 20.0,
-     "amount": 2.84371584
-    },
-    {
-     "code": "600467",
-     "name": "好当家",
-     "pct": 10.086,
-     "amount": 15.47265725
-    },
-    {
-     "code": "002696",
-     "name": "百洋股份",
-     "pct": 10.057,
-     "amount": 4.09645598
-    }
-   ],
-   "error": null
-  },
-  {
-   "rank": 6,
+   "rank": 2,
    "node": "new_dlhy",
    "name": "电力",
    "raw": "电力行业",
@@ -180,6 +49,7 @@
    "pct": 1.14,
    "amount": 247.4,
    "act": 75.0,
+   "heat": 79.6,
    "score": 75,
    "streak": 1,
    "fish": [
@@ -205,7 +75,41 @@
    "error": null
   },
   {
-   "rank": 7,
+   "rank": 3,
+   "node": "new_nlmy",
+   "name": "农业",
+   "raw": "农林牧渔",
+   "tag": "养殖·种植",
+   "pct": 1.37,
+   "amount": 237.0,
+   "act": 76.7,
+   "heat": 79.6,
+   "score": 79,
+   "streak": 1,
+   "fish": [
+    {
+     "code": "300313",
+     "name": "天山生物",
+     "pct": 20.0,
+     "amount": 2.84371584
+    },
+    {
+     "code": "600467",
+     "name": "好当家",
+     "pct": 10.086,
+     "amount": 15.47265725
+    },
+    {
+     "code": "002696",
+     "name": "百洋股份",
+     "pct": 10.057,
+     "amount": 4.09645598
+    }
+   ],
+   "error": null
+  },
+  {
+   "rank": 4,
    "node": "new_sybh",
    "name": "商业百货",
    "raw": "商业百货",
@@ -213,6 +117,7 @@
    "pct": 1.02,
    "amount": 242.3,
    "act": 72.9,
+   "heat": 77.4,
    "score": 73,
    "streak": 1,
    "fish": [
@@ -238,7 +143,7 @@
    "error": null
   },
   {
-   "rank": 8,
+   "rank": 5,
    "node": "new_qczz",
    "name": "汽车",
    "raw": "汽车制造",
@@ -246,6 +151,7 @@
    "pct": 0.58,
    "amount": 345.5,
    "act": 70.7,
+   "heat": 74.9,
    "score": 67,
    "streak": 1,
    "fish": [
@@ -271,6 +177,108 @@
    "error": null
   },
   {
+   "rank": 6,
+   "node": "new_jxhy",
+   "name": "机械设备",
+   "raw": "机械行业",
+   "tag": "设备·工程机械",
+   "pct": -0.2,
+   "amount": 712.4,
+   "act": 66.7,
+   "heat": 69.4,
+   "score": 54,
+   "streak": 0,
+   "fish": [
+    {
+     "code": "000530",
+     "name": "冰山冷热",
+     "pct": 9.983,
+     "amount": 13.81965794
+    },
+    {
+     "code": "600149",
+     "name": "廊坊发展",
+     "pct": 9.949,
+     "amount": 0.53164818
+    },
+    {
+     "code": "300427",
+     "name": "红相股份",
+     "pct": 7.379,
+     "amount": 5.51547428
+    }
+   ],
+   "error": null
+  },
+  {
+   "rank": 7,
+   "node": "new_jdly",
+   "name": "旅游酒店",
+   "raw": "酒店旅游",
+   "tag": "景区·酒店",
+   "pct": 1.99,
+   "amount": 105.2,
+   "act": 65.2,
+   "heat": 68.9,
+   "score": 79,
+   "streak": 1,
+   "fish": [
+    {
+     "code": "600706",
+     "name": "曲江文旅",
+     "pct": 10.044,
+     "amount": 3.55071497
+    },
+    {
+     "code": "000978",
+     "name": "桂林旅游",
+     "pct": 10.015,
+     "amount": 9.46175596
+    },
+    {
+     "code": "000888",
+     "name": "峨眉山Ａ",
+     "pct": 9.992,
+     "amount": 2.53136366
+    }
+   ],
+   "error": null
+  },
+  {
+   "rank": 8,
+   "node": "new_ljhy",
+   "name": "白酒",
+   "raw": "酿酒行业",
+   "tag": "",
+   "pct": 0.16,
+   "amount": 268.4,
+   "act": 57.7,
+   "heat": 66.8,
+   "score": 56,
+   "streak": 1,
+   "fish": [
+    {
+     "code": "600197",
+     "name": "伊力特",
+     "pct": 1.81,
+     "amount": 0.9652912
+    },
+    {
+     "code": "600519",
+     "name": "贵州茅台",
+     "pct": 1.08,
+     "amount": 76.31113358
+    },
+    {
+     "code": "600809",
+     "name": "山西汾酒",
+     "pct": 0.259,
+     "amount": 25.16797326
+    }
+   ],
+   "error": null
+  },
+  {
    "rank": 9,
    "node": "new_jrhy",
    "name": "大金融",
@@ -279,6 +287,7 @@
    "pct": -0.3,
    "amount": 449.6,
    "act": 68.3,
+   "heat": 65.5,
    "score": 53,
    "streak": 0,
    "fish": [
@@ -305,237 +314,6 @@
   },
   {
    "rank": 10,
-   "node": "new_hghy",
-   "name": "化工",
-   "raw": "化工行业",
-   "tag": "",
-   "pct": -0.47,
-   "amount": 326.3,
-   "act": 67.1,
-   "score": 50,
-   "streak": 0,
-   "fish": [
-    {
-     "code": "000818",
-     "name": "航锦科技",
-     "pct": 10.021,
-     "amount": 3.19783315
-    },
-    {
-     "code": "002476",
-     "name": "新叶股份",
-     "pct": 7.219,
-     "amount": 0.61110101
-    },
-    {
-     "code": "600160",
-     "name": "巨化股份",
-     "pct": 6.865,
-     "amount": 15.78305453
-    }
-   ],
-   "error": null
-  },
-  {
-   "rank": 11,
-   "node": "new_jxhy",
-   "name": "机械设备",
-   "raw": "机械行业",
-   "tag": "设备·工程机械",
-   "pct": -0.2,
-   "amount": 712.4,
-   "act": 66.7,
-   "score": 54,
-   "streak": 0,
-   "fish": [
-    {
-     "code": "000530",
-     "name": "冰山冷热",
-     "pct": 9.983,
-     "amount": 13.81965794
-    },
-    {
-     "code": "600149",
-     "name": "廊坊发展",
-     "pct": 9.949,
-     "amount": 0.53164818
-    },
-    {
-     "code": "300427",
-     "name": "红相股份",
-     "pct": 7.379,
-     "amount": 5.51547428
-    }
-   ],
-   "error": null
-  },
-  {
-   "rank": 12,
-   "node": "new_jdly",
-   "name": "旅游酒店",
-   "raw": "酒店旅游",
-   "tag": "景区·酒店",
-   "pct": 1.99,
-   "amount": 105.2,
-   "act": 65.2,
-   "score": 79,
-   "streak": 1,
-   "fish": [
-    {
-     "code": "600706",
-     "name": "曲江文旅",
-     "pct": 10.044,
-     "amount": 3.55071497
-    },
-    {
-     "code": "000978",
-     "name": "桂林旅游",
-     "pct": 10.015,
-     "amount": 9.46175596
-    },
-    {
-     "code": "000888",
-     "name": "峨眉山Ａ",
-     "pct": 9.992,
-     "amount": 2.53136366
-    }
-   ],
-   "error": null
-  },
-  {
-   "rank": 13,
-   "node": "new_yqyb",
-   "name": "仪器仪表",
-   "raw": "仪器仪表",
-   "tag": "仪表·检测",
-   "pct": -1.02,
-   "amount": 174.9,
-   "act": 65.2,
-   "score": 42,
-   "streak": 0,
-   "fish": [
-    {
-     "code": "002058",
-     "name": "紫竹高科",
-     "pct": 5.511,
-     "amount": 2.95660825
-    },
-    {
-     "code": "300417",
-     "name": "南华仪器",
-     "pct": 3.355,
-     "amount": 0.38074709
-    },
-    {
-     "code": "601567",
-     "name": "三星电气",
-     "pct": 3.176,
-     "amount": 2.08519915
-    }
-   ],
-   "error": null
-  },
-  {
-   "rank": 14,
-   "node": "new_ylqx",
-   "name": "医疗器械",
-   "raw": "医疗器械",
-   "tag": "器械·耗材",
-   "pct": 2.42,
-   "amount": 71.5,
-   "act": 59.8,
-   "score": 79,
-   "streak": 1,
-   "fish": [
-    {
-     "code": "002432",
-     "name": "九安医疗",
-     "pct": 9.998,
-     "amount": 18.10826009
-    },
-    {
-     "code": "600055",
-     "name": "万东医疗",
-     "pct": 5.94,
-     "amount": 1.67410263
-    },
-    {
-     "code": "300298",
-     "name": "三诺生物",
-     "pct": 5.552,
-     "amount": 3.58042903
-    }
-   ],
-   "error": null
-  },
-  {
-   "rank": 15,
-   "node": "new_jtys",
-   "name": "交运",
-   "raw": "交通运输",
-   "tag": "航空·航运·物流",
-   "pct": 0.64,
-   "amount": 175.3,
-   "act": 57.7,
-   "score": 62,
-   "streak": 1,
-   "fish": [
-    {
-     "code": "000421",
-     "name": "南京公用",
-     "pct": 6.197,
-     "amount": 0.97599521
-    },
-    {
-     "code": "002627",
-     "name": "三峡旅游",
-     "pct": 4.672,
-     "amount": 2.26612934
-    },
-    {
-     "code": "600115",
-     "name": "中国东航",
-     "pct": 4.373,
-     "amount": 7.45283658
-    }
-   ],
-   "error": null
-  },
-  {
-   "rank": 16,
-   "node": "new_ljhy",
-   "name": "白酒",
-   "raw": "酿酒行业",
-   "tag": "",
-   "pct": 0.16,
-   "amount": 268.4,
-   "act": 57.7,
-   "score": 56,
-   "streak": 1,
-   "fish": [
-    {
-     "code": "600197",
-     "name": "伊力特",
-     "pct": 1.81,
-     "amount": 0.9652912
-    },
-    {
-     "code": "600519",
-     "name": "贵州茅台",
-     "pct": 1.08,
-     "amount": 76.31113358
-    },
-    {
-     "code": "600809",
-     "name": "山西汾酒",
-     "pct": 0.259,
-     "amount": 25.16797326
-    }
-   ],
-   "error": null
-  },
-  {
-   "rank": 17,
    "node": "new_swzz",
    "name": "医药",
    "raw": "生物制药",
@@ -543,6 +321,7 @@
    "pct": -0.08,
    "amount": 283.1,
    "act": 57.6,
+   "heat": 63.8,
    "score": 52,
    "streak": 0,
    "fish": [
@@ -568,7 +347,75 @@
    "error": null
   },
   {
-   "rank": 18,
+   "rank": 11,
+   "node": "new_ylqx",
+   "name": "医疗器械",
+   "raw": "医疗器械",
+   "tag": "器械·耗材",
+   "pct": 2.42,
+   "amount": 71.5,
+   "act": 59.8,
+   "heat": 63.4,
+   "score": 79,
+   "streak": 1,
+   "fish": [
+    {
+     "code": "002432",
+     "name": "九安医疗",
+     "pct": 9.998,
+     "amount": 18.10826009
+    },
+    {
+     "code": "600055",
+     "name": "万东医疗",
+     "pct": 5.94,
+     "amount": 1.67410263
+    },
+    {
+     "code": "300298",
+     "name": "三诺生物",
+     "pct": 5.552,
+     "amount": 3.58042903
+    }
+   ],
+   "error": null
+  },
+  {
+   "rank": 12,
+   "node": "new_jtys",
+   "name": "交运",
+   "raw": "交通运输",
+   "tag": "航空·航运·物流",
+   "pct": 0.64,
+   "amount": 175.3,
+   "act": 57.7,
+   "heat": 63.0,
+   "score": 62,
+   "streak": 1,
+   "fish": [
+    {
+     "code": "000421",
+     "name": "南京公用",
+     "pct": 6.197,
+     "amount": 0.97599521
+    },
+    {
+     "code": "002627",
+     "name": "三峡旅游",
+     "pct": 4.672,
+     "amount": 2.26612934
+    },
+    {
+     "code": "600115",
+     "name": "中国东航",
+     "pct": 4.373,
+     "amount": 7.45283658
+    }
+   ],
+   "error": null
+  },
+  {
+   "rank": 13,
    "node": "new_cmyl",
    "name": "传媒",
    "raw": "传媒娱乐",
@@ -576,6 +423,7 @@
    "pct": 1.26,
    "amount": 92.6,
    "act": 57.2,
+   "heat": 62.1,
    "score": 70,
    "streak": 1,
    "fish": [
@@ -601,40 +449,41 @@
    "error": null
   },
   {
-   "rank": 19,
-   "node": "new_mthy",
-   "name": "煤炭",
-   "raw": "煤炭行业",
-   "tag": "动力煤·焦煤",
-   "pct": -0.33,
-   "amount": 189.8,
-   "act": 56.7,
-   "score": 48,
+   "rank": 14,
+   "node": "new_dzxx",
+   "name": "电子信息",
+   "raw": "电子信息",
+   "tag": "软件·通信·算力",
+   "pct": -1.8,
+   "amount": 1566.3,
+   "act": 94.8,
+   "heat": 61.7,
+   "score": 46,
    "streak": 0,
    "fish": [
     {
-     "code": "600121",
-     "name": "郑州煤电",
-     "pct": 3.765,
-     "amount": 4.61162025
+     "code": "600571",
+     "name": "信雅达",
+     "pct": 10.046,
+     "amount": 4.25854036
     },
     {
-     "code": "600792",
-     "name": "云煤能源",
-     "pct": 2.95,
-     "amount": 1.08851515
+     "code": "600797",
+     "name": "浙大网新",
+     "pct": 10.014,
+     "amount": 11.33790406
     },
     {
-     "code": "600721",
-     "name": "百花医药",
-     "pct": 2.346,
-     "amount": 2.90865263
+     "code": "002017",
+     "name": "东信和平",
+     "pct": 10.0,
+     "amount": 13.39336743
     }
    ],
    "error": null
   },
   {
-   "rank": 20,
+   "rank": 15,
    "node": "new_sphy",
    "name": "食品饮料",
    "raw": "食品行业",
@@ -642,6 +491,7 @@
    "pct": 0.73,
    "amount": 173.1,
    "act": 56.4,
+   "heat": 61.3,
    "score": 63,
    "streak": 1,
    "fish": [
@@ -662,6 +512,176 @@
      "name": "海欣食品",
      "pct": 5.485,
      "amount": 4.12159475
+    }
+   ],
+   "error": null
+  },
+  {
+   "rank": 16,
+   "node": "new_fzxl",
+   "name": "服装",
+   "raw": "服装鞋类",
+   "tag": "",
+   "pct": 0.99,
+   "amount": 97.0,
+   "act": 52.7,
+   "heat": 59.1,
+   "score": 65,
+   "streak": 1,
+   "fish": [
+    {
+     "code": "600272",
+     "name": "开开实业",
+     "pct": 6.218,
+     "amount": 3.73939797
+    },
+    {
+     "code": "002327",
+     "name": "富安娜",
+     "pct": 4.821,
+     "amount": 1.54446408
+    },
+    {
+     "code": "002029",
+     "name": "七 匹 狼",
+     "pct": 4.225,
+     "amount": 3.3162493
+    }
+   ],
+   "error": null
+  },
+  {
+   "rank": 17,
+   "node": "new_hghy",
+   "name": "化工",
+   "raw": "化工行业",
+   "tag": "",
+   "pct": -0.47,
+   "amount": 326.3,
+   "act": 67.1,
+   "heat": 59.1,
+   "score": 50,
+   "streak": 0,
+   "fish": [
+    {
+     "code": "000818",
+     "name": "航锦科技",
+     "pct": 10.021,
+     "amount": 3.19783315
+    },
+    {
+     "code": "002476",
+     "name": "新叶股份",
+     "pct": 7.219,
+     "amount": 0.61110101
+    },
+    {
+     "code": "600160",
+     "name": "巨化股份",
+     "pct": 6.865,
+     "amount": 15.78305453
+    }
+   ],
+   "error": null
+  },
+  {
+   "rank": 18,
+   "node": "new_dzqj",
+   "name": "电子器件",
+   "raw": "电子器件",
+   "tag": "元件·PCB·LED",
+   "pct": -2.67,
+   "amount": 953.1,
+   "act": 97.9,
+   "heat": 58.7,
+   "score": 43,
+   "streak": 0,
+   "fish": [
+    {
+     "code": "002045",
+     "name": "国光电器",
+     "pct": 10.023,
+     "amount": 4.8010273
+    },
+    {
+     "code": "300269",
+     "name": "联建光电",
+     "pct": 3.324,
+     "amount": 1.07676805
+    },
+    {
+     "code": "300220",
+     "name": "金运激光",
+     "pct": 2.527,
+     "amount": 0.28009601
+    }
+   ],
+   "error": null
+  },
+  {
+   "rank": 19,
+   "node": "new_ysjs",
+   "name": "有色",
+   "raw": "有色金属",
+   "tag": "铜铝·稀土·贵金属",
+   "pct": -2.07,
+   "amount": 378.2,
+   "act": 92.2,
+   "heat": 55.7,
+   "score": 44,
+   "streak": 0,
+   "fish": [
+    {
+     "code": "600768",
+     "name": "富邦新材",
+     "pct": 2.515,
+     "amount": 0.27468497
+    },
+    {
+     "code": "002295",
+     "name": "精艺股份",
+     "pct": 1.667,
+     "amount": 0.28486596
+    },
+    {
+     "code": "002333",
+     "name": "罗普斯金",
+     "pct": 0.897,
+     "amount": 0.14171126
+    }
+   ],
+   "error": null
+  },
+  {
+   "rank": 20,
+   "node": "new_zzhy",
+   "name": "造纸",
+   "raw": "造纸行业",
+   "tag": "",
+   "pct": 1.87,
+   "amount": 44.1,
+   "act": 50.6,
+   "heat": 55.3,
+   "score": 72,
+   "streak": 1,
+   "fish": [
+    {
+     "code": "600356",
+     "name": "恒丰纸业",
+     "pct": 9.991,
+     "amount": 2.14623753
+    },
+    {
+     "code": "600235",
+     "name": "民丰特纸",
+     "pct": 5.914,
+     "amount": 1.80053197
+    },
+    {
+     "code": "600793",
+     "name": "宜宾纸业",
+     "pct": 4.662,
+     "amount": 0.90034146
     }
    ],
    "error": null

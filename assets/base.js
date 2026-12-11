@@ -1,113 +1,233 @@
-/* 共用工具 + 导航 + 图表渲染 */
+/* ==========================================================================
+   A股资金流 · 终端  v2
+   共用：主题、导航、数字格式、榜单、图表、题材卡、情绪仪表
+   ========================================================================== */
 (function () {
   const D = window.DATA || {};
+  const F = window.FISH || {};
   const $ = id => document.getElementById(id);
-  const html = document.documentElement;
-  const savedTheme = localStorage.getItem('ff-theme');
-  if (savedTheme === 'light' || savedTheme === 'dark') html.dataset.theme = savedTheme;
-  const themeLabel = () => html.dataset.theme === 'light' ? '🌙 暗色' : '☀️ 浅色';
-  const fmt = (v, d = 1) => (v == null ? '-' : (v > 0 ? '+' : '') + Number(v).toFixed(d));
+  const root = document.documentElement;
+
+  /* ---------- 主题 ---------- */
+  const saved = localStorage.getItem('ff-theme');
+  if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+  const themeLabel = () => root.dataset.theme === 'light' ? '◐ 暗色' : '◑ 浅色';
+
+  /* ---------- 格式 ---------- */
+  const fmt = (v, d = 1) => (v == null || isNaN(v) ? '—' : (v > 0 ? '+' : '') + Number(v).toFixed(d));
   const fmt0 = v => fmt(v, 0);
-  const cls = v => (v > 0 ? 'up' : (v < 0 ? 'dn' : ''));
-  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const num = (v, d = 0) => (v == null || isNaN(v) ? '—' : Number(v).toFixed(d));
+  const cls = v => (v > 0 ? 'up' : (v < 0 ? 'dn' : 'muted'));
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const yi = v => (v == null ? '—' : (Math.abs(v) >= 1000 ? (v / 1000).toFixed(2) + '千亿' : Number(v).toFixed(1) + '亿'));
 
   const PAGES = [
     ['index.html', '今日整体'],
-    ['huisu.html', '近几日回顾'],
+    ['huisu.html', '近几日'],
     ['duanxian.html', '短线情绪'],
     ['fishpond.html', '养鱼池'],
     ['qushi.html', '趋势波段'],
-    ['guojia.html', '国家队/ETF'],
+    ['guojia.html', 'ETF/国家队'],
   ];
 
+  const LOGO = `<svg viewBox="0 0 24 24" fill="none"><path d="M3 17l5-6 4 3 5-7 4 4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="7" r="1.8" fill="#fff"/></svg>`;
+
   function nav(active) {
-    return '<nav class="nav">' + PAGES.map(([h, n]) =>
-      `<a href="${h}" class="${h === active ? 'on' : ''}">${n}</a>`).join('') + '</nav>';
+    return PAGES.map(([h, n]) => `<a href="${h}" class="${h === active ? 'on' : ''}">${n}</a>`).join('');
   }
 
   function mount(opt) {
+    opt = opt || {};
     document.body.insertAdjacentHTML('afterbegin', '<div class="wrap" id="wrap"></div>');
     const wrap = $('wrap');
-    wrap.insertAdjacentHTML('beforeend', nav(opt.page) +
-      `<header><h1>${esc(opt.title)}<span id="dt"></span></h1>
-        <div class="hd-right"><div class="badges" id="badges"></div>
-          <button class="theme-btn" id="themeBtn" type="button" title="切换暗色/浅色">${themeLabel()}</button></div></header>` +
-      '<div id="body"></div><footer id="foot"></footer>');
+    const s = D.sentiment || {};
+    const badges = [];
+    if (opt.badges) badges.push(...opt.badges);
+    if (s.score != null) badges.push(`<span class="badge acc">情绪 ${s.score} · ${esc(s.phase || '')}</span>`);
+    if (D.today && D.today.total != null)
+      badges.push(`<span class="badge ${D.today.total > 0 ? 'hot' : 'cool'}">全市场 ${fmt0(D.today.total)} 亿</span>`);
+
+    wrap.insertAdjacentHTML('beforeend', `
+      <div class="topbar">
+        <div class="brand">
+          <i class="logo">${LOGO}</i>
+          <div><b>A股资金流</b><span>Daily Flow Terminal</span></div>
+        </div>
+        <button class="theme-btn" id="themeBtn" type="button">${themeLabel()}</button>
+      </div>
+      <nav class="nav" id="nav">${nav(opt.page)}</nav>
+      <div class="pagehead">
+        <h1>${esc(opt.title || '')}</h1>
+        <div class="meta">
+          <span class="date">${esc(D.date || '')}${opt.suffix == null ? ' 收盘 · 生成于 ' + esc(D.generatedAt || '') : esc(opt.suffix)}</span>
+          ${badges.join('')}
+        </div>
+      </div>
+      <div id="body"></div>
+      <footer id="foot"></footer>`);
+
     const tb = $('themeBtn');
     if (tb) tb.onclick = () => {
-      const next = html.dataset.theme === 'light' ? 'dark' : 'light';
-      html.dataset.theme = next;
+      const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+      root.dataset.theme = next;
       localStorage.setItem('ff-theme', next);
       tb.textContent = themeLabel();
     };
-    const t = D.today || {};
-    const rg = D.regime || {};
-    const s = D.sentiment || {};
-    $('dt').textContent = (D.date || '') + (opt.suffix == null ? ' 收盘 ・ 生成于 ' + (D.generatedAt || '') : opt.suffix);
-    const b = [];
-    if (opt.badges) b.push(opt.badges.join(''));
-    if (s.score != null) b.push(`<span class="badge cool">情绪分 ${s.score} · ${esc(s.phase || '')}</span>`);
-    if (t.total != null) b.push(`<span class="badge ${t.total > 0 ? 'hot' : 'cool'}">今日全市场 ${fmt0(t.total)} 亿</span>`);
-    if (rg.threeX) b.push(`<span class="badge">三X：${esc(rg.threeX)}</span>`);
-    $('badges').innerHTML = b.join('');
     $('foot').innerHTML = opt.foot || defaultFoot();
     return $('body');
   }
 
   function defaultFoot() {
     const s = D.sentiment || {};
-    return `数据口径：主力净流入＝超大单＋大单（东财行业板块 496 个），单位亿元。<br>
-      题材口径＝同花顺涨停板块（概念）涨停家数与连板数，叠加东财行业资金面印证；玄学炒作按公告原文关键词标注。<br>
-      情绪指标：涨停 ${s.ztCount ?? '-'} / 跌停 ${s.dtCount ?? '-'} / 炸板 ${s.zbCount ?? '-'}，炸板率取整百分比，连板高度取整。<br>
-      生成：export_data.py ・ 数据更新至 ${D.date || ''}。仅用于跟踪验证，不构成投资建议。`;
+    return `<b>口径</b>：主力净流入 = 超大单 + 大单（东财 496 个行业板块），单位亿元；全市场 = 31 个一级行业合计，不含「电力」避免与公用事业重复。<br>
+      <b>题材</b>：同花顺涨停概念经「重叠合并 + 区域筐剥离」后按情绪强度排序，行业族纯度与当日行业资金印证并列展示。<br>
+      <b>情绪</b>：涨停 ${s.ztCount ?? '—'} / 跌停 ${s.dtCount ?? '—'} / 炸板 ${s.zbCount ?? '—'}，六因子加权得 0–100 分。<br>
+      <b>数据</b>：export_data.py v2 · ${esc(D.date || '')} · 仅用于复盘跟踪，不构成投资建议。`;
   }
 
-  /* 柱+累计线 */
-  function barLine(el, rows, opt) {
+  /* ---------- 榜单 ---------- */
+  function rowsHtml(list, opt) {
     opt = opt || {};
-    rows = (rows || []).filter(r => r && r.v != null || r && r.cum != null);
-    if (!el || !rows.length) return;
-    const W = 900, H = 250, padL = 50, padR = 54, padB = 28, padT = 14;
-    const n = rows.length;
-    const maxV = Math.max(...rows.map(r => Math.abs(r.v || 0)), 1);
-    const cums = rows.map(r => r.cum || 0);
-    let cMin = Math.min(...cums, 0), cMax = Math.max(...cums, 0);
-    if (cMax - cMin < 1) { cMax += 1; cMin -= 1; }
-    const zero = padT + (H - padT - padB) / 2, sc = (H - padT - padB) / 2 / maxV, bw = (W - padL - padR) / n;
-    let s = '';
-    [-1, -0.5, 0, 0.5, 1].forEach(k => {
-      const y = zero - k * (H - padT - padB) / 2;
-      s += `<line class="axis" x1="${padL}" x2="${W - padR}" y1="${y}" y2="${y}" opacity="${k === 0 ? .9 : .3}"/>`;
-      s += `<text x="${padL - 7}" y="${y + 3}" text-anchor="end">${(k * maxV).toFixed(0)}</text>`;
-    });
-    [cMin, (cMin + cMax) / 2, cMax].forEach(k => {
-      const y = H - padB - ((k - cMin) / (cMax - cMin)) * (H - padT - padB);
-      s += `<text x="${W - padR + 7}" y="${y + 3}" text-anchor="start" fill="#6f8ab5">${k.toFixed(0)}</text>`;
-    });
-    rows.forEach((r, i) => {
-      if (r.v == null) return;
-      const x = padL + i * bw + bw * .18, w = bw * .64, h = Math.abs(r.v) * sc, y = r.v >= 0 ? zero - h : zero;
-      s += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(h, .6).toFixed(1)}" rx="1.5" fill="${r.v >= 0 ? '#f0483e' : '#22b573'}" opacity=".85"><title>${r.d} ${fmt(r.v)} 亿 ・ 累计 ${fmt(r.cum)} 亿</title></rect>`;
-      if (i % 4 === 0 || i === n - 1) s += `<text x="${(x + w / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle">${r.d.slice(5)}</text>`;
-    });
-    const pts = rows.map((r, i) => `${(padL + i * bw + bw / 2).toFixed(1)},${(H - padB - ((r.cum - cMin) / (cMax - cMin)) * (H - padT - padB)).toFixed(1)}`).join(' ');
-    s += `<polyline points="${pts}" fill="none" stroke="#4a8cff" stroke-width="1.6" opacity=".9"/>`;
-    el.innerHTML = s;
-  }
-
-  /* 横向条形列表 */
-  function rows(el, list, withPct) {
-    if (!el) return;
     list = list || [];
-    const max = Math.max(...list.map(x => Math.abs(x.v)), .001);
-    el.innerHTML = list.map(x => {
-      const w = Math.max(Math.abs(x.v) / max * 100, 1.5);
-      return `<div class="row"><div class="nm" title="${esc(x.name)}">${esc(x.name)}</div>
-        <div class="bar"><i class="${x.v >= 0 ? 'up' : 'dn'}" style="width:${w}%"></i></div>
-        <div class="val ${cls(x.v)}">${fmt(x.v)}${withPct && x.pct != null ? `<span class="pct">${fmt(x.pct, 2)}%</span>` : ''}</div></div>`;
+    if (!list.length) return '<div class="empty">暂无数据</div>';
+    const mx = Math.max(...list.map(x => Math.abs(x.v == null ? 0 : x.v)), .001);
+    return list.map(x => {
+      const w = Math.max(Math.abs(x.v) / mx * 100, 2);
+      return `<div class="row">
+        <div class="nm" title="${esc(x.name)}">${esc(x.name)}</div>
+        <div class="bar"><i class="${x.v >= 0 ? '' : 'dn'}" style="width:${w.toFixed(1)}%"></i></div>
+        <div class="val ${cls(x.v)}">${fmt(x.v)}${opt.withPct && x.pct != null ? `<span class="pct">${fmt(x.pct, 2)}%</span>` : ''}</div>
+      </div>`;
     }).join('');
   }
 
-  window.APP = { D, $, fmt, fmt0, cls, esc, nav, mount, barLine, rows, defaultFoot };
+  /* ---------- 迷你走势 ---------- */
+  function sparkSvg(vals, opt) {
+    opt = opt || {};
+    const w = opt.w || 108, h = opt.h || 34, pad = 3;
+    const v = (vals || []).filter(x => x != null);
+    if (v.length < 2) return '';
+    const mn = Math.min(...v, 0), mx = Math.max(...v, 0);
+    const span = (mx - mn) || 1;
+    const px = i => pad + i * (w - pad * 2) / (v.length - 1);
+    const py = y => h - pad - (y - mn) / span * (h - pad * 2);
+    const pts = v.map((y, i) => `${px(i).toFixed(1)},${py(y).toFixed(1)}`).join(' ');
+    const c = opt.color || (v[v.length - 1] >= 0 ? 'var(--up)' : 'var(--dn)');
+    const area = `${px(0)},${h - pad} ${pts} ${px(v.length - 1)},${h - pad}`;
+    return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" class="spark-svg">
+      <polygon points="${area}" fill="${c}" opacity=".10"/>
+      <polyline points="${pts}" fill="none" stroke="${c}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+    </svg>`;
+  }
+
+  /* ---------- 柱 + 累计线 ---------- */
+  function combo(el, rows, opt) {
+    opt = opt || {};
+    if (!el) return;
+    rows = (rows || []).filter(r => r && (r.v != null || r.cum != null));
+    if (!rows.length) { el.innerHTML = '<div class="empty">暂无数据</div>'; return; }
+    const W = 760, H = opt.h || 230, pl = 40, pr = 46, pb = 24, pt = 12;
+    const n = rows.length;
+    const maxV = Math.max(...rows.map(r => Math.abs(r.v || 0)), 1);
+    const cums = rows.map(r => r.cum == null ? null : r.cum).filter(x => x != null);
+    const hasCum = cums.length > 0;
+    let cMin = Math.min(...(hasCum ? cums : [0]), 0), cMax = Math.max(...(hasCum ? cums : [0]), 0);
+    if (cMax - cMin < 1) { cMax += 1; cMin -= 1; }
+    const zero = pt + (H - pt - pb) / 2;
+    const sc = (H - pt - pb) / 2 / maxV;
+    const bw = (W - pl - pr) / n;
+    let out = `<defs>
+      <linearGradient id="gUp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2555c" stop-opacity=".95"/><stop offset="1" stop-color="#f2555c" stop-opacity=".35"/></linearGradient>
+      <linearGradient id="gDn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1fc08b" stop-opacity=".95"/><stop offset="1" stop-color="#1fc08b" stop-opacity=".35"/></linearGradient>
+      <linearGradient id="gLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5b8cff"/><stop offset="1" stop-color="#9a6bff"/></linearGradient>
+    </defs>`;
+    [1, .5, 0, -.5, -1].forEach(k => {
+      const y = zero - k * (H - pt - pb) / 2;
+      out += `<line class="axis" x1="${pl}" x2="${W - pr}" y1="${y}" y2="${y}" opacity="${k === 0 ? .9 : .28}"/>`;
+      out += `<text x="${pl - 6}" y="${y + 3}" text-anchor="end">${(k * maxV).toFixed(0)}</text>`;
+    });
+    if (hasCum) {
+      [cMin, (cMin + cMax) / 2, cMax].forEach(k => {
+        const y = H - pb - ((k - cMin) / (cMax - cMin)) * (H - pt - pb);
+        out += `<text x="${W - pr + 6}" y="${y + 3}" text-anchor="start" fill="#7b8798">${k.toFixed(0)}</text>`;
+      });
+    }
+    let lastLbl = -99;
+    rows.forEach((r, i) => {
+      if (r.v == null) return;
+      const x = pl + i * bw + bw * .2, w = bw * .6;
+      const h = Math.max(Math.abs(r.v) * sc, .8);
+      const y = r.v >= 0 ? zero - h : zero;
+      out += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="url(#${r.v >= 0 ? 'gUp' : 'gDn'})"><title>${r.d} ${fmt(r.v)} 亿${r.cum != null ? ' · 累计 ' + fmt(r.cum) + ' 亿' : ''}</title></rect>`;
+      if ((i % Math.ceil(n / 8) === 0 && i - lastLbl >= 3) || (i === n - 1 && i - lastLbl >= 3)) {
+        out += `<text x="${(x + w / 2).toFixed(1)}" y="${H - 7}" text-anchor="middle">${String(r.d).slice(5)}</text>`;
+        lastLbl = i;
+      }
+    });
+    if (hasCum) {
+      const pts = rows.map((r, i) => r.cum == null ? null :
+        `${(pl + i * bw + bw / 2).toFixed(1)},${(H - pb - ((r.cum - cMin) / (cMax - cMin)) * (H - pt - pb)).toFixed(1)}`)
+        .filter(Boolean).join(' ');
+      out += `<polyline points="${pts}" fill="none" stroke="url(#gLine)" stroke-width="1.8" stroke-linejoin="round"/>`;
+    }
+    el.innerHTML = out;
+  }
+
+  /* ---------- 情绪仪表 ---------- */
+  const PHASE_COLOR = { '亢奋': '#f2555c', '主升': '#f2865c', '修复': '#5b8cff', '分歧': '#f3b23f', '退潮': '#1fc08b', '冰点': '#6b7688' };
+  function gaugeSvg(score, phase) {
+    const c = PHASE_COLOR[phase] || '#5b8cff';
+    const R = 62, cx = 74, cy = 74;
+    const len = Math.PI * R;
+    const v = Math.max(0, Math.min(100, score == null ? 0 : score));
+    const dash = len * v / 100;
+    const ang = Math.PI * (1 - v / 100);
+    const nx = cx + Math.cos(ang) * (R - 10), ny = cy - Math.sin(ang) * (R - 10);
+    return `<svg width="148" height="86" viewBox="0 0 148 86">
+      <path d="M12 74 A62 62 0 0 1 136 74" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10" stroke-linecap="round"/>
+      <path d="M12 74 A62 62 0 0 1 136 74" fill="none" stroke="${c}" stroke-width="10" stroke-linecap="round"
+        stroke-dasharray="${dash.toFixed(1)} ${len.toFixed(1)}"/>
+      <circle cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="5" fill="${c}"/>
+      <circle cx="${cx}" cy="${cy}" r="3.5" fill="${c}" opacity=".9"/>
+    </svg>`;
+  }
+
+  /* ---------- 题材卡 ---------- */
+  function themeCard(g, opt) {
+    opt = opt || {};
+    const resCls = g.resonance === '共振' ? 'dn' : (g.resonance === '背离' ? 'up' : 'warn');
+    const subs = (g.subs || []).length ? `<span class="chip">含 ${g.subs.map(esc).join(' / ')}</span>` : '';
+    const reps = (g.reps || []).slice(0, 4).map(r =>
+      `<span class="chip">${esc(r.name)}${r.lb > 1 ? ' ' + r.lb + '板' : ''}</span>`).join('');
+    return `<div class="tcard">
+      <div class="th">
+        <span class="rk ${g.rank > 3 ? 'plain' : ''}">${g.rank}</span>
+        <span class="nm">${esc(g.theme)}</span>
+        <span class="chip ${String(g.tag || '').indexOf('情绪主') === 0 ? 'acc' : ''}">${esc(g.tag || '')}</span>
+        <span class="chip ${resCls}">${esc(g.resonance || '')} ${fmt(g.today)}亿</span>
+        ${subs}
+      </div>
+      <div class="metrics">
+        <div class="m"><div class="k">涨停</div><div class="v">${g.zt}<small>家</small></div></div>
+        <div class="m"><div class="k">连板</div><div class="v">${g.lb}<small>只</small></div></div>
+        <div class="m"><div class="k">高度</div><div class="v" style="font-size:13px">${esc(g.high || '—')}</div></div>
+        <div class="m"><div class="k">资金 · 今日</div><div class="v ${cls(g.today)}" style="font-size:15px">${fmt(g.today)}<small>亿</small></div></div>
+      </div>
+      <div class="purity"><i style="width:${(g.purity * 100).toFixed(0)}%"></i></div>
+      <div class="note" style="margin-top:6px">行业族 ${esc(g.family || '')} 占 ${(g.purity * 100).toFixed(0)}% · 5日资金 ${fmt(g.d5)} 亿 · 情绪 ${g.emotion ?? '—'} 分</div>
+      <div class="foot">${reps}${opt.showBoards ? (g.boards || []).slice(0, 3).map(b => `<span class="chip">${esc(b)}</span>`).join('') : ''}</div>
+    </div>`;
+  }
+
+  /* ---------- 表格 ---------- */
+  function tbl(head, rows) {
+    return `<div class="scroll"><table class="tbl"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+      <tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  }
+
+  window.APP = {
+    D, F, $, fmt, fmt0, num, yi, cls, esc, nav, mount, rowsHtml, sparkSvg, combo,
+    gaugeSvg, themeCard, tbl, defaultFoot, PHASE_COLOR,
+  };
   window.DATA = D;
 })();

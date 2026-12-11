@@ -1,105 +1,96 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>近几日回顾 · A股资金流复盘</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#07090e" />
+<title>近几日回顾 · A股资金流</title>
+<script>try{var t=localStorage.getItem('ff-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="stylesheet" href="assets/site.css" />
-<style>.chip{cursor:pointer;user-select:none}.chip.on{border-color:var(--acc);color:var(--acc);background:rgba(74,140,255,.16)}</style>
 </head>
 <body>
 <script src="data.js"></script>
 <script src="assets/base.js"></script>
 <script>
 (function(){
-  const {D,$,fmt,fmt0,cls,esc,mount,barLine,rows} = window.APP;
-  mount({page:'huisu.html', title:'近几日回顾 · 大盘资金流向'});
-  const body = $('body');
-  const H = D.history || {};
-  const hd = (H.days || []).slice();
-  const m5 = hd.slice(-5).reduce((a,x)=>a+(x.total||0),0);
-  const m10 = hd.slice(-10).reduce((a,x)=>a+(x.total||0),0);
-  const upDays = hd.slice(-5).filter(x=>(x.total||0)>0).length;
-  const avg5 = hd.slice(-5).length ? m5/hd.slice(-5).length : 0;
-  const today = (hd.length ? hd[hd.length-1].total : (D.today||{}).total) || 0;
+  const {D,$,fmt,fmt0,num,cls,esc,mount,rowsHtml,combo,tbl} = window.APP;
+  const B = mount({page:'huisu.html', title:'近几日回顾 · 大盘资金'});
 
-  let streak = 0;
-  for (let i = hd.length - 1; i >= 0; i--) {
-    if ((hd[i].total || 0) > 0) streak++; else break;
+  const H = D.history || {};
+  const days = H.days || [];
+  const mk = (D.market||[]).slice(-10);
+  let cum = 0;
+  const rows10 = mk.map(x=>{ cum += x.v; return {d:x.d, v:x.v, cum: Math.round(cum*10)/10}; });
+  const up10 = (D.market||[]).slice(-10).reduce((a,x)=>a+x.v,0);
+
+  if (!days.length) {
+    B.innerHTML = '<div class="card"><div class="empty">近 10 日明细缺失，先跑一次 export_data.py。</div></div>';
+    return;
   }
 
-  function kpi(k,v,s2,c){return `<div class="kpi"><div class="k">${k}</div><div class="v ${c||''}">${v}</div><div class="s">${esc(s2||'')}</div></div>`;}
-
-  body.innerHTML = `
+  B.innerHTML = `
     <div class="kpis">
-      ${kpi('近5日累计净流入', fmt0(m5)+' 亿', '5日日均 '+fmt0(avg5)+' 亿', cls(m5))}
-      ${kpi('近10日累计', fmt0(m10)+' 亿', '覆盖 '+hd.length+' 个交易日', cls(m10))}
-      ${kpi('近5日流入天数', upDays+' / 5', '连续净流入 '+streak+' 日', '')}
-      ${kpi('最新交易日', fmt0(today)+' 亿', (hd.length?hd[hd.length-1].d:'')+' ・ 对比5日均值 '+fmt0(today-avg5)+' 亿', cls(today))}
-    </div>
-
-    <div class="card mb">
-      <h2>近10个交易日大盘主力净流入<em>柱=当日净流入（亿）・ 线=区间累计</em></h2>
-      <svg class="chart" id="hchart" viewBox="0 0 900 250" preserveAspectRatio="none"></svg>
-      <div class="legend"><span><i style="background:#f0483e"></i>净流入</span><span><i style="background:#22b573"></i>净流出</span><span><i style="background:#4a8cff"></i>累计</span></div>
-      <div class="note" id="hnote"></div>
-    </div>
-
-    <div class="card mb">
-      <h2>逐日流向明细<em>全市场口径 = 一级行业主力净流入合计</em></h2>
-      <div class="tw"><table id="dayTable"></table></div>
-    </div>
-
-    <div class="chips" style="margin-bottom:10px">
-      <span class="note" style="margin:0 4px 0 0">累计窗口</span>
-      <span class="chip" data-cum="5">近5日</span>
-      <span class="chip" data-cum="10">近10日</span>
-    </div>
-
-    <div class="grid g2">
-      <div class="card"><h2 id="cumUpT">近5日板块累计净流入 TOP12</h2><div class="rows" id="cumUp"></div></div>
-      <div class="card"><h2 id="cumDnT">近5日板块累计净流出 TOP12</h2><div class="rows" id="cumDn"></div></div>
+      <div class="kpi"><div class="k">近10日累计</div><div class="v ${cls(up10)}">${fmt0(up10)}<small>亿</small></div><div class="s">一级行业合计</div></div>
+      <div class="kpi"><div class="k">最新交易日</div><div class="v ${cls(days[days.length-1].total)}">${fmt0(days[days.length-1].total)}<small>亿</small></div><div class="s">${esc(days[days.length-1].d)}</div></div>
+      <div class="kpi"><div class="k">流入板块最多的一天</div><div class="v" style="font-size:19px">${esc((days.slice().sort((a,b)=>b.inCount-a.inCount)[0]||{}).d||'—')}</div><div class="s">${(days.slice().sort((a,b)=>b.inCount-a.inCount)[0]||{}).inCount||0} 个细分板块净流入</div></div>
+      <div class="kpi"><div class="k">波动最大的一天</div><div class="v" style="font-size:19px">${esc((days.slice().sort((a,b)=>Math.abs(b.total)-Math.abs(a.total))[0]||{}).d||'—')}</div><div class="s">全市场 ${fmt0((days.slice().sort((a,b)=>Math.abs(b.total)-Math.abs(a.total))[0]||{}).total)} 亿</div></div>
     </div>
 
     <div class="card">
-      <h2>看法说明<em>只描述资金事实，不构成建议</em></h2>
-      <div class="note">
-        1. 大盘流向看全市场主力净流入（超大单＋大单，一级行业合计），单日为快照，连续 3 日以上同向才有趋势含义。<br>
-        2. 逐日明细里“最强流入/最大流出”取细分板块（不含一级行业），用于判断资金在哪些方向集中。<br>
-        3. 近5日/10日板块累计是滚动窗口，会随每日更新整体平移，不适合当固定区间回测。<br>
-        4. 数据为收盘口径；盘中刷新时数值为盘中快照，收盘后会覆盖当日数据。
+      <div class="card-h"><h2>近 10 日大盘资金</h2><em>柱=当日 · 线=累计</em></div>
+      <svg class="chart" id="c10" viewBox="0 0 760 230" preserveAspectRatio="none"></svg>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>逐日明细</h2><em>流入 / 流出前 5 板块</em></div>
+      ${tbl(['日期','全市场','流入','流出','最强板块','最弱板块'],
+        days.slice().reverse().map(d=>[
+          `<span class="nm">${esc(d.d)}</span>`,
+          `<span class="${cls(d.total)}">${fmt0(d.total)}</span>`,
+          `<span class="muted">${d.inCount}</span>`,
+          `<span class="muted">${d.outCount}</span>`,
+          `${esc((d.top[0]||{}).name||'—')} <span class="up">${fmt((d.top[0]||{}).v||0,1)}</span>`,
+          `${esc((d.bottom[0]||{}).name||'—')} <span class="dn">${fmt((d.bottom[0]||{}).v||0,1)}</span>`
+        ]))}
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>板块累计</h2><em>切换 5 日 / 10 日</em></div>
+      <div class="tabs" id="tabs">
+        <button data-k="5" class="on">近 5 日</button>
+        <button data-k="10">近 10 日</button>
       </div>
+      <div class="grid g2">
+        <div><div class="sub">累计净流入 TOP12</div><div id="cumUp"></div></div>
+        <div><div class="sub">累计净流出 TOP12</div><div id="cumDn"></div></div>
+      </div>
+      <div class="note" style="margin-top:10px">已去掉「白酒Ⅱ / 白酒Ⅲ」这类同源分级板块，同名只留第一个。</div>
     </div>`;
 
-  // 累计线
-  let acc = 0;
-  const chartRows = hd.map(x => { acc += (x.total || 0); return {d:x.d, v:x.total, cum: Math.round(acc*10)/10}; });
-  barLine($('hchart'), chartRows);
-  $('hnote').textContent = `区间合计 ${fmt0(acc)} 亿 ・ 流入 ${hd.filter(x=>(x.total||0)>0).length} 日 / 流出 ${hd.filter(x=>(x.total||0)<0).length} 日；单日最大流入 ${fmt0(Math.max(...hd.map(x=>x.total||0)))} 亿，最大流出 ${fmt0(Math.min(...hd.map(x=>x.total||0)))} 亿。`;
+  combo($('c10'), rows10);
 
-  // 逐日表
-  let h = '<thead><tr><th>日期</th><th>全市场(亿)</th><th>流入/流出板块</th><th>最强流入</th><th>最大流出</th></tr></thead><tbody>';
-  hd.slice().reverse().forEach(x=>{
-    const t1 = (x.top||[])[0], b1 = (x.bottom||[])[0];
-    h += `<tr><td>${esc(x.d)}</td><td class="${cls(x.total)}">${fmt(x.total)}</td>
-      <td>${x.inCount||0} / ${x.outCount||0}</td>
-      <td style="text-align:left">${t1?esc(t1.name)+' <b class="up">'+fmt(t1.v)+'</b>':'—'}</td>
-      <td style="text-align:left">${b1?esc(b1.name)+' <b class="dn">'+fmt(b1.v)+'</b>':'—'}</td></tr>`;
-  });
-  $('dayTable').innerHTML = h+'</tbody>';
-
-  // 5日/10日累计切换
-  const box = {up:$('cumUp'), dn:$('cumDn'), uT:$('cumUpT'), dT:$('cumDnT')};
-  function drawCum(n){
-    const c = (H['cum'+n]) || {up:[],down:[]};
-    box.uT.innerHTML = `近${n}日板块累计净流入 TOP12<em>滚动窗口</em>`;
-    box.dT.innerHTML = `近${n}日板块累计净流出 TOP12<em>滚动窗口</em>`;
-    rows(box.up, c.up||[], false);
-    rows(box.dn, c.down||[], false);
-    document.querySelectorAll('[data-cum]').forEach(b=>b.classList.toggle('on', +b.dataset.cum === n));
+  function render(k){
+    const c = k===5 ? H.cum5 : H.cum10;
+    if (!c) { $('cumUp').innerHTML = '<div class="empty">无</div>'; $('cumDn').innerHTML=''; return; }
+    const withDays = list => (list||[]).map(x=>({name:x.name, v:x.v, pct:null, days:x.days}));
+    $('cumUp').innerHTML = rowsHtml(withDays(c.up));
+    $('cumDn').innerHTML = rowsHtml(withDays(c.down));
+    // 天数标注
+    ['cumUp','cumDn'].forEach(id=>{
+      const el = $(id), list = id==='cumUp'?c.up:c.down;
+      el.querySelectorAll('.row').forEach((row,i)=>{
+        const p = document.createElement('span');
+        p.className = 'pct'; p.textContent = (list[i]?.days ?? 0) + ' 天为正';
+        row.querySelector('.val').appendChild(p);
+      });
+    });
   }
-  document.querySelectorAll('[data-cum]').forEach(b=>b.onclick=()=>drawCum(+b.dataset.cum));
-  drawCum(5);
+  render(5);
+  $('tabs').onclick = e=>{
+    const b = e.target.closest('button'); if(!b) return;
+    [...$('tabs').children].forEach(x=>x.classList.toggle('on', x===b));
+    render(+b.dataset.k);
+  };
 })();
 </script>
 </body>

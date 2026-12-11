@@ -126,11 +126,16 @@ def main():
     inds = [x for x in fetch_industries() if x["node"] != "new_stock"]  # 剔除次新股
     amt = [x["amount"] for x in inds]
     pcts = [abs(x["pct"]) for x in inds]
+    signed = [x["pct"] for x in inds]
     _, amt_pct = zscores(amt)
     _, pct_pct = zscores(pcts)
+    _, dir_pct = zscores(signed)
     for i, x in enumerate(inds):
+        # 活跃度（成交量为主，涨跌幅绝对值）用于展示
         x["act"] = 0.65 * amt_pct[i] + 0.35 * pct_pct[i]
-    inds.sort(key=lambda x: -x["act"])
+        # 入池热度：成交额 60% + 涨跌幅方向 40%（下跌板块不会靠放量挤进前排）
+        x["heat"] = 0.60 * amt_pct[i] + 0.40 * dir_pct[i]
+    inds.sort(key=lambda x: -x["heat"])
     top = inds[:20]
 
     history = {}
@@ -175,7 +180,8 @@ def main():
             "rank": rank, "node": b["node"], "name": name, "raw": b["name"],
             "tag": TAGS.get(b["name"], ""),
             "pct": round(b["pct"], 2), "amount": round(b["amount"], 1),
-            "act": round(b["act"] * 100, 1), "score": strength(b["pct"], b["act"]),
+            "act": round(b["act"] * 100, 1), "heat": round(b.get("heat", 0) * 100, 1),
+            "score": strength(b["pct"], b["act"]),
             "streak": streak, "fish": fish, "error": err,
         })
 
@@ -192,7 +198,7 @@ def main():
     data = {
         "date": today,
         "generatedAt": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
-        "source": "新浪行业（49个）+ 板块内涨幅榜；活跃度=成交额分位×65%+|涨跌幅|分位×35%",
+        "source": "新浪行业（49个）+ 板块内涨幅榜；入池热度=成交额分位×60%+涨跌幅方向分位×40%；活跃度另计",
         "total": sum(x["amount"] for x in inds),
         "up": sum(1 for x in inds if x["pct"] > 0),
         "down": sum(1 for x in inds if x["pct"] < 0),

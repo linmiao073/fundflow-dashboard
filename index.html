@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>今日整体 · A股资金流复盘</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#07090e" />
+<title>今日整体 · A股资金流</title>
+<script>try{var t=localStorage.getItem('ff-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="stylesheet" href="assets/site.css" />
 </head>
 <body>
@@ -11,120 +13,128 @@
 <script src="assets/base.js"></script>
 <script>
 (function(){
-  const {D,$,fmt,fmt0,cls,esc,mount,barLine,rows} = window.APP;
-  mount({page:'index.html', title:'A股资金流 · 今日整体'});
-  const t = D.today || {}, rg = D.regime || {}, s = D.sentiment || {};
-  const m5 = (D.market||[]).slice(-5).reduce((a,x)=>a+x.v,0);
-  const m20 = (D.market||[]).slice(-20).reduce((a,x)=>a+x.v,0);
-  const top = (D.mainline||[])[0];
+  const {D,$,fmt,fmt0,num,cls,esc,mount,rowsHtml,sparkSvg,combo,themeCard} = window.APP;
+  const B = mount({page:'index.html', title:'今日整体'});
 
-  const body = $('body');
-  body.innerHTML = `
+  const t = D.today || {};
+  const s = D.sentiment || {};
+  const br = D.breadthStock || {};
+  const ml = D.mainline || [];
+  const fm = D.flowMain || {up:[],down:[]};
+  const mk = D.market || [];
+  const m5 = mk.slice(-5).reduce((a,x)=>a+x.v,0);
+  const m20 = mk.slice(-20).reduce((a,x)=>a+x.v,0);
+  const top = ml[0];
+  const resonance = ml.find(x=>x.resonance==='共振');
+  const flowTop = (fm.up||[])[0];
+
+  // 一句话结论
+  const tone = t.total < 0 ? '撤' : '进';
+  let say = '';
+  if (br.up != null) {
+    say = `全市场主力净<b>${t.total<0?'流出':'流入'} ${fmt0(Math.abs(t.total)).replace('+','')} 亿</b>，`
+      + `但 <b>${br.up} 家上涨 / ${br.down} 家下跌</b> —— 钱在${tone}、盘面在${br.upRatio>=50?'涨':'跌'}。`;
+  } else {
+    say = `全市场主力净<b>${fmt0(t.total)} 亿</b>，资金向${tone === '撤' ? '外流' : '内流'}。`;
+  }
+  if (top) say += ` 情绪主线 <b>${esc(top.theme)}</b>（${top.zt} 家涨停${top.resonance==='背离'?'，今日资金却 '+fmt(top.today)+' 亿':''}）；`;
+  if (flowTop) say += `资金主线 <b>${esc(flowTop.name)}</b>（${fmt(flowTop.today)} 亿）。`;
+
+  const sparkVals = mk.slice(-20).map(x=>x.v);
+
+  B.innerHTML = `
+    <div class="hero">
+      <div class="spark">${sparkSvg(sparkVals,{w:104,h:38,color:'var(--acc)'})}</div>
+      <div class="lbl">今日主力净流入 · 一级行业合计</div>
+      <div class="big ${cls(t.total)}">${fmt0(t.total)}<small>亿元</small></div>
+      <div class="chips">
+        <span class="badge ${cls(m5)}">近5日 ${fmt0(m5)} 亿</span>
+        <span class="badge">细分板块合计 ${fmt0(t.detailSum)} 亿</span>
+        <span class="badge acc">${s.score!=null?'情绪 '+s.score+' · '+esc(s.phase):'情绪数据缺失'}</span>
+      </div>
+      <div class="say">${say}</div>
+    </div>
+
     <div class="kpis">
-      ${kpi('今日主力净流入', fmt0(t.total)+' 亿', '一级行业合计 ・ 细分 '+fmt0(t.detailSum||0)+' 亿', cls(t.total))}
-      ${kpi('近5日累计', fmt0(m5)+' 亿', '近20日 '+fmt0(m20)+' 亿', cls(m5))}
-      ${kpi('流入 / 流出板块', (t.inCount||0)+' / '+(t.outCount||0), '共 '+((t.inCount||0)+(t.outCount||0))+' 个细分板块', '')}
-      ${kpi('第一主线题材', top?esc(top.theme):'—', top?('涨停 '+(top.zt||0)+' 家 ・ 连板 '+(top.lb||0)+' 只 ・ '+esc(top.high||'')):'', '')}
-    </div>
-
-    <div class="grid g21">
-      <div class="card">
-        <h2>全市场主力净流入（近30个交易日）<em>单位：亿元 ・ 红=流入 绿=流出</em></h2>
-        <svg class="chart" id="mchart" viewBox="0 0 900 250" preserveAspectRatio="none"></svg>
-      </div>
-      <div class="card">
-        <h2>市场状态<em>${esc(rg.threeX||'')}</em></h2>
-        <div id="breadth"></div>
-        <div class="note">${esc(rg.rule||'')}</div>
-        <div class="sub">今日热点题材（前 4）</div>
-        <div class="rows" id="miniThemes"></div>
-        <div class="note" style="margin-top:10px"><a href="duanxian.html">→ 完整短线情绪与题材榜</a></div>
-      </div>
-    </div>
-
-    <div class="card mb">
-      <h2>全市涨跌家数<em id="bwDate">按板块（同花顺行业）</em></h2>
-      <div class="bw-top">
-        <div><b class="up" id="bwUpN">–</b><span>上涨家数</span></div>
-        <div><b class="dn" id="bwDnN">–</b><span>下跌家数</span></div>
-        <div><b id="bwRatio">–</b><span>上涨占比</span></div>
-      </div>
-      <div class="bw-bar"><i id="bwBar" style="width:0"></i></div>
-      <div class="grid g2" style="margin:0;gap:12px">
-        <div>
-          <div class="sub">红盘家数最多的板块</div>
-          <div class="rows" id="bwUpList"></div>
-        </div>
-        <div>
-          <div class="sub">绿盘家数最多的板块</div>
-          <div class="rows" id="bwDnList"></div>
-        </div>
-      </div>
-      <div class="note" id="bwNote"></div>
-    </div>
-
-    <div class="grid g2">
-      <div class="card"><h2>今日净流入 TOP12</h2><div class="rows" id="topRows"></div></div>
-      <div class="card"><h2>今日净流出 TOP12</h2><div class="rows" id="botRows"></div></div>
+      <div class="kpi"><div class="k">近5日累计</div><div class="v ${cls(m5)}">${fmt0(m5)}<small>亿</small></div><div class="s">近20日 ${fmt0(m20)} 亿</div></div>
+      <div class="kpi"><div class="k">流入 / 流出板块</div><div class="v">${t.inCount||0}<small>/ ${t.outCount||0}</small></div><div class="s">共 ${(t.inCount||0)+(t.outCount||0)} 个细分板块</div></div>
+      <div class="kpi"><div class="k">上涨 / 下跌家数</div><div class="v">${br.up??'—'}<small>/ ${br.down??'—'}</small></div><div class="s">上涨占比 ${br.upRatio??'—'}%</div></div>
+      <div class="kpi"><div class="k">第一情绪主线</div><div class="v" style="font-size:19px">${top?esc(top.theme):'—'}</div><div class="s">${top?(top.zt+' 家涨停 · '+esc(top.high||'')):'—'}</div></div>
     </div>
 
     <div class="card">
-      <h2>下一步去哪看<em>五个子页</em></h2>
-      <div class="chips">
-        <a href="huisu.html" class="chip" style="text-decoration:none">近几日回顾：大盘流向 / 逐日明细 / 5日与10日累计</a>
-        <a href="duanxian.html" class="chip" style="text-decoration:none">短线情绪：情绪分 / 题材榜 / 玄学 / 跌停板块</a>
-        <a href="fishpond.html" class="chip" style="text-decoration:none">养鱼池：活跃板块 TOP20 / 每池最强 3 只 / 红绿强度牌</a>
-        <a href="qushi.html" class="chip" style="text-decoration:none">趋势波段：主线监控 / 12日累计 / 已退潮</a>
-        <a href="guojia.html" class="chip" style="text-decoration:none">国家队：ETF 申赎 / 沪深300 / 热力图</a>
+      <div class="card-h"><h2>全市场主力净流入</h2><em>近 30 个交易日 · 柱=当日 / 线=累计</em></div>
+      <svg class="chart" id="mchart" viewBox="0 0 760 230" preserveAspectRatio="none"></svg>
+    </div>
+
+    <div class="grid g2">
+      <div class="card tight">
+        <div class="card-h"><h2>资金主线</h2><em>一级行业净流入</em></div>
+        <div id="lvlUp"></div>
+      </div>
+      <div class="card tight">
+        <div class="card-h"><h2>资金流出</h2><em>一级行业净流出</em></div>
+        <div id="lvlDn"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>情绪主线</h2><em>重叠题材已合并 · 资金为行业印证</em></div>
+      <div id="themes"></div>
+      <div class="note" style="margin-top:10px">${resonance?`今日资金与情绪同向的是 <b>${esc(resonance.theme)}</b>（${fmt(resonance.today)} 亿）；其余多为情绪强、资金撤，接力要谨慎。`:'今日没有题材同时满足情绪与资金同向。'}</div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>全市涨跌家数</h2><em>${br.nBoards?('同花顺 '+br.nBoards+' 个行业'):''}</em></div>
+      ${br.up!=null ? `
+        <div class="split"><i class="up" style="width:${br.upRatio}%"></i><i class="dn" style="width:${100-br.upRatio}%"></i></div>
+        <div class="legend"><span class="up">上涨 <b>${br.up}</b></span><span class="dn">下跌 <b>${br.down}</b></span></div>
+        <div class="grid g2 mt">
+          <div><div class="sub">红盘最多的板块</div><div id="bwUp"></div></div>
+          <div><div class="sub">绿盘最多的板块</div><div id="bwDn"></div></div>
+        </div>` : '<div class="empty">涨跌家数未采集到</div>'}
+    </div>
+
+    <div class="grid g2">
+      <div class="card tight"><div class="card-h"><h2>流入 TOP12</h2><em>细分板块</em></div><div id="topRows"></div></div>
+      <div class="card tight"><div class="card-h"><h2>流出 TOP12</h2><em>细分板块</em></div><div id="botRows"></div></div>
+    </div>
+
+    <div class="card tight">
+      <div class="card-h"><h2>继续看</h2><em>五个子页</em></div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        <a class="chip" href="huisu.html">近几日回顾 · 逐日明细</a>
+        <a class="chip" href="duanxian.html">短线情绪 · 连板梯队</a>
+        <a class="chip" href="fishpond.html">养鱼池 · 活跃板块</a>
+        <a class="chip" href="qushi.html">趋势波段 · 12日累计</a>
+        <a class="chip" href="guojia.html">ETF 申赎 · 国家队</a>
       </div>
     </div>`;
 
-  function kpi(k,v,s2,c){return `<div class="kpi"><div class="k">${k}</div><div class="v ${c||''}">${v}</div><div class="s">${esc(s2||'')}</div></div>`;}
+  combo($('mchart'), mk);
 
-  barLine($('mchart'), D.market||[]);
+  const lvlRows = arr => (arr||[]).slice(0,5).map(x=>({name:x.name, v:x.today, pct:x.pct}));
+  $('lvlUp').innerHTML = rowsHtml(lvlRows(fm.up), {withPct:true});
+  $('lvlDn').innerHTML = rowsHtml(lvlRows(fm.down), {withPct:true});
 
-  // 全市涨跌家数（按板块）
-  (function(){
-    const B=D.breadthStock;
-    if(!B || !(B.upBoards||[]).length){
-      $('bwNote').textContent='全市涨跌家数未采集到（scripts/collect_breadth.py；同花顺行业页不可达时会缺省）。';
-      return;
-    }
-    $('bwDate').textContent='按板块（同花顺 '+B.nBoards+' 个行业）';
-    $('bwUpN').textContent=B.up; $('bwDnN').textContent=B.down;
-    $('bwRatio').textContent=(B.upRatio==null?'–':B.upRatio+'%');
-    $('bwBar').style.width=(B.upRatio||0)+'%';
-    const uB=B.upBoards||[], dB=B.downBoards||[];
-    const umx=Math.max(...uB.map(x=>x.up),1), dmx=Math.max(...dB.map(x=>x.down),1);
-    $('bwUpList').innerHTML=uB.map(x=>`<div class="row"><div class="nm">${esc(x.name)}</div>
-      <div class="bar"><i class="up" style="width:${(x.up/umx*100).toFixed(0)}%"></i></div>
-      <div class="val up">${x.up}涨<span class="pct">${x.pct==null?'':(x.pct>0?'+':'')+x.pct+'%'}</span></div></div>`).join('');
-    $('bwDnList').innerHTML=dB.map(x=>`<div class="row"><div class="nm">${esc(x.name)}</div>
+  $('themes').innerHTML = ml.slice(0,4).map(g=>themeCard(g)).join('');
+
+  rowsHtml; // noop
+  if (br.up != null) {
+    const umx = Math.max(...(br.upBoards||[]).map(x=>x.up),1);
+    const dmx = Math.max(...(br.downBoards||[]).map(x=>x.down),1);
+    $('bwUp').innerHTML = (br.upBoards||[]).slice(0,6).map(x=>`<div class="row">
+      <div class="nm">${esc(x.name)}</div>
+      <div class="bar"><i style="width:${(x.up/umx*100).toFixed(0)}%"></i></div>
+      <div class="val up">${x.up}</div></div>`).join('');
+    $('bwDn').innerHTML = (br.downBoards||[]).slice(0,6).map(x=>`<div class="row">
+      <div class="nm">${esc(x.name)}</div>
       <div class="bar"><i class="dn" style="width:${(x.down/dmx*100).toFixed(0)}%"></i></div>
-      <div class="val dn">${x.down}跌<span class="pct">${x.pct==null?'':x.pct+'%'}</span></div></div>`).join('');
-    $('bwNote').textContent='口径：同花顺行业板块成分股涨跌家数（'+B.nBoards+' 个板块合计 '+B.up+' 涨 / '+B.down+' 跌），与涨停、跌停数分开统计。';
-  })();
+      <div class="val dn">${x.down}</div></div>`).join('');
+  }
 
-  // 宽度
-  const tot=(t.inCount||0)+(t.outCount||0)||1, pct=(t.inCount||0)/tot*100;
-  $('breadth').innerHTML = `
-    <div style="display:flex;height:24px;border-radius:7px;overflow:hidden;margin-bottom:9px">
-      <div style="width:${pct}%;background:linear-gradient(90deg,rgba(240,72,62,.6),#f0483e)"></div>
-      <div style="flex:1;background:linear-gradient(90deg,#22b573,rgba(34,181,115,.55))"></div>
-    </div>
-    <div style="display:flex;justify-content:space-between;font-size:12px">
-      <span class="up">流入 ${t.inCount||0} 个（${pct.toFixed(0)}%）</span>
-      <span class="dn">流出 ${t.outCount||0} 个</span>
-    </div>`;
-
-  const th=(D.themes||[]).slice(0,4);
-  const tmx=Math.max(...th.map(x=>x.zt||0),1);
-  $('miniThemes').innerHTML = th.map(x=>`<div class="row"><div class="nm">${esc(x.name)}</div>
-    <div class="bar"><i class="up" style="width:${(x.zt/tmx*100).toFixed(0)}%"></i></div>
-    <div class="val up">${x.zt}家<span class="pct">${x.lb}连板</span></div></div>`).join('');
-
-  rows($('topRows'), t.top||[], true);
-  rows($('botRows'), t.bottom||[], true);
+  $('topRows').innerHTML = rowsHtml((t.top||[]).slice(0,10), {withPct:true});
+  $('botRows').innerHTML = rowsHtml((t.bottom||[]).slice(0,10), {withPct:true});
 })();
 </script>
 </body>

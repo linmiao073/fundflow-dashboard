@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>趋势波段 · A股资金流复盘</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#07090e" />
+<title>趋势波段 · A股资金流</title>
+<script>try{var t=localStorage.getItem('ff-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="stylesheet" href="assets/site.css" />
 </head>
 <body>
@@ -11,103 +13,112 @@
 <script src="assets/base.js"></script>
 <script>
 (function(){
-  const {D,$,fmt,fmt0,cls,esc,mount} = window.APP;
-  mount({page:'qushi.html', title:'趋势波段 · 主线与板块资金'});
-  const t=D.today||{}, body=$('body');
+  const {D,$,fmt,fmt0,num,cls,esc,mount,rowsHtml,sparkSvg,tbl} = window.APP;
+  const B = mount({page:'qushi.html', title:'趋势波段 · 主线与资金'});
 
-  body.innerHTML = `
-    <div class="card mb">
-      <h2>主线监控<em>题材口径（同花顺涨停板块）× 行业资金面印证</em></h2>
-      <div class="ml-grid" id="mlGrid"></div>
-      <div class="note">主线必须同时满足：①题材内涨停/连板成梯队；②所属行业板块资金不持续净流出。仅题材热、资金不跟 → 标注“待资金确认”。</div>
+  const lvl = D.level1 || [];
+  const cum = D.cum || {up:[],down:[]};
+  const ml = D.mainline || [];
+  const faded = D.faded || [];
+  const rot = D.rotation || [];
+  const res = ml.filter(g=>g.resonance==='共振' || g.resonance==='今日回补');
+
+  const sum5 = lvl.reduce((a,x)=>a+x.d5,0);
+
+  B.innerHTML = `
+    <div class="card">
+      <div class="card-h"><h2>一级行业资金</h2><em>今日 / 5 日 / 12 日 · 亿元</em></div>
+      ${tbl(['行业','今日','5日','12日'], lvl.map(x=>[
+        `<span class="nm">${esc(x.name)}</span>`,
+        `<span class="${cls(x.today)}">${fmt(x.today)}</span>`,
+        `<span class="${cls(x.d5)}">${fmt(x.d5)}</span>`,
+        `<span class="${cls(x.d12)}">${fmt(x.d12)}</span>`
+      ]))}
+      <div class="note" style="margin-top:10px">全市场今日合计 ${fmt0(D.today.total)} 亿，5 日合计 ${fmt0(sum5)} 亿。一级行业口径不含「电力」，避免与公用事业重复。</div>
     </div>
 
     <div class="grid g2">
-      <div class="card"><h2>今日净流入 TOP12<em>细分板块</em></h2><div class="rows" id="topRows"></div></div>
-      <div class="card"><h2>今日净流出 TOP12</h2><div class="rows" id="botRows"></div></div>
-    </div>
-
-    <div class="grid g2">
-      <div class="card"><h2>12日累计净流入 TOP12</h2><div class="rows" id="cumUp"></div></div>
-      <div class="card"><h2>12日累计净流出 TOP12</h2><div class="rows" id="cumDn"></div></div>
-    </div>
-
-    <div class="grid g21">
-      <div class="card">
-        <h2>轮动节奏<em>相邻交易日 TOP10 重合度（Jaccard）</em></h2>
-        <svg class="chart" id="rchart" viewBox="0 0 900 200" preserveAspectRatio="none"></svg>
+      <div class="card tight">
+        <div class="card-h"><h2>12 日累计流入</h2><em>细分板块</em></div>
+        <div id="cumUp"></div>
       </div>
-      <div class="card">
-        <h2>已退潮板块<em>5日 / 3日 / 今日</em></h2>
-        <div class="faded" id="fadedBox"></div>
+      <div class="card tight">
+        <div class="card-h"><h2>12 日累计流出</h2><em>细分板块</em></div>
+        <div id="cumDn"></div>
       </div>
     </div>
 
     <div class="card">
-      <h2>行业资金面候选（旧口径）<em>仅按板块组资金加速排序，不代表真实题材</em></h2>
-      <div class="tw"><table id="fcTable"></table></div>
+      <div class="card-h"><h2>题材 × 资金共振</h2><em>今日与 5 日资金都没有背离</em></div>
+      ${res.length?res.map(g=>{
+        const vals = (g.series||[]).map(x=>x.v);
+        return `<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)">
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
+              <span class="hl">${esc(g.theme)}</span>
+              <span class="chip dn">${esc(g.resonance)}</span>
+              <span class="chip">今日 ${fmt(g.today)} 亿</span>
+              <span class="chip">5日 ${fmt(g.d5)} 亿</span>
+            </div>
+            <div class="note" style="margin-top:3px">${esc(g.family)} 纯度 ${(g.purity*100).toFixed(0)}% · ${g.zt} 家涨停 · ${esc(g.high)}</div>
+          </div>
+          <div>${sparkSvg(vals,{w:90,h:34})}</div>
+        </div>`;
+      }).join(''):'<div class="empty">今日没有题材同时满足情绪与资金同向</div>'}
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>主线跟踪</h2><em>情绪强度排序 · 10 日资金曲线</em></div>
+      ${ml.map(g=>{
+        const vals = (g.series||[]).map(x=>x.v);
+        const c = g.resonance==='共振'?'dn':'up';
+        return `<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)">
+          <div style="width:18px;color:var(--dim-2);font-size:11px">${g.rank}</div>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+              <span class="hl">${esc(g.theme)}</span>
+              <span class="chip ${c}">${esc(g.resonance)}</span>
+            </div>
+            <div class="note" style="margin-top:2px">${g.zt} 涨停 / ${g.lb} 连板 / ${esc(g.high)} · 今日 ${fmt(g.today)} 亿</div>
+          </div>
+          <div>${sparkSvg(vals,{w:80,h:30,color: g.today>=0?'var(--up)':'var(--dn)'})}</div>
+        </div>`;
+      }).join('')}
+    </div>
+
+    <div class="grid g2">
+      <div class="card tight">
+        <div class="card-h"><h2>板块轮动速度</h2><em>相邻 TOP10 重合度</em></div>
+        <div id="rotChart"></div>
+        <div class="note">重合度越低，说明资金换板块越快；连续多日低于 0.3 通常是快速轮动、难做接力。</div>
+      </div>
+      <div class="card tight">
+        <div class="card-h"><h2>已退潮</h2><em>人工 / 规则标注</em></div>
+        ${faded.length?faded.map(f=>`<div style="margin-bottom:8px">
+          <div class="hl" style="font-size:12.5px">${esc(f.line)}</div>
+          <div class="note">${esc(f.desc||'')}</div>
+        </div>`).join(''):'<div class="empty">无</div>'}
+      </div>
     </div>`;
 
-  // 主线卡
-  $('mlGrid').innerHTML = (D.mainline||[]).map(m=>{
-    const pts=m.series||[], vals=pts.map(p=>p.v);
-    const mn=Math.min(...vals,0), mx=Math.max(...vals,0), rng=(mx-mn)||1, W=260,H=36;
-    const xy=pts.map((p,i)=>`${(i/(pts.length-1||1)*W).toFixed(1)},${(H-3-((p.v-mn)/rng)*(H-6)).toFixed(1)}`).join(' ');
-    const last=vals.length?vals[vals.length-1]:0, col=last>=0?'#f0483e':'#22b573';
-    const reps=(m.reps||[]).map(r=>esc(r.name||'')).filter(Boolean).slice(0,4).join('、');
-    const confirm = m.d5>0 ? '资金已确认' : '待资金确认';
-    return `<div class="ml">
-      <div class="top">
-        <div><div class="rank">主线 ${m.rank} · 涨停 ${m.zt} 家 / 连板 ${m.lb} 只</div>
-          <div class="name">${esc(m.theme)}<span class="tag ${m.d5>0?'':'blue'}">${confirm}</span></div></div>
-        <span class="tag">${esc(m.high||'')}</span>
-      </div>
-      <svg class="spark" viewBox="0 0 260 36" preserveAspectRatio="none">
-        <line x1="0" x2="260" y1="${(H-3-((0-mn)/rng)*(H-6)).toFixed(1)}" y2="${(H-3-((0-mn)/rng)*(H-6)).toFixed(1)}" stroke="#2a3446" stroke-width="1"/>
-        <polyline points="${xy}" fill="none" stroke="${col}" stroke-width="1.8" stroke-linejoin="round"/></svg>
-      <div class="nums">
-        <div>5日<b class="${cls(m.d5)}">${fmt(m.d5)}</b></div>
-        <div>3日<b class="${cls(m.d3)}">${fmt(m.d3)}</b></div>
-        <div>今日<b class="${cls(m.today)}">${fmt(m.today)}</b></div>
-      </div>
-      <div class="fx"><span>行业：</span>${esc((m.boards||[]).slice(0,4).join(' / '))}</div>
-      <div class="fx"><span>代表股：</span>${reps||'—'}</div>
-      <div class="fx"><span>升级：</span>${esc(m.upgrade||'')}</div>
-      <div class="fx"><span>失效：</span>${esc(m.invalidate||'')}</div>
-    </div>`;
-  }).join('') || '<div class="note">暂无主线数据</div>';
+  $('cumUp').innerHTML = rowsHtml(cum.up||[]);
+  $('cumDn').innerHTML = rowsHtml(cum.down||[]);
 
-  APP.rows($('topRows'), t.top||[], true);
-  APP.rows($('botRows'), t.bottom||[], true);
-  APP.rows($('cumUp'), (D.cum||{}).up||[], false);
-  APP.rows($('cumDn'), (D.cum||{}).down||[], false);
-
-  // 旧口径候选表
-  let h='<thead><tr><th>技能</th><th>代表板块</th><th>5日</th><th>今日</th><th>连流入</th></tr></thead><tbody>';
-  (D.flowCandidates||[]).forEach(c=>{
-    h+=`<tr><td>${esc((c.line||'').split(' / ')[0])}</td><td style="text-align:left;color:var(--dim)">${esc(c.rep||'')}</td>
-      <td class="${cls(c.d5)}">${fmt(c.d5)}</td><td class="${cls(c.today)}">${fmt(c.today)}</td><td>${c.streak}天</td></tr>`;
-  });
-  $('fcTable').innerHTML=h+'</tbody>';
-
-  $('fadedBox').innerHTML = (D.faded||[]).map(f=>`<div><b>${esc(f.line)}</b><span>${esc(f.desc)}</span></div>`).join('') || '<div class="note">无</div>';
-
-  (function(){
-    const d=D.rotation||[]; if(!d.length) return;
-    const W=900,H=200,padL=40,padB=26,padT=12,max=.35,n=d.length,bw=(W-padL-10)/n;
-    let s='';
-    [0,.1,.2,.3].forEach(k=>{
-      const y=H-padB-(k/max)*(H-padT-padB);
-      s+=`<line class="axis" x1="${padL}" x2="${W-4}" y1="${y}" y2="${y}" opacity="${k===0?.9:.3}"/>`;
-      s+=`<text x="${padL-6}" y="${y+3}" text-anchor="end">${k.toFixed(1)}</text>`;
+  // 轮动：柱状小图
+  if (rot.length) {
+    const W=340,H=120,pl=6,pb=18,pt=6,n=rot.length;
+    const bw=(W-pl*2)/n;
+    let out='';
+    rot.forEach((r,i)=>{
+      const h=Math.max(r.j*(H-pb-pt),2);
+      const x=pl+i*bw+bw*.18;
+      out+=`<rect x="${x.toFixed(1)}" y="${(H-pb-h).toFixed(1)}" width="${(bw*.64).toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="rgba(91,140,255,${(0.35+r.j*0.55).toFixed(2)})"><title>${r.d} 重合 ${r.j}</title></rect>`;
+      if(i%4===0) out+=`<text x="${(x+bw*.32).toFixed(1)}" y="${H-5}" text-anchor="middle" style="font-size:9px;fill:var(--dim)">${String(r.d).slice(5)}</text>`;
     });
-    d.forEach((p,i)=>{
-      const h=Math.min(p.j,max)/max*(H-padT-padB), x=padL+i*bw+bw*.2, w=bw*.6;
-      s+=`<rect x="${x.toFixed(1)}" y="${(H-padB-h).toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(h,.8).toFixed(1)}" rx="2" fill="#4a8cff" opacity=".75"><title>${p.d} ${p.j.toFixed(2)}</title></rect>`;
-      if(i%4===0) s+=`<text x="${(x+w/2).toFixed(1)}" y="${H-8}" text-anchor="middle">${p.d.slice(5)}</text>`;
-    });
-    $('rchart').innerHTML=s;
-  })();
+    $('rotChart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">${out}</svg>`;
+  } else {
+    $('rotChart').innerHTML='<div class="empty">无</div>';
+  }
 })();
 </script>
 </body>
