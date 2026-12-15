@@ -117,7 +117,7 @@
     const pts = v.map((y, i) => `${px(i).toFixed(1)},${py(y).toFixed(1)}`).join(' ');
     const c = opt.color || (v[v.length - 1] >= 0 ? 'var(--up)' : 'var(--dn)');
     const area = `${px(0)},${h - pad} ${pts} ${px(v.length - 1)},${h - pad}`;
-    return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" class="spark-svg">
+    return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" class="spark-svg">
       <polygon points="${area}" fill="${c}" opacity=".10"/>
       <polyline points="${pts}" fill="none" stroke="${c}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
     </svg>`;

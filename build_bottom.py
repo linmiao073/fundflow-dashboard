@@ -44,6 +44,8 @@ P = dict(
     r10_min=0.02, r10_max=0.15,
     r20_veto=0.35,
     day_drop_veto=-0.06,
+    max_risk=0.08,       # 止损最宽 -8%（再宽盈亏比就没意义）
+    min_rr=1.5,          # 盈亏比 <1.5 不算买点
     buy_score=75, watch_score=65, note_score=55,
 )
 
@@ -222,11 +224,15 @@ def evaluate(b, flows, i=None):
     core_ok = (A >= 24 and B >= 12 and C >= 14 and not veto)
     score = A + B + C + D
     buy_ok = bool(not veto and brk20 and score >= P["buy_score"])
-    stop = round(min60 * 0.97, 1)
+    # 止损：近 20 日最低 ×0.97 与"现价 -8%"取更近的一个（60 日低点往往太远，盈亏比会被拉坏）
+    stop = round(max(min(l[i - 19:i + 1]) * 0.97, close * (1 - P["max_risk"])), 1)
     target = round(lo250 + (hi250 - lo250) * 0.382, 1)
     risk = (close - stop) / close if close else 0
     reward = (target - close) / close if close else 0
     rr = (reward / risk) if risk > 0.001 else 0
+    # 盈亏比不够就不算买点，只进观察池
+    if buy_ok and rr < P["min_rr"]:
+        buy_ok = False
 
     return dict(code=b["code"], name=b.get("name", ""), i=i, date=dt[i], close=round(close, 1),
                 score=score, A=A, B=B, C=C, D=D, veto=veto, core=core_ok,
@@ -305,6 +311,14 @@ def main(backtest=False):
     boards = kl["boards"]
     for name, b in boards.items():
         b["name"] = name
+    # 盘中保护：15:05 前当日 K 线未收完，丢掉最后一根，避免用未完成日线出信号
+    now = datetime.now()
+    if now.strftime("%H:%M") < "15:05":
+        today = now.strftime("%Y-%m-%d")
+        for b in boards.values():
+            if b["date"] and b["date"][-1] == today:
+                for k in ("close", "high", "low", "amount", "pct", "date"):
+                    b[k] = b[k][:-1]
     day = sorted({d for b in boards.values() for d in b["date"]})[-1]
 
     picks, watch, notes, rejected = [], [], [], []

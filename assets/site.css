@@ -427,7 +427,8 @@ footer b{color:var(--dim)}
 .crow .p{text-align:right;font-variant-numeric:tabular-nums;color:var(--txt-2)}
 @media (max-width:460px){
   .bcard .bchart{flex-direction:column;align-items:stretch;gap:10px}
-  .bcard .bchart .sp{flex:none;align-self:flex-start}
+  .bcard .bchart .sp{flex:none;align-self:stretch;width:100%}
+  .bcard .bchart .sp svg{width:100%;height:54px}
   .crow{grid-template-columns:1fr 40px 54px 48px;font-size:12px}
   .sigbar .n{font-size:26px}
 }
