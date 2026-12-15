@@ -513,3 +513,29 @@ git push -f origin main:gh-pages
 - **前端**：`assets/site.css` + `assets/base.js` 全量重写（深/浅双主题、吸顶胶囊导航、题材卡、手写 SVG 柱线图与半圆仪表），6 个 HTML 全部重写。
 - **可复现**：题材的行业聚合改为确定性排序（tie 按名称），同一份原始数据多次导出结果一致。
 - **本次发布**：`0d8e86b`，已同步 main 与 gh-pages。
+
+## 14. 2026-12-12～15 底部启动甄别系统 + 移动端排版
+
+**新增数据底座（此前没有板块日线）**
+- `scripts/fetch_board_kline.js`（在 `workspace-stockexpert`）：东财 `push2his` 板块日线，`secid=90.<BKcode>`，`klt=101`，`lmt=700`，落盘 `data/board_kline.json`，当前 493/496 个板块（棉纺、配电设备、黄金 三个 code 长期 `fetch failed`，放弃）。支持断点续跑与 `--refresh`（每板块取 40 根按日期合并）。
+- 限流坑：并发 3 + 每板块 `sleep(120ms)` + 5 次退避；`push2/push2delay` 的 kline 返回空；`Invoke-WebRequest` / `curl.exe` 打 `push2*` 必 SSL 失败，**只能用 node fetch**（带 UA + `Referer: https://data.eastmoney.com/`）。
+
+**甄别系统 `build_bottom.py`**（输入 `board_kline.json` + `flow_history.json`，输出 `bottom_watch.json/.js`）
+- 硬门槛（任一不满足直接淘汰）：250 根以上日线；20 日均成交 ≥ 15 亿；距 250 日高回撤 ≥ 25%；250 日价格分位 ≤ 35%；60 日分位 ≤ 45%；距 250 日低点抬升 2%–20%（**温和**，不是反弹一大截）。
+- 否决：20 日已涨 > 35%；近 3 日单日跌 > 6%；MA60 下行且价在其下（中期仍在跌）；250 日分位 > 45%。
+- 评分 100：位置 40 + 结构 25 + 抬升质量 25 + 资金 15。抬升质量看 10 日涨幅、收阳天数、单日最大涨幅、斜率拟合 R²、量比。
+- 触发：**通过全部门槛 + 当日收盘 ≥ 前 20 个交易日最高价（右侧确认）+ 评分 ≥ 75**。只因"低位+温和抬升"不够，必须有一根突破。
+- 观察池 ≥65；提示 55–65。止损 = 近 60 日最低 × 0.97；目标 = 250 日区间 38.2% 修复位。
+- 回测（逐日重算 300 交易日、base 名 20 日去重）：5 日 胜 30% 均 -0.64%；10 日 胜 40% 均 -0.20%；20 日 胜 60% 均 +2.04%、跑赢全板块基准 80%。**结论只支持 3–4 周波段，不支持短线**，页面已如实写明。
+- 单位坑：`evaluate()` 返回的 `dd/p250/lift/r10` 是百分数、`amt20` 是亿元，cfg 用小数/元，混用会得到"0 触发"的假象；`min_day3` 是百分数，比较时要 `*100`。
+
+**前端**
+- `dibu.html`：信号条 → 买入信号卡（评分 + 30 日 spark + 10 日涨幅/收阳/5 日主力/斜率 R² + 买点止损目标盈亏比 + 逐条理由）→ 观察池四列 → 回测卡 + 最近触发样本 → 甄别口径卡。
+- `index.html` 顶部 `botAlert` 只在有买点时出现；"继续看"改为六个子页。
+- 移动端（≤460px）：导航改 **4 列 2 行**（7 个标签不再排 3 行）；`.bchart` 纵向堆叠；`.sigbar` 文案拆成 nowrap 片段避免词中折行。
+
+**验收方法（关键）**：无头 Chrome `--window-size` 有 **500px 最小视口**，直接截 390 图会被裁切而误判布局。正确做法：起本地 `http.server`，用 `computer_use_tool(plane="bu")` + `bu.cdp("Emulation.setDeviceMetricsOverride", width=390, height=844, deviceScaleFactor=2, mobile=True)`（**必须关键字传参**），再 `bu.js` 读 `innerWidth/scrollWidth` 与 `getComputedStyle`。
+- 改 CSS 后必须 `bu.cdp("Network.setCacheDisabled", cacheDisabled=True)`，否则读到的是旧样式（会误以为改动没生效）。
+
+**管线**：`update_site.ps1` 里 `fetch_board_kline.js --refresh`（每日增量 40 根）→ `build_bottom.py` 已接入，随 16:00 定时任务一起跑。
+

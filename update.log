@@ -881,3 +881,11 @@
 [2026-12-14 16:01:32] fish: 20 鍖荤枟鍣ㄦ          +2.09%     42.6浜?score=75 streak=1 | 涔濆畨鍖荤枟 +10.00% / 濂ヤ匠鍗?+3.13% / 鐞嗛偊浠櫒 +3.06%
 [2026-12-14 16:01:33] export: date= 2026-12-14 market points= 30 mainline= 8 region= 0 etf= 13
 [2026-12-14 16:01:33] export: bytes= 138270
+[2026-12-14 16:01:33] git: [main 71741a7] data: 2026-12-14 fund flow update
+[2026-12-14 16:01:33] git:  8 files changed, 5901 insertions(+), 6388 deletions(-)
+[2026-12-14 16:01:33] git:  create mode 100644 __pycache__/theme_logic.cpython-311.pyc
+[2026-12-14 16:01:37] push main: To https://github.com/linmiao073/fundflow-dashboard.git
+[2026-12-14 16:01:37] push main:    25dc4a7..71741a7  main -> main
+[2026-12-14 16:01:39] push gh-pages: To https://github.com/linmiao073/fundflow-dashboard.git
+[2026-12-14 16:01:39] push gh-pages:    25dc4a7..71741a7  main -> gh-pages
+[2026-12-14 16:01:39] === done ===

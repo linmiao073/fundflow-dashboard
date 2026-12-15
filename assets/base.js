@@ -26,6 +26,7 @@
     ['huisu.html', '近几日'],
     ['duanxian.html', '短线情绪'],
     ['qushi.html', '趋势波段'],
+    ['dibu.html', '底部启动'],
     ['fishpond.html', '养鱼池'],
     ['guojia.html', 'ETF/国家队'],
   ];

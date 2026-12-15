@@ -43,8 +43,12 @@ $d1 = (Get-Date).ToString("yyyy-MM-dd")
 & python "$WS\scripts\collect_etf_share_hist.py" $d0 $d1 2>&1 | ForEach-Object { Log "shhist: $_" }
 & python "$WS\scripts\build_etf_subflow.py" 2>&1 | ForEach-Object { Log "subflow: $_" }
 
+# 板块日线（增量刷新，供底部甄别使用）
+& node "$WS\scripts\fetch_board_kline.js" --refresh 2>&1 | ForEach-Object { Log "kline: $_" }
+
 Set-Location $SITE
 & python "build_fishpond.py" 2>&1 | ForEach-Object { Log "fish: $_" }
+& python "build_bottom.py" 2>&1 | ForEach-Object { Log "bottom: $_" }
 & python "export_data.py" 2>&1 | ForEach-Object { Log "export: $_" }
 
 $today = Get-Date -Format "yyyy-MM-dd"

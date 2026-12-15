@@ -10,6 +10,7 @@
 </head>
 <body>
 <script src="data.js"></script>
+<script src="bottom_watch.js"></script>
 <script src="assets/base.js"></script>
 <script>
 (function(){
@@ -42,7 +43,16 @@
 
   const sparkVals = mk.slice(-20).map(x=>x.v);
 
+  const BOT = window.BOTTOM || {};
+  const botPicks = BOT.picks || [];
+  const botAlert = botPicks.length ? `<a class="sigbar" href="dibu.html" style="text-decoration:none;color:inherit">
+    <div class="n up">${botPicks.length}</div>
+    <div class="t"><b>底部启动信号</b> · ${botPicks.slice(0,3).map(p=>esc(p.name)).join(' / ')}${botPicks.length>3?' 等':''}
+    <br>位置低、刚温和抬升、资金回头 —— 点开看买点 / 止损 / 目标</div>
+  </a>` : '';
+
   B.innerHTML = `
+    ${botAlert}
     <div class="hero">
       <div class="spark">${sparkSvg(sparkVals,{w:104,h:38,color:'var(--acc)'})}</div>
       <div class="lbl">今日主力净流入 · 一级行业合计</div>
@@ -101,10 +111,11 @@
     </div>
 
     <div class="card tight">
-      <div class="card-h"><h2>继续看</h2><em>五个子页</em></div>
+      <div class="card-h"><h2>继续看</h2><em>六个子页</em></div>
       <div style="display:flex;flex-wrap:wrap;gap:6px">
         <a class="chip" href="huisu.html">近几日回顾 · 逐日明细</a>
         <a class="chip" href="duanxian.html">短线情绪 · 连板梯队</a>
+        <a class="chip acc" href="dibu.html">底部启动 · 低位抬升</a>
         <a class="chip" href="fishpond.html">养鱼池 · 活跃板块</a>
         <a class="chip" href="qushi.html">趋势波段 · 12日累计</a>
         <a class="chip" href="guojia.html">ETF 申赎 · 国家队</a>
