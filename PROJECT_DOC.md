@@ -540,3 +540,40 @@ git push -f origin main:gh-pages
 
 **管线**：`update_site.ps1` 里 `fetch_board_kline.js --refresh`（每日增量 40 根）→ `build_bottom.py` 已接入，随 16:00 定时任务一起跑。
 
+
+## 15. 2026-12-20 题材引擎 v3（不再用个股标签）
+
+**为什么要推倒旧口径**
+- 旧 `theme_logic.py` 靠"同花顺给个股打的概念标签"：一只票挂 5–7 个概念，题材榜前排被同一批票刷满。
+- 候选池只有 `ths_sentiment.json` 的 12 个当日热门概念，池子外的题材（量子这类）**永远进不了榜**。
+- 更致命的是数据陈旧：`flow_history.json` / `ths_sentiment.json` 全停在 **2026-12-14**，16:00 定时任务也已消失，页面实际在用一周前的快照评"今天"的题材。
+
+**数据源勘探结论**
+- 东财 `push2his` / `push2`（kline + clist）**被 IP 级限流封锁**：node fetch / `push2delay` / 各 CDN 前缀 / 改 UA / `Connection: close` 全部 `fetch failed`；`Invoke-WebRequest`、`curl.exe` 打 push2* 必 SSL 失败（只能用 node fetch）。**恢复时间未知**。
+- 东财 `push2his/api/qt/stock/fflow/daykline/get?secid=90.<BKcode>` **仍可用**，可补板块资金流历史。
+- **淘股吧不可行**：`taoguba.com.cn` / `tgb.cn` 首页 200 但正文全靠 JS 渲染，`/api/*`、`/feeds/*` 全 404。不做登录态逆向，放弃。
+- 韭研公社 `jystock-app/api/v1/article/list` 返回 `errCode 9 服务繁忙`；雪球热股 400。均放弃。
+- **同花顺是主数据源（全部可用）**：概念清单+当日行情（`q.10jqka.com.cn/gn/index/...`，294 个概念，gb18030）、概念指数历史（`d.10jqka.com.cn/v6/line/48_<88xxxx>/01/last.js`，中位数 476 根）、涨停池（`data.10jqka.com.cn/dataapi/limit_up/limit_up_pool?...&date=YYYYMMDD`，按日期可回补，含 `high_days` 与 **`reason_type`＝涨停原因原文**）、概念人气榜（`dq.10jqka.com.cn/fuyao/hot_list_data/out/hot_list/v1/plate?type=concept`）。
+
+**新数据**
+- `scripts/fetch_ths_concepts.js`（ws）：294 个概念的 `code/name/cid/pct/netflow/upN` + 476 根日线，落 `data/ths_concepts.json`（7.3MB）；人气榜落 `data/ths_hot_plate.json`。
+- `scripts/fetch_ths_zt.js`（ws）：`node scripts\fetch_ths_zt.js [YYYYMMDD] [days]`，落 `data/zt_ths_YYYYMMDD.json`（明细，含 lbc/炸板标记）与 `data/zt_reason_YYYYMMDD.json`（词频）。已回补 20261209–20261218。
+
+**引擎 `build_themes3.py`**（站点目录，输出 `themes3.json` / `themes3.js` → `window.THEMES3`）
+- 双证据源：① 文本层＝当日涨停股 `reason_type` 原文按 `+`/`，` 切词，统计"几家涨停提到它"（不用个股标签、不预设题材池）；② 指数层＝同花顺概念指数给出板块涨幅、放量倍数、资金净流入占成交比、250 日位置、5/20 日涨幅。
+- 归族：`FAMILY` 关键词表把同义说法并成题材族（海南自贸港/海南自贸区/免税店 → 海南自贸），**族内涨停按个股去重相加**；`JUNK` 正则丢弃纯公司事件（出售/转让/计提/中标…）；`BLACK` 丢弃指数成分与交易机制类概念；`ALIAS` 做说法→板块名映射。
+- 评分 100 ＝ 涨停家数 32（min(n/10,1)）+ 高度 10 + 板块涨幅 15 + 放量 15 + 资金 13 + 人气榜 15；**位置不进总分，只判阶段**（底部启动 / 主升发酵 / 发酵中 / 高位滞涨 / 跟随），避免"越涨越靠前"。
+- 另出 `series`（近 8 日 涨停/连板/最高板/炸板率，可复现）、`ladder`（按真实 `high_days` 解析的连板梯队）、`words`（词频 TOP30）。
+
+**前端**
+- `duanxian.html` 整页重做：赚钱效应（4 KPI + 8 日柱 + 一句判断）→ 今日题材榜（每条含 涨停家数/最高板/板块涨幅/放量/资金/位置 + 理由 + 说法 chips + 代表股）→ 新题材雷达（底部启动，且不重复榜首）→ 高位滞涨警示 → 连板梯队 → 涨停原因词频 → 口径卡。
+- `index.html`：KPI「题材第一」与「今日题材榜」改读 `THEMES3`；页头加数据版本 chip（题材 12-18 / 行业资金 12-14）。
+- `assets/base.js`：`mount()` 新增 `minimal`（不自动挂旧情绪 badge）与 `dateText`（整行日期可覆盖）。
+
+**管线改造**：`update_site.ps1` 拆成两条互不阻塞的链 —— A 同花顺链（涨停池/概念/题材，必跑）；B 东财链（行业资金/情绪/涨跌家数/板块日线，`flowCount<400` 时只告警不中断）。**这是 12-14 之后站点停更的直接原因（旧脚本在 B 失败时 `exit 1/2`，连 A 和发布一起跳过）**。已重建计划任务 `fundflow-dashboard-update`（周一至周五 16:00）。
+
+**遗留（未在本次解决）**：行业资金流/情绪/涨跌家数仍停在 12-14，需东财解锁后用 `fflow` 接口补 12-15..18；294 个概念未覆盖「人形机器人」「人工智能」等新概念（目前靠人气榜 20 条 + 涨停原因词兜住，代表板块会退化为「减速器」这类近邻板块）。
+
+**手机验收（本轮改法）**：`bu` 通道不可用时改用 **纯 CDP** —— `chrome --headless=new --remote-debugging-port=9333 --user-data-dir=_chromeprof`，Node 22 原生 `WebSocket` 直连 `/json/list`，发 `Emulation.setDeviceMetricsOverride{width:390,height:844,deviceScaleFactor:2,mobile:true}` + `Network.setCacheDisabled` + `Page.captureScreenshot{captureBeyondViewport:true}`，脚本 `_shot.js`（已 gitignore）。同时用 `Runtime.evaluate` 扫 `right > clientWidth` 找溢出元素。
+
+
