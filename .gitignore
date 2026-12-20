@@ -1,0 +1,5 @@
+_chromeprof/
+_*.png
+_shot.js
+__pycache__/
+.cowork-temp/

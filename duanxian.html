@@ -4,123 +4,152 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#07090e" />
-<title>短线情绪 · A股资金流</title>
+<title>短线题材 · A股资金流</title>
 <script>try{var t=localStorage.getItem('ff-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="stylesheet" href="assets/site.css" />
 </head>
 <body>
 <script src="data.js"></script>
+<script src="themes3.js"></script>
 <script src="assets/base.js"></script>
 <script>
 (function(){
-  const {D,$,fmt,fmt0,num,cls,esc,mount,rowsHtml,themeCard,gaugeSvg} = window.APP;
-  const B = mount({page:'duanxian.html', title:'短线情绪 · 涨停结构'});
+  const {D,$,fmt,fmt0,num,cls,esc,mount} = window.APP;
+  const T = window.THEMES3 || null;
+  const T3D = (T && T.date) ? T.date : (D.date || '');
+  const B = mount({
+    page:'duanxian.html', title:'短线题材 · 涨停结构', minimal:true,
+    dateText:'题材 / 涨停池 ' + T3D + ' 收盘 · 生成于 ' + (T && T.generated ? T.generated : (D.generatedAt || '')),
+    badges:[`<span class="badge acc">涨停 ${T&&T.stats?T.stats.zt:'—'} · 连板 ${T&&T.stats?T.stats.lb:'—'}</span>`,
+            `<span class="badge warn">行业资金 ${esc(D.date||'—')}（待补）</span>`],
+  });
 
-  const s = D.sentiment;
-  const bs = D.boardStrength || {};
-  const ml = D.mainline || [];
-  const rg = D.regionThemes || [];
-  const xu = D.xuanxue || [];
-  const dtb = D.dtBoards || [];
-
-  if (!s) {
-    B.innerHTML = '<div class="card"><div class="empty">今日情绪数据未采集到，或与行情日期不一致（盘中重跑会串日）。收盘后重跑 update_site.ps1 即恢复。</div></div>';
+  if (!T || !T.main) {
+    B.innerHTML = '<div class="card"><div class="empty">题材数据未生成。运行 python build_themes3.py 后刷新。</div></div>';
     return;
   }
 
-  const sig = s.signals || [];
-  const factors = sig.map(x=>{
-    const r = x.pts / x.max * 100;
-    const k = x.s === '弱' ? 'weak' : (x.s === '强' ? 'strong' : '');
-    let shown;
-    if (x.k === '封板质量') shown = x.v + '%';
-    else if (x.k === '最高连板') shown = x.v + ' 板';
-    else shown = (x.v == null ? '—' : num(x.v) + (x.unit||''));
-    return `<div class="factor ${k}">
-      <div class="k">${esc(x.k)}</div>
-      <div class="bar"><i style="width:${r.toFixed(0)}%"></i></div>
-      <div class="v">${x.pts} / ${x.max}</div>
+  const STAGE = {'底部启动':'acc','主升发酵':'up','发酵中':'warn','高位滞涨':'dn','跟随':''};
+  const st = T.stats || {};
+  const ser = T.series || [];
+  const main = T.main || [], radarAll = T.radar || [], fading = T.fading || [];
+  const topNames = main.slice(0,3).map(x=>x.name);
+  const radar = radarAll.filter(x=>topNames.indexOf(x.name)<0);
+
+  /* ---------- 赚钱效应：8 日柱 ---------- */
+  const zts = ser.map(x=>x.zt);
+  const zmax = Math.max(...zts, 1);
+  const bars = ser.map(x=>{
+    const h = Math.max(x.zt / zmax * 100, 6);
+    const last = x.date === T.date;
+    return `<div class="z8col">
+      <div class="z8v">${x.zt}</div>
+      <div class="z8bar"><i style="height:${h.toFixed(0)}%" class="${last?'on':''}"></i></div>
+      <div class="z8d">${x.date.slice(5).replace('-','/')}</div>
     </div>`;
   }).join('');
 
+  const prev = ser.length > 1 ? ser[ser.length-2] : null;
+  const dzt = prev ? st.zt - prev.zt : 0;
+  const dlb = prev ? st.lb - prev.lb : 0;
+
+  let verdict;
+  if (st.zt >= 60 && st.lb >= 20) verdict = '赚钱效应扩散，情绪在高位，注意一致性风险。';
+  else if (st.zt >= 45 && (dzt > 0 || dlb > 0)) verdict = '涨停家数回升、连板修复，情绪从冰点往回走，可以做分歧转一致的先手。';
+  else if (st.zt >= 45) verdict = '涨停不少但连板没跟上，属于高低切换、反复活跃的结构，不适合追高一致。';
+  else if (st.zt >= 30) verdict = '赚钱效应偏弱，只有少数题材能持续，仓位宜轻、只做最强主线。';
+  else verdict = '情绪冰点区，涨停家数不足，等新的低位题材放量再说。';
+
+  /* ---------- 单条题材 ---------- */
+  function themeRow(x, i, opt){
+    opt = opt || {};
+    const sc = Math.min(x.score / 80 * 100, 100);
+    const subs = (x.subs||[]).map(s=>`<span class="chip">${esc(s.name)} ×${s.n}</span>`).join('');
+    const reps = (x.stocks||[]).slice(0,4).map(s=>`<span class="chip ${s.lbc>1?'up':''}">${esc(s.name)}${s.lbc>1?' '+s.lbc+'板':''}</span>`).join('');
+    const k = [];
+    k.push(`<b class="up">${x.zt}</b> 家涨停`);
+    if (x.maxLbc > 1) k.push(`最高 <b>${x.maxLbc}</b> 板`);
+    if (x.pct != null) k.push(`板块 <b class="${cls(x.pct)}">${fmt(x.pct,2)}%</b>`);
+    if (x.vr != null) k.push(`放量 <b>${num(x.vr,2)}</b> 倍`);
+    if (x.netflow != null) k.push(`资金 <b class="${cls(x.netflow)}">${fmt(x.netflow,1)}</b> 亿`);
+    if (x.pos != null) k.push(`位置 <b>${(x.pos*100).toFixed(0)}%</b>`);
+    return `<div class="t3 ${i===0?'top':''}">
+      <div class="t3h">
+        <span class="rk ${i>2?'plain':''}">${x.rank}</span>
+        <span class="nm">${esc(x.name)}</span>
+        <span class="chip ${STAGE[x.stage]||''}">${esc(x.stage)}</span>
+        ${x.isNew?'<span class="chip acc">新上榜</span>':''}
+        <span class="sc">${x.score}</span>
+      </div>
+      <div class="t3k">${k.join(' · ')}</div>
+      <div class="t3bar"><i style="width:${sc.toFixed(0)}%"></i></div>
+      <ul class="t3w">${(x.why||[]).slice(0, opt.whyMax||3).map(w=>`<li>${esc(w)}</li>`).join('')}</ul>
+      <div class="t3c">${subs}</div>
+      ${reps?`<div class="t3c">${reps}</div>`:''}
+    </div>`;
+  }
+
+  const words = (T.words||[]).filter(w=>w.n>=2).slice(0,24);
+
   B.innerHTML = `
     <div class="card">
-      <div class="gauge">
-        <div style="text-align:center">
-          ${gaugeSvg(s.score, s.phase)}
-          <div style="margin-top:-16px">
-            <div class="num" style="color:${window.APP.PHASE_COLOR[s.phase]||'var(--acc)'}">${s.score}</div>
-            <div class="ph">${esc(s.phase)}</div>
-          </div>
-        </div>
-        <div style="flex:1;min-width:0">
-          <div class="note" style="font-size:12px;line-height:1.75">${esc(s.phaseReason||'')}</div>
-          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">
-            <span class="chip up">涨停 ${s.ztCount}</span>
-            <span class="chip dn">跌停 ${s.dtCount}</span>
-            <span class="chip warn">炸板 ${s.zbCount} · ${s.zbr}%</span>
-            <span class="chip">最高 ${s.maxLbc} 板</span>
-          </div>
-        </div>
+      <div class="card-h"><h2>赚钱效应</h2><em>涨停池 · 近 8 个交易日</em></div>
+      <div class="kpis kpis4">
+        <div class="kpi"><div class="k">涨停</div><div class="v">${st.zt??'—'}<small>家</small></div><div class="s">前一日 ${prev?prev.zt:'—'}（${dzt>=0?'+':''}${prev?dzt:'—'}）</div></div>
+        <div class="kpi"><div class="k">连板</div><div class="v">${st.lb??'—'}<small>只</small></div><div class="s">前一日 ${prev?prev.lb:'—'}（${dlb>=0?'+':''}${prev?dlb:'—'}）</div></div>
+        <div class="kpi"><div class="k">最高板</div><div class="v">${st.maxLbc??'—'}<small>板</small></div><div class="s">近 8 日最高 ${Math.max(...ser.map(x=>x.maxLbc||0))} 板</div></div>
+        <div class="kpi"><div class="k">炸板率</div><div class="v">${st.zbr??'—'}<small>%</small></div><div class="s">${st.zbr>=30?'偏高，接力需谨慎':'正常区间'}</div></div>
       </div>
-      <div class="sub">评分拆解 · 满分 100 · 六因子透明加权</div>
-      <div class="factors">${factors}</div>
+      <div class="z8">${bars}</div>
+      <div class="note" style="margin-top:10px">${esc(verdict)}</div>
     </div>
 
     <div class="card">
-      <div class="card-h"><h2>连板梯队</h2><em>市场最高 ${esc(bs.marketMax||'')}</em></div>
-      ${(bs.topLadder||[]).length ? (bs.topLadder||[]).map(L=>`
-        <div style="margin-bottom:12px">
-          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
-            <span class="chip acc">${esc(L.h)}</span>
-            <span class="note">${L.n} 只</span>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:5px">
-            ${(L.stocks||[]).map(x=>`<span class="chip">${esc(x.name)}${x.zbc?` <span class="muted">炸${x.zbc}</span>`:''}</span>`).join('')}
-          </div>
-        </div>`).join('') : '<div class="empty">无连板</div>'}
-      <div class="note">${esc(bs.summary||'')}</div>
+      <div class="card-h"><h2>今日题材榜</h2><em>${esc(T.date)} 收盘 · 共 ${(T.main||[]).length} 条主线</em></div>
+      ${main.map((x,i)=>themeRow(x,i)).join('')||'<div class="empty">今日无题材</div>'}
+      <div class="note" style="margin-top:4px">
+        涨停家数按「涨停原因原文切词 + 题材族归并 + 不同个股不重复计」；板块指标取族内最强的那条概念指数。
+      </div>
     </div>
 
-    <div class="card">
-      <div class="card-h"><h2>情绪主线</h2><em>重叠合并 · 区域筐已剥离</em></div>
-      ${ml.slice(0,6).map(g=>themeCard(g,{showBoards:true})).join('')}
-    </div>
+    ${radar.length?`<div class="card">
+      <div class="card-h"><h2>新题材雷达</h2><em>低位 + 放量 + 有涨停</em></div>
+      ${radar.map((x,i)=>themeRow(x,i,{whyMax:4})).join('')}
+      <div class="note">判定条件：250 日价格位置 &lt; 40%、成交 ≥ 20 日均量 1.15 倍、板块今日涨 &gt; 1%、当日涨停 ≥ 3 家。同时满足才算「从底部开始发酵」。</div>
+    </div>`:''}
 
-    ${rg.length?`<div class="card">
-      <div class="card-h"><h2>区域 / 政策筐</h2><em>涨停多，但不是产业主线</em></div>
-      ${rg.map(g=>`<div style="margin-bottom:10px">
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-          <span class="hl">${esc(g.theme)}</span>
-          <span class="chip warn">${g.zt} 家涨停 · ${esc(g.high)}</span>
-          <span class="chip ${cls(g.today)}">今日 ${fmt(g.today)} 亿</span>
-        </div>
-        <div class="note" style="margin-top:5px">${esc(g.evidence)}</div>
-      </div>`).join('')}
-      <div class="note">这类概念由同花顺按「地区 / 政策」打标，成员行业分散（旅游、零售、电网都可能），涨停多不等于资金主线，所以单独列出、不占主线名额。</div>
+    ${fading.length?`<div class="card">
+      <div class="card-h"><h2>高位滞涨警示</h2><em>位置高 + 资金不认</em></div>
+      ${fading.map((x,i)=>themeRow(x,i,{whyMax:3})).join('')}
     </div>`:''}
 
     <div class="card">
-      <div class="card-h"><h2>行业涨停分布</h2><em>东财行业口径</em></div>
-      ${(bs.hyBoards||[]).length?`<div class="rows">${(bs.hyBoards||[]).map(h=>`<div class="row">
-        <div class="nm">${esc(h.name)}</div>
-        <div class="bar"><i style="width:${Math.max(h.zt/6*100,4)}%"></i></div>
-        <div class="val">${h.zt}<span class="pct">${h.lb?h.lb+' 连板':''}</span></div>
-      </div>`).join('')}</div>`:'<div class="empty">无数据</div>'}
+      <div class="card-h"><h2>连板梯队</h2><em>市场最高 ${st.maxLbc||'—'} 板</em></div>
+      ${(T.ladder||[]).length?(T.ladder||[]).map(L=>`
+        <div style="margin-bottom:12px">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+            <span class="chip acc">${esc(L.h)}</span><span class="note">${L.n} 只</span>
+          </div>
+          <div class="t3c" style="margin-top:0">
+            ${(L.stocks||[]).map(x=>`<span class="chip">${esc(x.name)}${x.zbc?` <span class="muted">炸${x.zbc}</span>`:''}</span>`).join('')}
+          </div>
+        </div>`).join(''):'<div class="empty">无连板</div>'}
     </div>
 
-    <div class="grid g2">
-      <div class="card tight">
-        <div class="card-h"><h2>玄学炒作</h2><em>按公告原文</em></div>
-        ${xu.length?xu.slice(0,6).map(x=>`<div style="margin-bottom:8px">
-          <div class="hl" style="font-size:12.5px">${esc(x.name)} <span class="muted" style="font-weight:400">${esc((x.themes||[]).slice(0,2).join(' · '))}</span></div>
-          <div class="note">${esc((x.text||'').slice(0,60))}${(x.text||'').length>60?'…':''}</div>
-        </div>`).join(''):'<div class="empty">今日无</div>'}
+    <div class="card">
+      <div class="card-h"><h2>涨停原因词频</h2><em>市场自己在说什么</em></div>
+      <div class="t3c">
+        ${words.map(w=>`<span class="chip ${w.n>=4?'up':(w.n>=2?'warn':'')}">${esc(w.w)} <b>${w.n}</b></span>`).join('')||'<div class="empty">无</div>'}
       </div>
-      <div class="card tight">
-        <div class="card-h"><h2>跌停板块</h2><em>空头方向</em></div>
-        ${dtb.length?dtb.slice(0,8).map(x=>`<div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:1px solid var(--line)">
-          <span class="muted">${esc(x.name||x)}</span><span class="dn">${x.n??''}</span></div>`).join(''):'<div class="empty">今日无</div>'}
+      <div class="note" style="margin-top:10px">这是当日 50 家涨停公司的「涨停原因」原文切词结果，括号里的数字＝有几家涨停提到它。它是题材榜的第一层证据，不依赖任何个股概念标签。</div>
+    </div>
+
+    <div class="card tight">
+      <div class="card-h"><h2>口径</h2><em>可复现</em></div>
+      <div class="note">
+        <b>题材识别</b>：不使用个股题材标签，也不预设题材池。① 取当日涨停股「涨停原因」原文，按 + / 逗号切词，统计提及家数；② 用同花顺概念板块指数（${st.boards||'—'} 个）核对板块当日涨幅、放量倍数、资金净流入占成交比、250 日位置；③ 把同义说法归并成题材族（海南自贸港 / 海南自贸区 / 免税店 → 海南自贸），族内涨停按个股去重相加。<br>
+        <b>评分</b>：涨停家数 32 + 高度 10 + 板块涨幅 15 + 放量 15 + 资金 13 + 人气榜 15 ＝ 100。位置不进总分，只用来判阶段，避免"越涨排名越前"。<br>
+        <b>阶段</b>：底部启动 ＝ 位置 &lt;40% + 放量 ≥1.15 + 涨 &gt;1% + 涨停 ≥3；主升发酵 ＝ 涨停 ≥4 + 放量 ≥1.25；高位滞涨 ＝ 位置 ≥85% 且资金流出或涨幅 &lt;1%。
       </div>
     </div>`;
 })();

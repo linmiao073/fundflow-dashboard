@@ -43,9 +43,11 @@
     const wrap = $('wrap');
     const s = D.sentiment || {};    const badges = [];
     if (opt.badges) badges.push(...opt.badges);
-    if (s.score != null) badges.push(`<span class="badge acc">情绪 ${s.score} · ${esc(s.phase || '')}</span>`);
-    if (D.today && D.today.total != null)
-      badges.push(`<span class="badge ${D.today.total > 0 ? 'hot' : 'cool'}">全市场 ${fmt0(D.today.total)} 亿</span>`);
+    if (!opt.minimal) {
+      if (s.score != null) badges.push(`<span class="badge acc">情绪 ${s.score} · ${esc(s.phase || '')}</span>`);
+      if (D.today && D.today.total != null)
+        badges.push(`<span class="badge ${D.today.total > 0 ? 'hot' : 'cool'}">全市场 ${fmt0(D.today.total)} 亿</span>`);
+    }
 
     wrap.insertAdjacentHTML('beforeend', `
       <div class="topbar">
@@ -59,7 +61,7 @@
       <div class="pagehead">
         <h1>${esc(opt.title || '')}</h1>
         <div class="meta">
-          <span class="date">${esc(D.date || '')}${opt.suffix == null ? ' 收盘 · 生成于 ' + esc(D.generatedAt || '') : esc(opt.suffix)}</span>
+          <span class="date">${opt.dateText != null ? esc(opt.dateText) : esc(D.date || '') + (opt.suffix == null ? ' 收盘 · 生成于 ' + esc(D.generatedAt || '') : esc(opt.suffix))}</span>
           ${badges.join('')}
         </div>
       </div>

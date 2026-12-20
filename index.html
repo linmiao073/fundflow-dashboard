@@ -10,6 +10,7 @@
 </head>
 <body>
 <script src="data.js"></script>
+<script src="themes3.js"></script>
 <script src="bottom_watch.js"></script>
 <script src="assets/base.js"></script>
 <script>
@@ -21,6 +22,10 @@
   const s = D.sentiment || {};
   const br = D.breadthStock || {};
   const ml = D.mainline || [];
+  const T3 = window.THEMES3 || {};
+  const t3 = T3.main || [];
+  const t3top = t3[0];
+  const STAGE = {'底部启动':'acc','主升发酵':'up','发酵中':'warn','高位滞涨':'dn','跟随':''};
   const fm = D.flowMain || {up:[],down:[]};
   const mk = D.market || [];
   const m5 = mk.slice(-5).reduce((a,x)=>a+x.v,0);
@@ -38,7 +43,7 @@
   } else {
     say = `全市场主力净<b>${fmt0(t.total)} 亿</b>，资金向${tone === '撤' ? '外流' : '内流'}。`;
   }
-  if (top) say += ` 情绪主线 <b>${esc(top.theme)}</b>（${top.zt} 家涨停${top.resonance==='背离'?'，今日资金却 '+fmt(top.today)+' 亿':''}）；`;
+  if (t3top) say += ` 今日题材第一是 <b>${esc(t3top.name)}</b>（${t3top.zt} 家涨停，${esc(t3top.stage)}）；`;
   if (flowTop) say += `资金主线 <b>${esc(flowTop.name)}</b>（${fmt(flowTop.today)} 亿）。`;
 
   const sparkVals = mk.slice(-20).map(x=>x.v);
@@ -52,6 +57,10 @@
   </a>` : '';
 
   B.innerHTML = `
+    <div class="vint">
+      <span class="chip acc">题材 · 涨停池 <b>${esc(T3.date||'—')}</b></span>
+      <span class="chip">行业资金流 <b>${esc(D.date||'—')}</b></span>
+    </div>
     ${botAlert}
     <div class="hero">
       <div class="spark">${sparkSvg(sparkVals,{w:104,h:38,color:'var(--acc)'})}</div>
@@ -69,7 +78,7 @@
       <div class="kpi"><div class="k">近5日累计</div><div class="v ${cls(m5)}">${fmt0(m5)}<small>亿</small></div><div class="s">近20日 ${fmt0(m20)} 亿</div></div>
       <div class="kpi"><div class="k">流入 / 流出板块</div><div class="v">${t.inCount||0}<small>/ ${t.outCount||0}</small></div><div class="s">共 ${(t.inCount||0)+(t.outCount||0)} 个细分板块</div></div>
       <div class="kpi"><div class="k">上涨 / 下跌家数</div><div class="v">${br.up??'—'}<small>/ ${br.down??'—'}</small></div><div class="s">上涨占比 ${br.upRatio??'—'}%</div></div>
-      <div class="kpi"><div class="k">第一情绪主线</div><div class="v" style="font-size:19px">${top?esc(top.theme):'—'}</div><div class="s">${top?(top.zt+' 家涨停 · '+esc(top.high||'')):'—'}</div></div>
+      <div class="kpi"><div class="k">题材第一</div><div class="v" style="font-size:19px">${t3top?esc(t3top.name):'—'}</div><div class="s">${t3top?(t3top.zt+' 家涨停 · '+esc(t3top.stage)+' · '+esc(T3.date||'')):'—'}</div></div>
     </div>
 
     <div class="card">
@@ -89,9 +98,9 @@
     </div>
 
     <div class="card">
-      <div class="card-h"><h2>情绪主线</h2><em>重叠题材已合并 · 资金为行业印证</em></div>
+      <div class="card-h"><h2>今日题材榜</h2><em>涨停原因 + 概念指数 · ${esc(T3.date||'')}</em></div>
       <div id="themes"></div>
-      <div class="note" style="margin-top:10px">${resonance?`今日资金与情绪同向的是 <b>${esc(resonance.theme)}</b>（${fmt(resonance.today)} 亿）；其余多为情绪强、资金撤，接力要谨慎。`:'今日没有题材同时满足情绪与资金同向。'}</div>
+      <div class="note" style="margin-top:8px">口径：当日涨停股「涨停原因」原文切词 + 同花顺概念板块指数核对，不用个股题材标签。<a href="duanxian.html" style="color:var(--acc)">看完整题材榜与证据 →</a></div>
     </div>
 
     <div class="card">
@@ -128,7 +137,21 @@
   $('lvlUp').innerHTML = rowsHtml(lvlRows(fm.up), {withPct:true});
   $('lvlDn').innerHTML = rowsHtml(lvlRows(fm.down), {withPct:true});
 
-  $('themes').innerHTML = ml.slice(0,4).map(g=>themeCard(g)).join('');
+  $('themes').innerHTML = t3.slice(0,4).map((x,i)=>{
+    const k = [`<b class="up">${x.zt}</b> 家涨停`];
+    if (x.maxLbc>1) k.push(`最高 <b>${x.maxLbc}</b> 板`);
+    if (x.pct!=null) k.push(`板块 <b class="${cls(x.pct)}">${fmt(x.pct,2)}%</b>`);
+    if (x.pos!=null) k.push(`位置 <b>${(x.pos*100).toFixed(0)}%</b>`);
+    return `<div class="t3" style="padding:11px 12px 11px;margin-bottom:8px">
+      <div class="t3h">
+        <span class="rk ${i>2?'plain':''}">${x.rank}</span>
+        <span class="nm" style="font-size:15px">${esc(x.name)}</span>
+        <span class="chip ${STAGE[x.stage]||''}">${esc(x.stage)}</span>
+        <span class="sc" style="font-size:16px">${x.score}</span>
+      </div>
+      <div class="t3k" style="margin-top:6px">${k.join(' · ')}</div>
+    </div>`;
+  }).join('') || '<div class="empty">题材数据未生成</div>';
 
   rowsHtml; // noop
   if (br.up != null) {
