@@ -114,7 +114,7 @@
     </div>
 
     ${riskItems.length?`<div class="card risk-card" id="risk">
-      <div class="card-h"><h2>个股风险警示</h2><em>${riskItems.length} 只 · 近 ${T.risk.windowDays||4} 日公告</em></div>
+      <div class="card-h"><h2>个股风险警示</h2><em>${riskItems.length} 只 · 高危60天/注意30天/关注4天</em></div>
       ${riskItems.map(it=>{
         const [cls,lb]=RISK_LV[it.level]||['rl','关注'];
         const t0=it.tags[0]||{};
@@ -125,7 +125,7 @@
           <div class="risk-t">${esc(t0.title||'')}${t0.date?' · '+t0.date:''}</div>
         </div>`;
       }).join('')}
-      <div class="note" style="margin-top:8px">按交易所公告标题自动归类：ST/退市/停牌/处罚立案/减持冻结/股权变动/业绩风险/风险提示；例行异常波动公告不计入。晚间公告可能影响次日开盘，出手前请核对公告原文。</div>
+      <div class="note" style="margin-top:8px">按交易所公告标题自动归类：ST/退市/停牌/处罚立案/减持冻结/限售解禁/股权变动/诉讼仲裁/监管问询/业绩风险/风险提示；例行异常波动、纯质押、已了结事项不计入。晚间公告可能影响次日开盘，出手前请核对公告原文。</div>
     </div>`:''}
 
     <div class="card">
