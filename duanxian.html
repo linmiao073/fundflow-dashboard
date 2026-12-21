@@ -73,6 +73,10 @@
     const sc = Math.min(x.score / 80 * 100, 100);
     const subs = (x.subs||[]).map(s=>`<span class="chip">${esc(s.name)} ×${s.n}</span>`).join('');
     const tagChips = (x.tags||[]).map(t=>`<span class="chip tag">${esc(t)}</span>`).join('');
+    const RRG_CLS = {"领先":"up","改善":"acc","走弱":"warn","滞后":"dn"};
+    const rrgChip = x.rrg?`<span class="chip ${RRG_CLS[x.rrg.q]||''}" title="RS ${x.rrg.rs} · 5日动量 ${x.rrg.mom}%">RRG·${esc(x.rrg.q)}</span>`:'';
+    const chainChips = (x.chain||[]).map(c=>`<span class="chip tag">${esc(c.link)} ${c.n}</span>`).join('');
+    const degChips = (x.degraded||[]).map(d=>`<span class="chip warn">${esc(d)}</span>`).join('');
     const reps = (x.stocks||[]).slice(0,4).map(s=>{
       const rc = s.risk?(' r'+({high:'h',mid:'m',low:'l'})[s.risk.level]):'';
       const tip = s.risk?` title="${esc(s.risk.note)}"`:'';
@@ -91,6 +95,7 @@
         <span class="rk ${i>2?'plain':''}">${x.rank}</span>
         <span class="nm">${esc(x.name)}</span>
         <span class="chip ${STAGE[x.stage]||''}">${esc(x.stage)}</span>
+        ${rrgChip}
         ${x.noBoard?'<span class="chip">无指数</span>':''}
         ${x.defense?'<span class="chip warn">防御</span>':''}
         ${x.isNew?'<span class="chip acc">新上榜</span>':''}
@@ -101,6 +106,8 @@
       <ul class="t3w">${(x.why||[]).slice(0, opt.whyMax||3).map(w=>`<li>${esc(w)}</li>`).join('')}</ul>
       ${subs?`<div class="t3c"><span class="t3lab">说法</span>${subs}</div>`:''}
       ${tagChips?`<div class="t3c"><span class="t3lab">板块</span>${tagChips}</div>`:''}
+      ${chainChips?`<div class="t3c"><span class="t3lab">环节</span>${chainChips}</div>`:''}
+      ${degChips?`<div class="t3c"><span class="t3lab">降级</span>${degChips}</div>`:''}
       ${reps?`<div class="t3c">${reps}</div>`:''}
     </div>`;
   }
@@ -139,7 +146,7 @@
       <div class="card-h"><h2>今日题材榜</h2><em>${esc(T.date)} 收盘 · 共 ${(T.main||[]).length} 条主线</em></div>
       ${main.map((x,i)=>themeRow(x,i)).join('')||'<div class="empty">今日无题材</div>'}
       <div class="note" style="margin-top:4px">
-        涨停家数按「涨停原因原文切词 + 题材族归并 + 不同个股不重复计」；板块指标取族内最强的那条概念指数。
+        涨停家数按「涨停原因原文切词 + 题材族归并 + 不同个股不重复计」；板块指标取族内最强的那条概念指数。RRG 以全概念等权为基准：领先=强且升，改善=弱但回升，滞后=弱且降，走弱=强但转弱；成分股涨跌家数暂无稳定源，扩散度以涨停覆盖与环节数近似。
       </div>
     </div>
 

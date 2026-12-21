@@ -122,6 +122,57 @@ ALIAS = {
 }
 
 
+# 产业链环节：族 → [(环节名, 环节关键词)]，按原因说法归到环节，输出环节分布
+LINKS = {
+    "人形机器人": [
+        ("减速器/传动", ("减速器", "丝杠", "谐波", "轴承", "关节", "传动", "皮带")),
+        ("电机", ("电机", "空心杯", "伺服")),
+        ("感知/交互", ("视觉", "传感", "皮肤", "手套", "柔性")),
+        ("本体/集成", ("机器人", "零部件", "系统集成", "本体")),
+    ],
+    "半导体": [
+        ("设备", ("设备", "光刻", "磨床", "钻针", "清洗")),
+        ("存储", ("存储", "内存", "DRAM", "NAND")),
+        ("材料/衬底", ("衬底", "材料", "碳化硅", "磨抛", "硅片")),
+        ("封装/键合", ("封装", "键合", "基板", "Chiplet", "混合键合")),
+        ("芯片设计/制造", ("芯片", "晶圆", "EDA", "IC")),
+    ],
+    "算力/AIDC": [
+        ("服务器/算力", ("服务器", "算力", "昇腾", "鲲鹏", "智算", "CPU", "存储设备")),
+        ("光模块/光器件", ("光模块", "光器件", "硅光", "铌酸锂", "CPO", "光纤", "光缆")),
+        ("液冷/基础设施", ("液冷", "数据中心", "AIDC", "电源", "运维")),
+    ],
+    "AI应用": [
+        ("大模型/Agent", ("大模型", "智能体", "Agent", "DeepSeek", "Token", "语料")),
+        ("AI内容/营销", ("营销", "影视", "漫剧", "短剧", "IP", "出版", "综艺")),
+        ("AI+行业", ("医疗", "制药", "金融", "靶点", "教育", "政务", "专网")),
+    ],
+    "医药": [
+        ("创新药/BD", ("创新药", "ADC", "靶点", "ADC CDMO", "品种")),
+        ("CXO/原料", ("CRO", "CDMO", "原料药", "试剂", "mRNA", "酶")),
+        ("生物制品", ("疫苗", "重组蛋白", "合成生物", "细胞免疫", "体外诊断")),
+    ],
+}
+
+
+def chain_of(fam, words):
+    """把族内原因说法归到产业链环节，返回 [(环节, 家数)]，未匹配记『其他』。"""
+    links = LINKS.get(fam)
+    if not links:
+        return []
+    agg = {}
+    for w, n in words:
+        placed = False
+        for link, kws in links:
+            if any(k in w for k in kws):
+                agg[link] = agg.get(link, 0) + n
+                placed = True
+                break
+        if not placed:
+            agg["其他"] = agg.get("其他", 0) + n
+    return [dict(link=k, n=v) for k, v in sorted(agg.items(), key=lambda kv: -kv[1])]
+
+
 def load_json(p):
     if not os.path.exists(p):
         return None
@@ -197,6 +248,28 @@ class Board:
             return None
         return round(self.netflow / (self.amount[-1] / 1e8), 4)
 
+    def rrg(self, bench, n=20, m=5):
+        """RRG 相对强弱：RS 比值（相对全板块等权基准的 20 日中位）+ 近 5 日动量。
+        四象限：领先(强且升) / 改善(弱但升) / 滞后(弱且降) / 走弱(强但降)。"""
+        c, b = self.close, bench
+        if len(c) < n + 2 or len(b) < n + 2:
+            return None
+        rs = [c[i] / b[i] for i in range(len(c) - n, len(c)) if b[i]]
+        if len(rs) < n:
+            return None
+        base = sum(rs) / len(rs)
+        ratio = rs[-1] / base if base else 1.0
+        mom = (rs[-1] / rs[-1 - m] - 1) if len(rs) > m and rs[-1 - m] else 0.0
+        if ratio >= 1 and mom >= 0:
+            q = "领先"
+        elif ratio < 1 and mom >= 0:
+            q = "改善"
+        elif ratio < 1 and mom < 0:
+            q = "滞后"
+        else:
+            q = "走弱"
+        return dict(q=q, rs=round(ratio, 3), mom=round(mom * 100, 1))
+
 
 def pick_board(word, boards, names):
     w = word.strip()
@@ -231,6 +304,13 @@ def build():
             boards[b.name] = b
             names.append(b.name)
     names.sort(key=len, reverse=True)
+
+    # RRG 基准：全部概念指数等权平均收盘（逐日对齐）
+    _maxlen = max((len(b.close) for b in boards.values()), default=0)
+    bench = []
+    for i in range(_maxlen):
+        vals = [b.close[i] for b in boards.values() if len(b.close) > i and b.close[i]]
+        bench.append(sum(vals) / len(vals) if vals else 0.0)
 
     words = zr.get("words") or []
     rows = zt.get("rows") or []
@@ -380,6 +460,17 @@ def build():
         is_new = (hm is None and not pn) or ("首次" in ((hm or {}).get("hotTag") or ""))
 
         subs = sorted(rec["sub"].items(), key=lambda kv: -kv[1])
+        rrg = best.rrg(bench) if best else None
+        chain = chain_of(key, subs)
+        degraded = []
+        if best is None:
+            degraded.append("无概念指数")
+        else:
+            if best.netflow is None:
+                degraded.append("板块资金缺失")
+            if len(best.close) < 60:
+                degraded.append("指数序列偏短")
+        spread = dict(zt=zt_n, links=len(chain), note="成分股涨跌家数无稳定源，扩散度以涨停覆盖与环节数近似")
         why = []
         if zt_n:
             why.append("今日 %d 家涨停提到 %s%s" % (
@@ -413,6 +504,8 @@ def build():
             pos=pos, r5=round(best.ret(5), 1) if best else None, r20=round(best.ret(20), 1) if best else None,
             amt=round(best.amount[-1] / 1e8, 0) if best else None,
             hot=hm, isNew=is_new, prevN=pn_last,
+            rrg=rrg, chain=chain, spread=spread, degraded=degraded,
+            dataDate=date, source="同花顺概念指数 + 涨停原因原文 + 人气榜",
             stocks=[dict(name=r.get("name"), code=r.get("code"), lbc=r.get("lbc"),
                          type=r.get("type"), risk=risk_of(r.get("code"))) for r in reps],
             why=why,
