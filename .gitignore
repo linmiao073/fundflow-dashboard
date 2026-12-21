@@ -1,5 +1,7 @@
 _chromeprof/
+_chromeprof2/
 _*.png
 _shot.js
+_err.js
 __pycache__/
 .cowork-temp/

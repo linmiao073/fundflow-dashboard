@@ -23,6 +23,7 @@ Log "=== start ==="
 # ---------------- A. 同花顺链（题材，必须成功） ----------------
 Set-Location $WS
 & node "scripts\fetch_ths_zt.js" 2>&1 | ForEach-Object { Log "zt: $_" }
+& node "scripts\fetch_risk.js" 2>&1 | ForEach-Object { Log "risk: $_" }
 & node "scripts\fetch_ths_concepts.js" 2>&1 | ForEach-Object { Log "concept: $_" }
 
 # ---------------- B. 东财链（可能被限流，失败不阻塞） ----------------

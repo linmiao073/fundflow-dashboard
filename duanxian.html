@@ -17,10 +17,13 @@
   const {D,$,fmt,fmt0,num,cls,esc,mount} = window.APP;
   const T = window.THEMES3 || null;
   const T3D = (T && T.date) ? T.date : (D.date || '');
+  const RISK_LV = {high:['rh','高危'], mid:['rm','注意'], low:['rl','关注']};
+  const riskItems = (T && T.risk && T.risk.items) || [];
   const B = mount({
     page:'duanxian.html', title:'短线题材 · 涨停结构', minimal:true,
     dateText:'题材 / 涨停池 ' + T3D + ' 收盘 · 生成于 ' + (T && T.generated ? T.generated : (D.generatedAt || '')),
     badges:[`<span class="badge acc">涨停 ${T&&T.stats?T.stats.zt:'—'} · 连板 ${T&&T.stats?T.stats.lb:'—'}</span>`,
+            riskItems.length?`<span class="badge warn">风险预警 ${riskItems.length}</span>`:'',
             `<span class="badge warn">行业资金 ${esc(D.date||'—')}（待补）</span>`],
   });
 
@@ -65,7 +68,12 @@
     opt = opt || {};
     const sc = Math.min(x.score / 80 * 100, 100);
     const subs = (x.subs||[]).map(s=>`<span class="chip">${esc(s.name)} ×${s.n}</span>`).join('');
-    const reps = (x.stocks||[]).slice(0,4).map(s=>`<span class="chip ${s.lbc>1?'up':''}">${esc(s.name)}${s.lbc>1?' '+s.lbc+'板':''}</span>`).join('');
+    const reps = (x.stocks||[]).slice(0,4).map(s=>{
+      const rc = s.risk?(' r'+({high:'h',mid:'m',low:'l'})[s.risk.level]):'';
+      const tip = s.risk?` title="${esc(s.risk.note)}"`:'';
+      const lc = !s.risk && s.lbc>1?' up':'';
+      return `<span class="chip${lc}${rc}"${tip}>${s.risk?'⚠ ':''}${esc(s.name)}${s.lbc>1?' '+s.lbc+'板':''}</span>`;
+    }).join('');
     const k = [];
     k.push(`<b class="up">${x.zt}</b> 家涨停`);
     if (x.maxLbc > 1) k.push(`最高 <b>${x.maxLbc}</b> 板`);
@@ -105,6 +113,21 @@
       <div class="note" style="margin-top:10px">${esc(verdict)}</div>
     </div>
 
+    ${riskItems.length?`<div class="card risk-card" id="risk">
+      <div class="card-h"><h2>个股风险警示</h2><em>${riskItems.length} 只 · 近 ${T.risk.windowDays||4} 日公告</em></div>
+      ${riskItems.map(it=>{
+        const [cls,lb]=RISK_LV[it.level]||['rl','关注'];
+        const t0=it.tags[0]||{};
+        return `<div class="risk-item">
+          <div class="risk-row"><b>${esc(it.name)}</b><span class="chip ${cls}">${lb}</span>
+            ${it.tags.map(t=>`<span class="chip">${esc(t.tag)}${t.count>1?' ×'+t.count:''}</span>`).join('')}
+          </div>
+          <div class="risk-t">${esc(t0.title||'')}${t0.date?' · '+t0.date:''}</div>
+        </div>`;
+      }).join('')}
+      <div class="note" style="margin-top:8px">按交易所公告标题自动归类：ST/退市/停牌/处罚立案/减持冻结/股权变动/业绩风险/风险提示；例行异常波动公告不计入。晚间公告可能影响次日开盘，出手前请核对公告原文。</div>
+    </div>`:''}
+
     <div class="card">
       <div class="card-h"><h2>今日题材榜</h2><em>${esc(T.date)} 收盘 · 共 ${(T.main||[]).length} 条主线</em></div>
       ${main.map((x,i)=>themeRow(x,i)).join('')||'<div class="empty">今日无题材</div>'}
@@ -132,7 +155,11 @@
             <span class="chip acc">${esc(L.h)}</span><span class="note">${L.n} 只</span>
           </div>
           <div class="t3c" style="margin-top:0">
-            ${(L.stocks||[]).map(x=>`<span class="chip">${esc(x.name)}${x.zbc?` <span class="muted">回${x.zbc}</span>`:''}</span>`).join('')}
+            ${(L.stocks||[]).map(x=>{
+              const rc=x.risk?(' r'+({high:'h',mid:'m',low:'l'})[x.risk.level]):'';
+              const tip=x.risk?` title="${esc(x.risk.note)}"`:'';
+              return `<span class="chip${rc}"${tip}>${x.risk?'⚠ ':''}${esc(x.name)}${x.zbc?` <span class="muted">回${x.zbc}</span>`:''}</span>`;
+            }).join('')}
           </div>
         </div>`).join(''):'<div class="empty">无连板</div>'}
     </div>

@@ -213,6 +213,18 @@ def build():
     words = zr.get("words") or []
     rows = zt.get("rows") or []
 
+    # 个股风险扫描结果（fetch_risk.js 产出：公告标题口径）
+    risk = load_json(os.path.join(DATA, "risk_%s.json" % ymd)) or {}
+    risk_map = {it["code"]: it for it in risk.get("items", [])}
+
+    def risk_of(code):
+        it = risk_map.get(code)
+        if not it:
+            return None
+        return dict(level=it["level"], note=it["note"],
+                    tags=[dict(tag=t["tag"], date=t["date"], title=t.get("title", ""), count=t.get("count", 1))
+                          for t in it["tags"]])
+
     # 前 5 个交易日的说法，用于"是否新冒头 / 昨日几家"
     prev_days = []
     for f in sorted(os.listdir(DATA)):
@@ -371,7 +383,8 @@ def build():
             pos=pos, r5=round(best.ret(5), 1) if best else None, r20=round(best.ret(20), 1) if best else None,
             amt=round(best.amount[-1] / 1e8, 0) if best else None,
             hot=hm, isNew=is_new, prevN=pn_last,
-            stocks=[dict(name=r.get("name"), lbc=r.get("lbc"), type=r.get("type")) for r in reps],
+            stocks=[dict(name=r.get("name"), code=r.get("code"), lbc=r.get("lbc"),
+                         type=r.get("type"), risk=risk_of(r.get("code"))) for r in reps],
             why=why,
             parts=dict(zt=round(s_zt, 1), h=round(s_h, 1), pct=round(s_pct, 1),
                        vol=round(s_vol, 1), flow=round(s_flow, 1), hot=round(s_hot, 1),
@@ -388,6 +401,13 @@ def build():
 
     stats = dict(zt=zt.get("total"), lb=zt.get("lb"), maxLbc=zt.get("maxLbc"),
                  zbr=zt.get("zbr"), boards=len(boards), words=len(words))
+
+    risk_out = {
+        "date": risk.get("date"), "source": risk.get("source"),
+        "windowDays": risk.get("windowDays"), "warned": risk.get("warned", 0),
+        "items": [dict(code=it["code"], name=it["name"], level=it["level"], note=it["note"],
+                       tags=it["tags"]) for it in risk.get("items", [])],
+    }
 
     # 近 8 个交易日的赚钱效应序列（只用涨停池，全部可复现）
     series = []
@@ -407,7 +427,8 @@ def build():
     for r in rows:
         n = r.get("lbc") or 1
         if n >= 2:
-            lad.setdefault(n, []).append(dict(name=r.get("name"), zbc=r.get("zbc") or 0))
+            lad.setdefault(n, []).append(dict(name=r.get("name"), code=r.get("code"),
+                                               zbc=r.get("zbc") or 0, risk=risk_of(r.get("code"))))
     ladder = [dict(h="%d 板" % k, n=len(v), stocks=v) for k, v in sorted(lad.items(), reverse=True)]
     card_words = [w for w in words
                   if not any(b in w["w"] for b in BLACK) and not is_junk(w["w"])][:30]
@@ -415,6 +436,7 @@ def build():
         date=date, generated=datetime.now().strftime("%Y-%m-%d %H:%M"),
         src="同花顺概念板块指数 + 涨停原因原文 + 概念人气榜",
         stats=stats, main=main, radar=radar, fading=fading, series=series, ladder=ladder,
+        risk=risk_out,
         words=[dict(w=w["w"], n=w["n"], stocks=w["stocks"]) for w in card_words],
         params=dict(w_zt=28, w_high=9, w_pct=13, w_vol=13, w_flow=11, w_hot=13, w_prev=13),
         note="涨停家数来自当日涨停股的『涨停原因』原文（按 + 切词、按族归并、不同个股不重复计）；"

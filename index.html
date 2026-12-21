@@ -56,12 +56,21 @@
     <br>位置低、刚温和抬升、资金回头 —— 点开看买点 / 止损 / 目标</div>
   </a>` : '';
 
+  const riskItems = (T3.risk && T3.risk.items) || [];
+  const riskHigh = riskItems.filter(i=>i.level==='high');
+  const riskAlert = riskItems.length ? `<a class="sigbar" href="duanxian.html#risk" style="text-decoration:none;color:inherit">
+    <div class="n up">${riskItems.length}</div>
+    <div class="t"><b>个股风险警示</b> · ${(riskHigh.length?riskHigh:riskItems).slice(0,3).map(p=>esc(p.name)).join(' / ')}${riskItems.length>3?' 等':''}
+    <br>ST / 退市 / 处罚立案 / 减持冻结等，晚间公告可能影响次日开盘 —— 点开核对</div>
+  </a>` : '';
+
   B.innerHTML = `
     <div class="vint">
       <span class="chip acc">题材 · 涨停池 <b>${esc(T3.date||'—')}</b></span>
       <span class="chip">行业资金流 <b>${esc(D.date||'—')}</b></span>
     </div>
     ${botAlert}
+    ${riskAlert}
     <div class="hero">
       <div class="spark">${sparkSvg(sparkVals,{w:104,h:38,color:'var(--acc)'})}</div>
       <div class="lbl">今日主力净流入 · 一级行业合计</div>

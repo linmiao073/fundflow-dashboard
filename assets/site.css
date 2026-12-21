@@ -233,6 +233,17 @@ b,strong{font-weight:600}
 .chip.dn{color:var(--dn);border-color:rgba(31,192,139,.3);background:var(--dn-soft)}
 .chip.acc{color:var(--acc);border-color:rgba(91,140,255,.3);background:rgba(91,140,255,.1)}
 .chip.warn{color:var(--warn);border-color:rgba(243,178,63,.3);background:rgba(243,178,63,.1)}
+.chip.rh{color:var(--up);border-color:rgba(242,85,92,.4);background:var(--up-soft)}
+.chip.rm{color:var(--warn);border-color:rgba(243,178,63,.35);background:rgba(243,178,63,.12)}
+.chip.rl{color:var(--dim);border-color:var(--line-strong);background:var(--card-2)}
+
+/* ---------------- 风险警示 ---------------- */
+.risk-item{display:flex;flex-direction:column;gap:5px;padding:10px 0;border-top:1px solid var(--line)}
+.risk-item:first-of-type{border-top:none;padding-top:2px}
+.risk-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.risk-row b{font-size:13px}
+.risk-t{font-size:11px;color:var(--dim-2);line-height:1.6}
+.risk-card .card-h h2::before{background:var(--up)}
 
 .purity{height:5px;border-radius:3px;background:var(--line);margin-top:11px;overflow:hidden}
 .purity i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--acc),var(--acc-2))}
