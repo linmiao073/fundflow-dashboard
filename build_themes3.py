@@ -42,39 +42,48 @@ SITE = os.path.dirname(os.path.abspath(__file__))
 CONCEPT = os.path.join(DATA, "ths_concepts.json")
 HOT = os.path.join(DATA, "ths_hot_plate.json")
 
-# 题材族：按顺序匹配，命中即归族（族名, 关键词）
+# 题材族：按顺序匹配，命中即归族（族名, 关键词, 是否防御组）
 FAMILY = [
-    ("海南自贸", ("海南", "自贸", "免税", "赛马", "离岛")),
-    ("安全/信创", ("网络安全", "数据安全", "数据要素", "数据确权", "数字身份", "密码", "鸿蒙", "信创", "AI安全")),
-    ("量子科技", ("量子",)),
-    ("人形机器人", ("机器人", "减速器", "灵巧手", "丝杠", "关节", "电子皮肤")),
+    ("海南自贸", ("海南", "自贸", "免税", "赛马", "离岛"), False),
+    ("安全/信创", ("网络安全", "数据安全", "数据要素", "数据确权", "数字身份", "密码", "鸿蒙", "信创", "AI安全",
+                "国产操作系统", "麒麟软件", "国产CPU", "托管安全服务"), False),
+    ("量子科技", ("量子", "抗量子", "后量子", "量子SIM"), False),
+    ("人形机器人", ("机器人", "减速器", "灵巧手", "丝杠", "关节", "电子皮肤", "零部件", "空心杯电机",
+                "谐波", "轴承", "伺服", "具身智能"), False),
     ("算力/AIDC", ("算力", "数据中心", "AIDC", "东数西算", "液冷", "光模块", "CPO", "服务器",
-                  "昇腾", "鲲鹏", "盘古", "欧拉", "阿里云")),
-    ("半导体", ("半导体", "芯片", "存储", "光刻", "晶圆", "EDA", "碳化硅", "衬底")),
-    ("商业航天", ("商业航天", "卫星", "航天", "火箭")),
-    ("可控核聚变", ("核聚变",)),
-    ("电力/电网", ("电力", "电网", "特高压", "虚拟电厂", "抽水蓄能", "发电", "核电")),
-    ("电池/储能", ("固态电池", "钠电", "锂电", "电池", "储能", "换电")),
-    ("医药", ("医药", "创新药", "减肥药", "CRO", "疫苗", "医疗", "制药", "重组蛋白", "合成生物")),
-    ("AI应用", ("AI", "人工智能", "大模型", "多模态", "智能体", "语料")),
-    ("稀土永磁", ("稀土", "永磁", "磁材")),
-    ("贵金属", ("黄金", "白银", "贵金属")),
-    ("军工", ("军工", "国防", "航母", "兵装", "航空发动机")),
-    ("光伏", ("光伏", "钙钛矿", "HJT", "TOPCON", "BC电池", "硅料", "BIPV", "幕墙")),
-    ("冰雪旅游", ("冰雪", "旅游", "景区", "免税店", "酒店", "餐饮")),
-    ("消费电子", ("消费电子", "苹果", "AI眼镜", "折叠屏", "MR", "耳机")),
-    ("低空经济", ("低空", "飞行汽车", "eVTOL", "无人机")),
-    ("并购重组", ("重组", "并购", "股权转让", "借壳")),
-    ("有色金属", ("铜", "铝", "锌", "镍", "钴", "锂矿", "小金属", "锑")),
+                  "昇腾", "鲲鹏", "盘古", "欧拉", "阿里云", "光器件", "硅光", "铌酸锂", "智算", "智算云"), False),
+    ("半导体", ("半导体", "芯片", "存储", "光刻", "晶圆", "EDA", "碳化硅", "衬底", "键合", "封装基板",
+              "混合键合", "Chiplet"), False),
+    ("商业航天", ("商业航天", "卫星", "航天", "火箭"), False),
+    ("可控核聚变", ("核聚变",), False),
+    ("电力/电网", ("电力", "电网", "特高压", "虚拟电厂", "抽水蓄能", "发电", "核电"), False),
+    ("电池/储能", ("固态电池", "钠电", "锂电", "电池", "储能", "换电"), False),
+    ("医药", ("医药", "创新药", "减肥药", "CRO", "疫苗", "医疗", "制药", "重组蛋白", "合成生物",
+            "原料药", "体外诊断", "细胞免疫", "生物试剂", "ADC", "CDMO", "mRNA"), False),
+    ("AI应用", ("AI", "人工智能", "大模型", "多模态", "智能体", "语料", "DeepSeek", "Token"), False),
+    ("稀土永磁", ("稀土", "永磁", "磁材"), False),
+    ("贵金属", ("黄金", "白银", "贵金属"), False),
+    ("军工", ("军工", "国防", "航母", "兵装", "航空发动机"), False),
+    ("光伏", ("光伏", "钙钛矿", "HJT", "TOPCON", "BC电池", "硅料", "BIPV", "幕墙"), False),
+    ("冰雪旅游", ("冰雪", "旅游", "景区", "酒店", "餐饮", "文旅"), False),
+    ("消费电子", ("消费电子", "苹果", "AI眼镜", "折叠屏", "耳机"), False),
+    ("低空经济", ("低空", "飞行汽车", "eVTOL", "无人机", "Robotaxi", "无人驾驶"), False),
+    ("并购重组", ("重组", "并购", "股权转让", "借壳", "实控人变更"), False),
+    ("有色金属", ("铜", "铝", "锌", "镍", "钴", "锂矿", "小金属", "锑"), False),
     ("化工", ("化工", "磷", "氟", "氯碱", "草甘膦", "草铵膦", "除草剂", "钛白粉", "有机硅",
-             "丙烯酸", "染料", "百草枯", "吡啶")),
-    ("机器人其他", ("工业母机", "机床", "工程机械")),
-    ("国企改革", ("央企", "中字头", "国企改革")),
+             "丙烯酸", "染料", "百草枯", "吡啶"), False),
+    ("机器人其他", ("工业母机", "机床", "工程机械"), False),
+    ("国企改革", ("央企", "中字头", "国企改革"), False),
+    # 防御组：高股息/红利，不参与成长题材主榜排序，单独成组展示
+    ("高股息/红利", ("高股息", "红利", "股息", "分红", "高股息率", "央企红利", "破净"), True),
 ]
 
 # 族内排除：命中关键词但属于这些子串的票不计入该族（边缘 / 跨行业）
 EXCLUDE = {
-    "半导体": ("LED", "洁净室", "集采", "工程"),
+    # LED 封装、洁净室工程、IT 集采、装饰装修、植物/工程照明都不是半导体故事
+    "半导体": ("LED", "洁净室", "集采", "工程", "装饰", "装修", "照明"),
+    # 抗量子/后量子密码属量子科技，不进安全/信创
+    "安全/信创": ("量子",),
     "并购重组": ("蛋白",),
 }
 
@@ -123,9 +132,22 @@ def clamp(x, lo=0.0, hi=1.0):
     return max(lo, min(hi, x))
 
 
+def _kw_hit(k, w):
+    """整词优先：缩写/代码类关键词按边界整词匹配，中文按子串匹配（中文无空格分词）。"""
+    if k == w:
+        return True
+    if re.fullmatch(r"[A-Za-z0-9.]+", k):
+        return re.search(r"(?<![A-Za-z0-9])" + re.escape(k) + r"(?![A-Za-z0-9])", w, re.I) is not None
+    return k in w
+
+
+# 族名 → 是否防御组
+FAMILY_DEFENSE = {nm: d for nm, _, d in FAMILY}
+
+
 def family_of(word):
-    for nm, kws in FAMILY:
-        if any(k in word for k in kws):
+    for nm, kws, _ in FAMILY:
+        if any(_kw_hit(k, word) for k in kws):
             ex = EXCLUDE.get(nm)
             if ex and any(x in word for x in ex):
                 continue
@@ -268,7 +290,9 @@ def build():
         if fam is None and is_junk(nm):
             continue
         key = fam or nm
-        rec = fams.setdefault(key, dict(name=key, family=bool(fam), sub={}, codes=set(), maxLbc=1, cands=[]))
+        rec = fams.setdefault(key, dict(name=key, family=bool(fam),
+                                       defense=FAMILY_DEFENSE.get(fam, False),
+                                       sub={}, codes=set(), maxLbc=1, cands=[], tags=set()))
         rec["sub"][nm] = rec["sub"].get(nm, 0) + n
         for s in by_word.get(nm, []):
             rec["codes"].add(s.get("code"))
@@ -284,7 +308,10 @@ def build():
             continue
         fam = family_of(nm)
         key = fam or nm
-        rec = fams.setdefault(key, dict(name=key, family=bool(fam), sub={}, codes=set(), maxLbc=1, cands=[]))
+        rec = fams.setdefault(key, dict(name=key, family=bool(fam),
+                                       defense=FAMILY_DEFENSE.get(fam, False),
+                                       sub={}, codes=set(), maxLbc=1, cands=[], tags=set()))
+        rec["tags"].add(nm)
         if nm not in rec["sub"]:
             rec["sub"][nm] = 0
             rec["cands"].append(nm)
@@ -298,6 +325,7 @@ def build():
             b = pick_board(nm, boards, names)
             if not b:
                 continue
+            rec["tags"].add(b.name)
             k = (100 if rec["sub"].get(nm, 0) > 0 else 0) + b.pct[-1] + b.vol_ratio()
             # 板块名越贴近题材名，越有代表性
             if rec["family"] and any(ch in b.name for ch in key if ch not in "（）()"):
@@ -374,9 +402,11 @@ def build():
         reps = sorted(by_word.get(subs[0][0], []) if subs else [],
                       key=lambda r: (-(r.get("lbc") or 1), r.get("fbt") or 9e18))[:5]
         out.append(dict(
-            name=key, score=score, stage=stage, family=rec["family"], noBoard=best is None,
+            name=key, score=score, stage=stage, family=rec["family"], defense=rec["defense"],
+            noBoard=best is None,
             zt=zt_n, ztUnique=nb, lb=sum(1 for c in rec["codes"] if c), maxLbc=rec["maxLbc"],
             subs=[dict(name=s, n=n) for s, n in subs[:5]],
+            tags=sorted(rec["tags"]),
             board=best.name if best else None,
             pct=round(best.pct[-1], 2) if best else None,
             vr=vr, netflow=best.netflow if best else None, flowRatio=fr,
@@ -395,9 +425,11 @@ def build():
     for i, x in enumerate(out):
         x["rank"] = i + 1
 
-    main = [x for x in out if x["zt"] > 0][:8]
-    radar = [x for x in out if x["stage"] == "底部启动"][:5]
-    fading = [x for x in out if x["stage"] == "高位滞涨"][:5]
+    growth = [x for x in out if not x["defense"]]
+    main = [x for x in growth if x["zt"] > 0][:8]
+    radar = [x for x in growth if x["stage"] == "底部启动"][:5]
+    fading = [x for x in growth if x["stage"] == "高位滞涨"][:5]
+    defense = [x for x in out if x["defense"]]
 
     stats = dict(zt=zt.get("total"), lb=zt.get("lb"), maxLbc=zt.get("maxLbc"),
                  zbr=zt.get("zbr"), boards=len(boards), words=len(words))
@@ -435,12 +467,13 @@ def build():
     res = dict(
         date=date, generated=datetime.now().strftime("%Y-%m-%d %H:%M"),
         src="同花顺概念板块指数 + 涨停原因原文 + 概念人气榜",
-        stats=stats, main=main, radar=radar, fading=fading, series=series, ladder=ladder,
-        risk=risk_out,
+        stats=stats, main=main, radar=radar, fading=fading, defense=defense,
+        series=series, ladder=ladder, risk=risk_out,
         words=[dict(w=w["w"], n=w["n"], stocks=w["stocks"]) for w in card_words],
         params=dict(w_zt=28, w_high=9, w_pct=13, w_vol=13, w_flow=11, w_hot=13, w_prev=13),
         note="涨停家数来自当日涨停股的『涨停原因』原文（按 + 切词、按族归并、不同个股不重复计）；"
-             "板块数据来自同花顺概念指数 %d 个。不使用个股题材标签，也不预设题材池。" % len(boards),
+             "板块数据来自同花顺概念指数 %d 个。不使用个股题材标签，也不预设题材池。"
+             "subs=涨停原因原文说法，tags=命中的概念板块指数/人气榜名称，两套口径并列展示。" % len(boards),
     )
     return res
 

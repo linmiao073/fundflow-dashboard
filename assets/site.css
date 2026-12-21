@@ -466,9 +466,11 @@ footer b{color:var(--dim)}
 .t3w{list-style:none;padding:0;margin:9px 0 0}
 .t3w li{font-size:11.5px;color:var(--dim-2);line-height:1.7;padding-left:11px;position:relative}
 .t3w li::before{content:"";position:absolute;left:2px;top:8px;width:4px;height:4px;border-radius:50%;background:var(--acc);opacity:.6}
-.t3c{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.t3c{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;align-items:center}
 .t3c .chip{font-size:10.5px;padding:2px 7px}
 .t3c .chip b{font-weight:700;font-variant-numeric:tabular-nums;margin-left:2px;color:var(--txt)}
+.t3lab{font-size:10px;color:var(--dim);margin-right:2px;flex:0 0 auto}
+.chip.tag{color:var(--dim);border-style:dashed;background:transparent}
 .z8{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;align-items:end;height:104px;margin-top:14px}
 .z8col{display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;gap:3px}
 .z8v{font-size:10.5px;color:var(--dim);font-variant-numeric:tabular-nums;line-height:1}
