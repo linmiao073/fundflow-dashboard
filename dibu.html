@@ -14,14 +14,18 @@
 <script src="assets/base.js"></script>
 <script>
 (function(){
-  const {fmt,cls,esc,mount,sparkSvg,tbl} = window.APP;
+  const {fmt,cls,esc,mount,sparkSvg,tbl,D} = window.APP;
   const B = window.BOTTOM || {};
+  const todayDate = (D && D.date) || '';
+  const stale = !!(B.date && todayDate && B.date.slice(0,10) !== todayDate.slice(0,10));
   const body = mount({page:'dibu.html', title:'底部启动 · 低位抬升', suffix:' 收盘 · 甄别于 ' + (B.generated || '—')});
 
   if (!B.picks) {
     body.innerHTML = '<div class="card"><div class="empty">还没有甄别结果，先跑一次 build_bottom.py。</div></div>';
     return;
   }
+  const staleBar = stale ? `<div class="card" style="border-color:var(--warn,#e8a33d);background:rgba(232,163,61,.12);margin-bottom:12px">
+    <b style="color:var(--warn,#e8a33d)">数据滞后提醒</b> · 本页板块日线截至 <b>${esc(B.date)}</b>，晚于 ${esc(todayDate)} 的板块行情尚未接入（日线数据源暂不可用），下列信号与买点/止损/目标<b>暂勿据此下单</b>，待日线源恢复后重算。</div>` : '';
   const picks = B.picks || [], watch = B.watch || [], st = B.stats || {};
 
   const chip = (p) => p.streak > 1
@@ -63,6 +67,7 @@
   ]) : [];
 
   body.innerHTML = `
+    ${staleBar}
     <div class="sigbar">
       <div class="n ${picks.length ? 'up' : ''}">${picks.length}</div>
       <div class="t">

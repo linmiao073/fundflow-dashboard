@@ -50,10 +50,11 @@
 
   const BOT = window.BOTTOM || {};
   const botPicks = BOT.picks || [];
+  const botStale = !!(BOT.date && D.date && BOT.date.slice(0,10) !== D.date.slice(0,10));
   const botAlert = botPicks.length ? `<a class="sigbar" href="dibu.html" style="text-decoration:none;color:inherit">
     <div class="n up">${botPicks.length}</div>
     <div class="t"><b>底部启动信号</b> · ${botPicks.slice(0,3).map(p=>esc(p.name)).join(' / ')}${botPicks.length>3?' 等':''}
-    <br>位置低、刚温和抬升、资金回头 —— 点开看买点 / 止损 / 目标</div>
+    <br>位置低、刚温和抬升、资金回头 —— 点开看买点 / 止损 / 目标${botStale ? `<br><span class="chip warn">数据滞后至 ${esc(BOT.date)}，板块日线源暂不可用，暂勿据此下单</span>` : ''}</div>
   </a>` : '';
 
   const riskItems = (T3.risk && T3.risk.items) || [];

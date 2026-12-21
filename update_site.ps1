@@ -26,7 +26,15 @@ Set-Location $WS
 & node "scripts\fetch_risk.js" 2>&1 | ForEach-Object { Log "risk: $_" }
 & node "scripts\fetch_ths_concepts.js" 2>&1 | ForEach-Object { Log "concept: $_" }
 
-# ---------------- B. 东财链（可能被限流，失败不阻塞） ----------------
+# ---------------- B. 备用链（东财 push2 直连被封，改用同花顺/本地口径；失败不阻塞） ----------------
+# 1) 涨跌家数（同花顺行业页 HTML，可达）
+& python "$WS\scripts\collect_breadth.py" 2>&1 | ForEach-Object { Log "breadth: $_" }
+# 2) 题材榜（同花顺 block_top，免 token）+ 池文件转换 + 本地情绪重建
+& python "$WS\scripts\collect_ths.py" 2>&1 | ForEach-Object { Log "ths: $_" }
+& node "$WS\scripts\build_pool_local.js" 2>&1 | ForEach-Object { Log "pool: $_" }
+& node "$WS\scripts\build_sentiment_local.js" 2>&1 | ForEach-Object { Log "sent(local): $_" }
+
+# 3) 东财行业资金快照（主机被限流，失败保留上一次数据，不阻塞）
 $flowOK = $false
 & node "scripts\collect_node2.js" 2>&1 | ForEach-Object { Log "flow: $_" }
 $rawPath = Join-Path $WS "data\daily_flow_raw.json"
@@ -37,13 +45,10 @@ if (Test-Path $rawPath) {
 }
 
 if ($flowOK) {
-  & node "$WS\scripts\collect_sentiment.js" 2>&1 | ForEach-Object { Log "sent: $_" }
-  & python "$WS\scripts\collect_ths.py" 2>&1 | ForEach-Object { Log "ths: $_" }
   & python "$WS\scripts\build_board_strength.py" 2>&1 | ForEach-Object { Log "strength: $_" }
-  & python "$WS\scripts\collect_breadth.py" 2>&1 | ForEach-Object { Log "breadth: $_" }
   & node "$WS\scripts\fetch_board_kline.js" --refresh 2>&1 | ForEach-Object { Log "kline: $_" }
 } else {
-  Log "WARN 东财行业资金流不可用（限流/接口变更），本轮跳过 B 链，行业资金与情绪沿用上一次数据"
+  Log "WARN 东财行业资金流不可用（限流/接口变更），本轮跳过，行业资金沿用上一次数据"
 }
 
 # ETF 申赎（交易所口径，与东财无关）

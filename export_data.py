@@ -437,7 +437,7 @@ def compute_sentiment(s, b):
         add("上涨占比", upr, p6, 16, "%", _lv(upr, 55, 45), "全市场 %d 涨 / %d 跌" % ((b or {}).get("up") or 0, (b or {}).get("down") or 0))
 
     score = int(round(sum(x["pts"] for x in sig)))
-    if zbr >= 45 or dt >= 18:
+    if zbr is not None and zbr >= 45 or dt >= 25:
         phase = "退潮"
     elif score >= 84:
         phase = "亢奋"

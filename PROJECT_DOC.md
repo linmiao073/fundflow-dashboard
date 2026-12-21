@@ -550,7 +550,7 @@ git push -f origin main:gh-pages
 
 **数据源勘探结论**
 - 东财 `push2his` / `push2`（kline + clist）**被 IP 级限流封锁**：node fetch / `push2delay` / 各 CDN 前缀 / 改 UA / `Connection: close` 全部 `fetch failed`；`Invoke-WebRequest`、`curl.exe` 打 push2* 必 SSL 失败（只能用 node fetch）。**恢复时间未知**。
-- 东财 `push2his/api/qt/stock/fflow/daykline/get?secid=90.<BKcode>` **仍可用**，可补板块资金流历史。
+- 东财 `fflow/daykline`（`push2his` / `push2delay`）2026-12-21 复测也已 `fetch failed`，板块资金历史日线同样取不到；仅公告主机 `np-anotice-stock` 与妙想后台代理可用。
 - **淘股吧不可行**：`taoguba.com.cn` / `tgb.cn` 首页 200 但正文全靠 JS 渲染，`/api/*`、`/feeds/*` 全 404。不做登录态逆向，放弃。
 - 韭研公社 `jystock-app/api/v1/article/list` 返回 `errCode 9 服务繁忙`；雪球热股 400。均放弃。
 - **同花顺是主数据源（全部可用）**：概念清单+当日行情（`q.10jqka.com.cn/gn/index/...`，294 个概念，gb18030）、概念指数历史（`d.10jqka.com.cn/v6/line/48_<88xxxx>/01/last.js`，中位数 476 根）、涨停池（`data.10jqka.com.cn/dataapi/limit_up/limit_up_pool?...&date=YYYYMMDD`，按日期可回补，含 `high_days` 与 **`reason_type`＝涨停原因原文**）、概念人气榜（`dq.10jqka.com.cn/fuyao/hot_list_data/out/hot_list/v1/plate?type=concept`）。
@@ -572,7 +572,7 @@ git push -f origin main:gh-pages
 
 **管线改造**：`update_site.ps1` 拆成两条互不阻塞的链 —— A 同花顺链（涨停池/概念/题材，必跑）；B 东财链（行业资金/情绪/涨跌家数/板块日线，`flowCount<400` 时只告警不中断）。**这是 12-14 之后站点停更的直接原因（旧脚本在 B 失败时 `exit 1/2`，连 A 和发布一起跳过）**。已重建计划任务 `fundflow-dashboard-update`（周一至周五 16:00）。
 
-**遗留（未在本次解决）**：行业资金流/情绪/涨跌家数仍停在 12-14，需东财解锁后用 `fflow` 接口补 12-15..18；294 个概念未覆盖「人形机器人」「人工智能」等新概念（目前靠人气榜 20 条 + 涨停原因词兜住，代表板块会退化为「减速器」这类近邻板块）。
+**遗留（未在本次解决）**：板块资金历史 12-15..18 空窗（见第 18 节）；294 个概念未覆盖「人形机器人」「人工智能」等新概念（目前靠人气榜 20 条 + 涨停原因词兜住，代表板块会退化为「减速器」这类近邻板块）。
 
 **手机验收（本轮改法）**：`bu` 通道不可用时改用 **纯 CDP** —— `chrome --headless=new --remote-debugging-port=9333 --user-data-dir=_chromeprof`，Node 22 原生 `WebSocket` 直连 `/json/list`，发 `Emulation.setDeviceMetricsOverride{width:390,height:844,deviceScaleFactor:2,mobile:true}` + `Network.setCacheDisabled` + `Page.captureScreenshot{captureBeyondViewport:true}`，脚本 `_shot.js`（已 gitignore）。同时用 `Runtime.evaluate` 扫 `right > clientWidth` 找溢出元素。
 
@@ -629,3 +629,28 @@ git push -f origin main:gh-pages
 - Wind 事件只在 agent 运行时可取，进不了无人值守管线；当前交叉校验为人工抽检，下一版候选：收盘后由 agent 会话批量回补 Wind 事件，或接东财妙想公司事件结构化字段做第二源。
 - 诉讼未取涉案金额/占净资产比例，子公司诉讼与公司重大诉讼目前同级；减持/解禁比例阈值待结构化字段接入后再分级。
 - 历史日期的 risk 文件未回补；失败时引擎沿用上一份 risk 文件（不阻塞发布）。
+
+## 18. 2026-12-21 B 链备用口径（脱离被封的东财直连）
+
+**背景**：12-15 起东财 `push2/push2ex/push2delay/push2his` 在本机 IP 级全被封，`collect_sentiment.js`（涨停/跌停/炸板池 + 指数涨跌家数）与 `collect_node2.js`（clist 板块快照 + 资金）都取不到，页面日期停在 12-14。本轮把能换的源换掉，当日快照回到 12-21。
+
+**可用备用源（已验证 200）**
+- 涨跌家数：同花顺行业页 `q.10jqka.com.cn/thshy/`（`collect_breadth.py`，90 个行业 up/down/pct/领涨股，合计≈全市场；12-21 为 4714 涨 / 777 跌，与妙想全A口径一致）。
+- 题材榜：同花顺 `dataapi/limit_up/block_top`，**免 hexin-v cookie 直连**；`collect_ths.py` 已改为 token 可选（旧 playwright 刷新路径删除，本机无 playwright）。
+- 涨停/连板/高度/回封：复用 `zt_ths_20261221.json`；`build_pool_local.js` 转成旧主题逻辑需要的 `zt_pool_<date>.json` 数组（hybk 行业归属缺失，置空降级）。
+- 情绪卡：`build_sentiment_local.js` 本地重建 `sentiment.json`——涨停/连板/高度取同花顺池，涨跌家数读 `breadth.json`，跌停家数命令行传入（妙想全A口径 19 家）；**炸板池无备用源，zbCount/zbr 置 null，封板质量按中性半档计，不臆造**。
+- 当日板块资金榜：妙想 `mx_stocks_screener` 后台代理可取行业主力净额/涨跌幅/成交额；`patch_flow_today.js` 把命中本地池名的板块并入 `flow_history.json` 当日列与 raw meta（未命中的概念/地区名跳过）。**此步依赖连接器会话，不进无人值守管线**。
+
+**管线改动**：`update_site.ps1` B 链顺序改为 breadth → collect_ths → build_pool_local → build_sentiment_local；`collect_node2.js` 仍跑但 `flowCount<400` 只告警不阻塞；旧 `collect_sentiment.js` 不再调用。
+
+**仍缺（未解决）**
+- 板块资金历史 12-15..12-18 空窗：fflow 日线主机也被封，`flow_history` 这几日无值，5/12 日累计与轮动重合度基于残缺序列。
+- 跌停家数无人值守来源：例行 16:00 跑时 `dtCount` 默认 0；炸板率持续缺失。
+- 旧 `theme_logic` 主线（`data.js.mainline`）仍吃 block_top 概念列表，口径粗于 themes3 引擎；行业归属 hybk 为空，板块印证减弱。duanxian/index 顶部题材以 `THEMES3` 为准。
+- **底部启动信号滞后**：`board_kline.json` 日线来自东财 `push2his`（已被封），K 线停 2026-12-15，`bottom_watch` 信号停 2026-12-14。`dibu.html` 与首页入口在数据日期与当日不一致时显示「数据滞后」警示，**旧信号/买点/止损/目标暂勿据此下单**；待接入 Wind 指数日线或同花顺行业日线（493 个东财 BK 板块需先做名称→指数代码映射）后重算 `build_bottom.py`。
+- **ETF / 国家队资金滞后**：ETF 份额与二级市场主力净额源同样不可用，`etfSeries` 停 2026-12-14。
+- 下一版候选：Wind `search_stocks` / 板块指数口径补行业资金与涨跌停；妙想综合工具取市场级涨跌停/炸板统计进无人值守链路。
+
+**已恢复（本轮）**
+- 养鱼池：新浪行业 `vip.stock.finance.sina.com.cn` 可达，`build_fishpond.py` 当日重建 20 个板块池，已在例行管线内（`update_site.ps1` 第 64 行）。
+
