@@ -78,6 +78,7 @@
         <span class="rk ${i>2?'plain':''}">${x.rank}</span>
         <span class="nm">${esc(x.name)}</span>
         <span class="chip ${STAGE[x.stage]||''}">${esc(x.stage)}</span>
+        ${x.noBoard?'<span class="chip">无指数</span>':''}
         ${x.isNew?'<span class="chip acc">新上榜</span>':''}
         <span class="sc">${x.score}</span>
       </div>
@@ -98,7 +99,7 @@
         <div class="kpi"><div class="k">涨停</div><div class="v">${st.zt??'—'}<small>家</small></div><div class="s">前一日 ${prev?prev.zt:'—'}（${dzt>=0?'+':''}${prev?dzt:'—'}）</div></div>
         <div class="kpi"><div class="k">连板</div><div class="v">${st.lb??'—'}<small>只</small></div><div class="s">前一日 ${prev?prev.lb:'—'}（${dlb>=0?'+':''}${prev?dlb:'—'}）</div></div>
         <div class="kpi"><div class="k">最高板</div><div class="v">${st.maxLbc??'—'}<small>板</small></div><div class="s">近 8 日最高 ${Math.max(...ser.map(x=>x.maxLbc||0))} 板</div></div>
-        <div class="kpi"><div class="k">炸板率</div><div class="v">${st.zbr??'—'}<small>%</small></div><div class="s">${st.zbr>=30?'偏高，接力需谨慎':'正常区间'}</div></div>
+        <div class="kpi"><div class="k">回封</div><div class="v">${st.zbr??'—'}<small>只</small></div><div class="s">涨停后打开再回封，越多分歧越大</div></div>
       </div>
       <div class="z8">${bars}</div>
       <div class="note" style="margin-top:10px">${esc(verdict)}</div>
@@ -131,7 +132,7 @@
             <span class="chip acc">${esc(L.h)}</span><span class="note">${L.n} 只</span>
           </div>
           <div class="t3c" style="margin-top:0">
-            ${(L.stocks||[]).map(x=>`<span class="chip">${esc(x.name)}${x.zbc?` <span class="muted">炸${x.zbc}</span>`:''}</span>`).join('')}
+            ${(L.stocks||[]).map(x=>`<span class="chip">${esc(x.name)}${x.zbc?` <span class="muted">回${x.zbc}</span>`:''}</span>`).join('')}
           </div>
         </div>`).join(''):'<div class="empty">无连板</div>'}
     </div>
@@ -141,14 +142,14 @@
       <div class="t3c">
         ${words.map(w=>`<span class="chip ${w.n>=4?'up':(w.n>=2?'warn':'')}">${esc(w.w)} <b>${w.n}</b></span>`).join('')||'<div class="empty">无</div>'}
       </div>
-      <div class="note" style="margin-top:10px">这是当日 50 家涨停公司的「涨停原因」原文切词结果，括号里的数字＝有几家涨停提到它。它是题材榜的第一层证据，不依赖任何个股概念标签。</div>
+      <div class="note" style="margin-top:10px">这是当日 ${st.zt??'—'} 家涨停公司的「涨停原因」原文切词结果，括号里的数字＝有几家涨停提到它。它是题材榜的第一层证据，不依赖任何个股概念标签；公司事件、治理属性、名字梗已剔除。</div>
     </div>
 
     <div class="card tight">
       <div class="card-h"><h2>口径</h2><em>可复现</em></div>
       <div class="note">
         <b>题材识别</b>：不使用个股题材标签，也不预设题材池。① 取当日涨停股「涨停原因」原文，按 + / 逗号切词，统计提及家数；② 用同花顺概念板块指数（${st.boards||'—'} 个）核对板块当日涨幅、放量倍数、资金净流入占成交比、250 日位置；③ 把同义说法归并成题材族（海南自贸港 / 海南自贸区 / 免税店 → 海南自贸），族内涨停按个股去重相加。<br>
-        <b>评分</b>：涨停家数 32 + 高度 10 + 板块涨幅 15 + 放量 15 + 资金 13 + 人气榜 15 ＝ 100。位置不进总分，只用来判阶段，避免"越涨排名越前"。<br>
+        <b>评分</b>：涨停家数 28 + 高度 9 + 板块涨幅 13 + 放量 13 + 资金 11 + 人气 13 + 持续性 13 ＝ 100。没有对应概念指数时，板块三项分不计分（不送中位兜底），只保留原因层证据；位置不进总分，只用来判阶段，避免"越涨排名越前"。<br>
         <b>阶段</b>：底部启动 ＝ 位置 &lt;40% + 放量 ≥1.15 + 涨 &gt;1% + 涨停 ≥3；主升发酵 ＝ 涨停 ≥4 + 放量 ≥1.25；高位滞涨 ＝ 位置 ≥85% 且资金流出或涨幅 &lt;1%。
       </div>
     </div>`;

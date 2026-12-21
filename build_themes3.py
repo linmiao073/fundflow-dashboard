@@ -15,10 +15,19 @@
    涨幅、放量倍数、资金净流入占成交比、250 日价格位置。
 
 再把说法归并成"题材族"（海南自贸港 + 海南自贸区 + 免税店 → 海南自贸），
-族内涨停家数相加（不同个股不重复计），板块指标取族内最强的那条板块指数。
+族内涨停家数相加（不同个股不重复计），板块指标取族内最贴近的那条指数。
 
-评分 100 = 涨停家数 32 + 高度 10 + 板块涨幅 15 + 放量 15 + 资金 13 + 人气 15
+评分 100 = 涨停家数 28 + 高度 9 + 板块涨幅 13 + 放量 13 + 资金 11 + 人气 13 + 持续性 13
 位置不进总分，只用来判阶段（底部启动 / 主升发酵 / 高位滞涨），避免"越涨越靠前"。
+
+v3.1 复检修正（依据 THEME_AUDIT.md）：
+- 无对应指数时指数层三项分归零，不再白送 15 分中位兜底；
+- 国企改革只收中央口径（央企/中字头/国企改革），地方 xx国资 降为背景属性不进榜；
+- 新增 安全/信创 族；昇腾/鲲鹏/盘古/欧拉 归算力；核电归电力；
+- 族名回退再匹配一次板块指数；人气榜取族内名次最靠前的那条；
+- 硬替身 ALIAS 删除（缺失指数就留空，不硬挂近邻板块）；
+- 动作前缀（收购/参股/投资…）先剥离，后缀再归族；
+- 持续性（前一交易日同族家数）进入评分，不再只写进文案。
 """
 import io
 import json
@@ -36,57 +45,71 @@ HOT = os.path.join(DATA, "ths_hot_plate.json")
 # 题材族：按顺序匹配，命中即归族（族名, 关键词）
 FAMILY = [
     ("海南自贸", ("海南", "自贸", "免税", "赛马", "离岛")),
+    ("安全/信创", ("网络安全", "数据安全", "数据要素", "数据确权", "数字身份", "密码", "鸿蒙", "信创", "AI安全")),
     ("量子科技", ("量子",)),
-    ("人形机器人", ("机器人", "减速器", "灵巧手", "丝杠", "关节")),
-    ("算力/AIDC", ("算力", "数据中心", "AIDC", "东数西算", "液冷", "光模块", "CPO", "服务器")),
-    ("可控核聚变", ("核聚变", "核电", "核污染")),
-    ("半导体", ("半导体", "芯片", "存储", "光刻", "MCU", "封装", "晶圆", "EDA")),
+    ("人形机器人", ("机器人", "减速器", "灵巧手", "丝杠", "关节", "电子皮肤")),
+    ("算力/AIDC", ("算力", "数据中心", "AIDC", "东数西算", "液冷", "光模块", "CPO", "服务器",
+                  "昇腾", "鲲鹏", "盘古", "欧拉", "阿里云")),
+    ("半导体", ("半导体", "芯片", "存储", "光刻", "晶圆", "EDA", "碳化硅", "衬底")),
     ("商业航天", ("商业航天", "卫星", "航天", "火箭")),
-    ("固态电池", ("固态电池", "钠电", "锂电", "电池")),
+    ("可控核聚变", ("核聚变",)),
+    ("电力/电网", ("电力", "电网", "特高压", "虚拟电厂", "抽水蓄能", "发电", "核电")),
+    ("电池/储能", ("固态电池", "钠电", "锂电", "电池", "储能", "换电")),
+    ("医药", ("医药", "创新药", "减肥药", "CRO", "疫苗", "医疗", "制药", "重组蛋白", "合成生物")),
     ("AI应用", ("AI", "人工智能", "大模型", "多模态", "智能体", "语料")),
-    ("电力/电网", ("电力", "电网", "特高压", "虚拟电厂", "抽水蓄能", "发电")),
     ("稀土永磁", ("稀土", "永磁", "磁材")),
     ("贵金属", ("黄金", "白银", "贵金属")),
     ("军工", ("军工", "国防", "航母", "兵装", "航空发动机")),
-    ("光伏", ("光伏", "钙钛矿", "HJT", "TOPCON", "BC电池", "硅料")),
+    ("光伏", ("光伏", "钙钛矿", "HJT", "TOPCON", "BC电池", "硅料", "BIPV", "幕墙")),
     ("冰雪旅游", ("冰雪", "旅游", "景区", "免税店", "酒店", "餐饮")),
-    ("消费电子", ("消费电子", "苹果", "华为", "AI眼镜", "折叠屏", "MR", "耳机")),
+    ("消费电子", ("消费电子", "苹果", "AI眼镜", "折叠屏", "MR", "耳机")),
     ("低空经济", ("低空", "飞行汽车", "eVTOL", "无人机")),
-    ("医药", ("医药", "创新药", "减肥药", "CRO", "疫苗", "医疗")),
-    ("并购重组", ("重组", "并购", "股权转让", "控制权", "借壳")),
-    ("国企改革", ("国企改革", "国资", "央企", "中字头")),
-    ("有色金属", ("铜", "铝", "锌", "镍", "钴", "锂矿", "小金属")),
-    ("化工", ("化工", "磷", "氟", "氯碱", "草甘膦", "钛白粉", "有机硅", "丙烯酸", "染料")),
+    ("并购重组", ("重组", "并购", "股权转让", "借壳")),
+    ("有色金属", ("铜", "铝", "锌", "镍", "钴", "锂矿", "小金属", "锑")),
+    ("化工", ("化工", "磷", "氟", "氯碱", "草甘膦", "草铵膦", "除草剂", "钛白粉", "有机硅",
+             "丙烯酸", "染料", "百草枯", "吡啶")),
     ("机器人其他", ("工业母机", "机床", "工程机械")),
+    ("国企改革", ("央企", "中字头", "国企改革")),
 ]
 
-# 只是指数成分 / 交易机制，不是题材
+# 族内排除：命中关键词但属于这些子串的票不计入该族（边缘 / 跨行业）
+EXCLUDE = {
+    "半导体": ("LED", "洁净室", "集采", "工程"),
+    "并购重组": ("蛋白",),
+}
+
+# 只是指数成分 / 交易机制 / 治理属性 / 名字梗，不是题材
 BLACK = ("同花顺漂亮100", "同花顺中特估100", "同花顺出海50", "同花顺果指数", "同花顺新质50",
          "中国AI 50", "新股与次新股", "注册制次新股", "科创次新股", "ST板块", "举牌",
          "证金持股", "国家大基金持股", "参股券商", "参股保险", "参股银行", "摘帽",
-         "2026三季报预增", "资金流", "融资融券", "沪股通", "深股通")
+         "2026三季报预增", "资金流", "融资融券", "沪股通", "深股通", "国资云",
+         "“羊”字辈", "羊字辈")
 
 # 纯动作 / 公司事件，没有题材含义，且没被 FAMILY 命中的一律丢掉
 JUNK = re.compile(r"^(拟)?(出售|转让|剥离|计提|商誉|增资|终止|延期|澄清|异动|诉讼|仲裁|质押|"
                   r"解禁|减持|增持|回购|中标|签约|设立|投产|扩产|涨价|提价|聘任|辞职|变更|"
                   r"回复|问询|停牌|复牌|担保|借款|授信|发行|配股|定增|可转债|分红|送转|"
                   r"收购|参股|投资|合资|合作|战略|渠道|出口|内销|外销|产能|订单|合同|专利|研发|"
-                  r"业绩|预增|预盈|扭亏|暴涨|大跌|超跌|反弹|低价|小盘|换手|一字)")
+                  r"业绩|预增|预盈|扭亏|暴涨|大跌|超跌|反弹|低价|小盘|换手|一字|"
+                  r"控股股东|回购注销|无偿划转)")
 
+# 动作前缀剥离后，后缀再交 FAMILY 匹配
+STRIP = re.compile(r"^(拟)?(收购|参股|投资|中标|订单|合作|出口|外销|设立|合资|入股|获批|通过|发布|推出)")
+
+# 治理属性词：地方国资 / 央企等只是叠加属性，不是买入逻辑，不进题材榜
+BACKGROUND = re.compile(r"(国资|央企|中字头|国企改革|国资云)$")
+
+# 说法 → 对应板块名（仅保留真正同口径的；缺失指数就留空，不硬替近邻板块）
 ALIAS = {
-    "算力": "算力租赁", "东数西算": "算力租赁", "液冷": "算力租赁", "光模块": "铜缆高速连接",
+    "算力": "算力租赁", "东数西算": "算力租赁", "液冷": "算力租赁",
     "量子": "量子科技", "量子通信": "量子科技", "量子计算": "量子科技",
     "机器人": "人形机器人", "减速器": "减速器",
-    "稀土": "稀土永磁", "军工": "军工信息化", "核聚变": "可控核聚变", "核电": "可控核聚变",
-    "黄金": "黄金概念", "白银": "黄金概念",
-    "固态电池": "钠离子电池", "锂电池": "动力电池回收",
-    "光刻": "光刻机", "存储": "MCU芯片", "半导体设备": "第三代半导体", "半导体": "第三代半导体",
+    "稀土": "稀土永磁", "军工": "军工信息化", "核聚变": "可控核聚变",
+    "黄金": "黄金概念", "白银": "黄金概念", "光刻机": "光刻机",
     "商业航天": "商业航天", "卫星": "商业航天", "卫星互联网": "商业航天",
     "AI应用": "多模态AI", "大模型": "ChatGPT概念", "多模态": "多模态AI",
-    "人工智能": "人工智能", "芯片": "芯片概念", "电力": "超超临界发电",
-    "光伏": "钙钛矿电池", "钙钛矿": "钙钛矿电池", "并购重组": "兵装重组概念",
-    "国企改革": "上海国企改革", "国资": "国资云", "冰雪旅游": "冰雪产业",
-    "旅游": "旅游概念", "免税店": "免税店", "白酒": "白酒概念",
+    "人工智能": "人工智能", "芯片": "芯片概念",
+    "冰雪旅游": "冰雪产业", "旅游": "旅游概念", "免税店": "免税店", "白酒": "白酒概念",
 }
 
 
@@ -103,8 +126,21 @@ def clamp(x, lo=0.0, hi=1.0):
 def family_of(word):
     for nm, kws in FAMILY:
         if any(k in word for k in kws):
+            ex = EXCLUDE.get(nm)
+            if ex and any(x in word for x in ex):
+                continue
             return nm
     return None
+
+
+def is_junk(w):
+    if JUNK.match(w):
+        return True
+    if BACKGROUND.search(w):
+        return True
+    if "羊" in w and "字辈" in w:
+        return True
+    return False
 
 
 class Board:
@@ -213,7 +249,11 @@ def build():
         if any(b in nm for b in BLACK):
             continue
         fam = family_of(nm)
-        if fam is None and JUNK.match(nm):
+        if fam is None:
+            ms = STRIP.match(nm)
+            if ms:
+                fam = family_of(nm[ms.end():])
+        if fam is None and is_junk(nm):
             continue
         key = fam or nm
         rec = fams.setdefault(key, dict(name=key, family=bool(fam), sub={}, codes=set(), maxLbc=1, cands=[]))
@@ -238,49 +278,54 @@ def build():
             rec["cands"].append(nm)
 
     out = []
-    all_pct = [b.pct[-1] for b in boards.values()]
     for key, rec in fams.items():
-        # 族内选一条最能代表今天的板块：优先有涨停点名的，其次涨幅最大的
+        # 族内选一条最能代表今天的板块：优先有涨停点名的，其次涨幅最大的；
+        # 子词都匹配不到时，用族名再回退匹配一次（修 AI应用→多模态AI 这类失效）
         best, best_key = None, -1e9
         for nm in rec["cands"]:
             b = pick_board(nm, boards, names)
             if not b:
                 continue
             k = (100 if rec["sub"].get(nm, 0) > 0 else 0) + b.pct[-1] + b.vol_ratio()
-            # 板块名越贴近题材名，越有代表性（国企改革 → 国资云 优于 随便一个涨得多的）
+            # 板块名越贴近题材名，越有代表性
             if rec["family"] and any(ch in b.name for ch in key if ch not in "（）()"):
                 k += 6
             if key in b.name or b.name in key:
                 k += 4
             if k > best_key:
                 best, best_key = b, k
+        if best is None:
+            best = pick_board(key, boards, names)
+
         zt_n = len(rec["codes"]) or sum(rec["sub"].values())
         nb = len(rec["codes"])
 
-        s_zt = 32 * clamp(zt_n / 10.0)
-        s_h = 10 * clamp((rec["maxLbc"] - 1) / 5.0)
+        s_zt = 28 * clamp(zt_n / 10.0)
+        s_h = 9 * clamp((rec["maxLbc"] - 1) / 5.0)
         if best:
-            s_pct = 15 * clamp((best.pct[-1] + 2) / 6.0)
-            s_vol = 15 * clamp((best.vol_ratio() - 1) / 1.2)
+            s_pct = 13 * clamp((best.pct[-1] + 2) / 6.0)
+            s_vol = 13 * clamp((best.vol_ratio() - 1) / 1.2)
             fr = best.flow_ratio()
-            s_flow = 7.0 if fr is None else 13 * (0.65 * clamp(fr / 0.025) + 0.35 * clamp((best.netflow or 0) / 8.0))
+            s_flow = 6.0 if fr is None else 11 * (0.65 * clamp(fr / 0.025) + 0.35 * clamp((best.netflow or 0) / 8.0))
         else:
-            s_pct = s_vol = 5.0
-            s_flow = 5.0
+            # 无对应指数：指数层三项分归零，不再白送中位兜底
+            s_pct = s_vol = s_flow = 0.0
+        # 人气榜：族内子词命中时取名次最靠前的那条，而不是第一个命中
         hm = hotmap.get(key) or (hotmap.get(best.name) if best else None)
-        if not hm:
-            for nm in rec["sub"]:
-                if hotmap.get(nm):
-                    hm = hotmap[nm]
-                    break
-        s_hot = (10 * clamp((21 - hm["rank"]) / 20.0) + (5 if "首次" in (hm["hotTag"] or "") else 0)) if hm else (3.0 if zt_n >= 3 else 1.0)
-        score = round(s_zt + s_h + s_pct + s_vol + s_flow + s_hot, 1)
+        for nm in rec["sub"]:
+            h = hotmap.get(nm)
+            if h and (not hm or h["rank"] < hm["rank"]):
+                hm = h
+        s_hot = (10 * clamp((21 - hm["rank"]) / 20.0) + (3 if "首次" in (hm["hotTag"] or "") else 0)) if hm else (2.0 if zt_n >= 3 else 0.5)
+
+        pn = prev_fam.get(key)
+        pn_last = max([n for _, n in pn], default=None) if pn else None
+        s_prev = 13 * clamp((pn_last or 0) / 8.0)
+        score = round(s_zt + s_h + s_pct + s_vol + s_flow + s_hot + s_prev, 1)
 
         pos = best.pos() if best else None
         vr = best.vol_ratio() if best else None
         fr = best.flow_ratio() if best else None
-        pn = prev_fam.get(key)
-        pn_last = max([n for _, n in pn], default=None) if pn else None
 
         if pos is not None and pos >= 0.85 and ((fr or 0) < 0 or best.pct[-1] < 1):
             stage = "高位滞涨"
@@ -317,7 +362,7 @@ def build():
         reps = sorted(by_word.get(subs[0][0], []) if subs else [],
                       key=lambda r: (-(r.get("lbc") or 1), r.get("fbt") or 9e18))[:5]
         out.append(dict(
-            name=key, score=score, stage=stage, family=rec["family"],
+            name=key, score=score, stage=stage, family=rec["family"], noBoard=best is None,
             zt=zt_n, ztUnique=nb, lb=sum(1 for c in rec["codes"] if c), maxLbc=rec["maxLbc"],
             subs=[dict(name=s, n=n) for s, n in subs[:5]],
             board=best.name if best else None,
@@ -329,7 +374,8 @@ def build():
             stocks=[dict(name=r.get("name"), lbc=r.get("lbc"), type=r.get("type")) for r in reps],
             why=why,
             parts=dict(zt=round(s_zt, 1), h=round(s_h, 1), pct=round(s_pct, 1),
-                       vol=round(s_vol, 1), flow=round(s_flow, 1), hot=round(s_hot, 1)),
+                       vol=round(s_vol, 1), flow=round(s_flow, 1), hot=round(s_hot, 1),
+                       prev=round(s_prev, 1)),
         ))
 
     out.sort(key=lambda x: -x["score"])
@@ -363,12 +409,14 @@ def build():
         if n >= 2:
             lad.setdefault(n, []).append(dict(name=r.get("name"), zbc=r.get("zbc") or 0))
     ladder = [dict(h="%d 板" % k, n=len(v), stocks=v) for k, v in sorted(lad.items(), reverse=True)]
+    card_words = [w for w in words
+                  if not any(b in w["w"] for b in BLACK) and not is_junk(w["w"])][:30]
     res = dict(
         date=date, generated=datetime.now().strftime("%Y-%m-%d %H:%M"),
         src="同花顺概念板块指数 + 涨停原因原文 + 概念人气榜",
         stats=stats, main=main, radar=radar, fading=fading, series=series, ladder=ladder,
-        words=[dict(w=w["w"], n=w["n"], stocks=w["stocks"]) for w in words[:30]],
-        params=dict(w_zt=32, w_high=10, w_pct=15, w_vol=15, w_flow=13, w_hot=15),
+        words=[dict(w=w["w"], n=w["n"], stocks=w["stocks"]) for w in card_words],
+        params=dict(w_zt=28, w_high=9, w_pct=13, w_vol=13, w_flow=11, w_hot=13, w_prev=13),
         note="涨停家数来自当日涨停股的『涨停原因』原文（按 + 切词、按族归并、不同个股不重复计）；"
              "板块数据来自同花顺概念指数 %d 个。不使用个股题材标签，也不预设题材池。" % len(boards),
     )
@@ -383,10 +431,11 @@ def main():
         res["date"], res["stats"]["zt"], res["stats"]["lb"], res["stats"]["maxLbc"],
         len(res["main"]), len(res["radar"]), len(res["fading"])))
     for x in res["main"]:
-        print("  %d. %-12s %5.1f %-4s 涨停%2d 板%d %s vr%s pos%s" % (
+        print("  %d. %-12s %5.1f %-4s 涨停%2d 板%d %s vr%s pos%s%s" % (
             x["rank"], x["name"], x["score"], x["stage"], x["zt"], x["maxLbc"],
             ("%+.2f%%" % x["pct"]) if x["pct"] is not None else " -- ",
-            x["vr"], "%.0f%%" % (x["pos"] * 100) if x["pos"] is not None else "-"))
+            x["vr"], "%.0f%%" % (x["pos"] * 100) if x["pos"] is not None else "-",
+            " 无指数" if x["noBoard"] else ""))
 
 
 if __name__ == "__main__":
