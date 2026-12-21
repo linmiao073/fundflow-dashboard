@@ -19,12 +19,16 @@
   const T3D = (T && T.date) ? T.date : (D.date || '');
   const RISK_LV = {high:['rh','高危'], mid:['rm','注意'], low:['rl','关注']};
   const riskItems = (T && T.risk && T.risk.items) || [];
+  const FS = D.flowSource || {};
+  const flowBadge = FS.ok
+    ? `<span class="badge acc">行业资金 ${esc(FS.date || D.date)} · Wind 一级</span>`
+    : `<span class="badge warn">行业资金 ${esc(D.date || '—')}（待补）</span>`;
   const B = mount({
     page:'duanxian.html', title:'短线题材 · 涨停结构', minimal:true,
     dateText:'题材 / 涨停池 ' + T3D + ' 收盘 · 生成于 ' + (T && T.generated ? T.generated : (D.generatedAt || '')),
     badges:[`<span class="badge acc">涨停 ${T&&T.stats?T.stats.zt:'—'} · 连板 ${T&&T.stats?T.stats.lb:'—'}</span>`,
             riskItems.length?`<span class="badge warn">风险预警 ${riskItems.length}</span>`:'',
-            `<span class="badge warn">行业资金 ${esc(D.date||'—')}（待补）</span>`],
+            flowBadge],
   });
 
   if (!T || !T.main) {

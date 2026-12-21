@@ -31,6 +31,10 @@ raw = load("daily_flow_raw.json") or {}
 etf_daily = load("etf_daily.json") or {}
 etf_hist = load("etf_history.json") or {}
 watch = load("mainline_watch.json") or {}
+wind = load("wind_sector.json") or {}
+wind_items = wind.get("items") or []
+wind_by_name = {x["name"]: x for x in wind_items}
+wind_ok = False
 
 sent_path = os.path.join(OUT_DIR, "sentiment.json")
 sentiment = None
@@ -48,6 +52,7 @@ ths_stale = False
 dates = sorted({d for s in flow.values() for d in s})
 today = dates[-1]
 last30 = dates[-30:]
+wind_ok = bool(wind_items) and str(wind.get("date", "")).replace("-", "") == today.replace("-", "")
 
 # 情绪展示口径：炸板率取整、最高连板取整
 if sentiment:
@@ -249,18 +254,35 @@ sub_themes = [{"theme": s, "parent": g["theme"], "zt": g["zt"], "lb": g["lb"], "
 
 # 一级行业资金榜（资金主线，和情绪主线分开看）
 d5 = dates[-5:]
-lvl_rows = []
-for n in level1_names:
-    row = flow[n]
-    lvl_rows.append({
-        "name": n,
-        "today": round(row.get(today, 0) / 1e8, 1),
-        "d5": round(sum(row.get(d, 0) for d in d5) / 1e8, 1),
-        "d12": round(sum(row.get(d, 0) for d in last12) / 1e8, 1),
-        "pct": (meta.get(n) or {}).get("pct"),
-    })
-lvl_rows.sort(key=lambda x: -x["today"])
-flow_main = {"up": lvl_rows[:5], "down": lvl_rows[-5:][::-1]}
+if wind_ok:
+    # Wind 申万一级快照：today/d5/d10 为 Wind 主力净额口径（元）；d12 暂缺，置空
+    lvl_rows = []
+    for x in wind_items:
+        lvl_rows.append({
+            "name": x["name"],
+            "today": round(x["today"] / 1e8, 1),
+            "d5": round(x["d5"] / 1e8, 1),
+            "d10": round(x["d10"] / 1e8, 1),
+            "d12": None,
+            "pct": x.get("pct"),
+            "amount": round(x.get("amount", 0) / 1e8, 1),
+            "up": x.get("up"), "down": x.get("down"),
+            "code": x.get("code"), "src": "wind",
+        })
+    lvl_rows.sort(key=lambda x: -x["today"])
+else:
+    lvl_rows = []
+    for n in level1_names:
+        row = flow[n]
+        lvl_rows.append({
+            "name": n,
+            "today": round(row.get(today, 0) / 1e8, 1),
+            "d5": round(sum(row.get(d, 0) for d in d5) / 1e8, 1),
+            "d12": round(sum(row.get(d, 0) for d in last12) / 1e8, 1),
+            "pct": (meta.get(n) or {}).get("pct"),
+        })
+    lvl_rows.sort(key=lambda x: -x["today"])
+flow_main = {"up": lvl_rows[:5], "down": sorted(lvl_rows, key=lambda r: r["today"])[:5]}
 
 # 已退潮
 faded = []
@@ -472,19 +494,44 @@ def compute_sentiment(s, b):
 sentiment = compute_sentiment(sentiment, breadth_stock)
 
 # ---------------- 输出 ----------------
-payload = {
-    "schema": "v2",
-    "generatedAt": datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).strftime("%Y-%m-%d %H:%M"),
-    "date": today,
-    "market": market,
-    "today": {
+if wind_ok:
+    w_sorted = sorted(wind_items, key=lambda r: -r["today"])
+    def _wpack(x):
+        return {"name": x["name"], "v": round(x["today"] / 1e8, 2), "pct": x.get("pct"),
+                "rate": None, "cap": round(x.get("amount", 0) / 1e8, 0)}
+    top12_w = [_wpack(x) for x in w_sorted[:12]]
+    bot12_w = [_wpack(x) for x in w_sorted[::-1][:12]]
+    today_block = {
+        "total": market[-1]["v"] if market else 0,
+        "top": top12_w, "bottom": bot12_w,
+        "inCount": sum(1 for x in wind_items if x["today"] > 0),
+        "outCount": sum(1 for x in wind_items if x["today"] < 0),
+        "detailSum": round(sum(x["today"] for x in wind_items) / 1e8, 1),
+    }
+else:
+    today_block = {
         "total": market[-1]["v"] if market else 0,
         "top": pack(top12),
         "bottom": pack(bot12),
         "inCount": sum(1 for _, v in today_vals if v > 0),
         "outCount": sum(1 for _, v in today_vals if v < 0),
         "detailSum": round(sum(v for _, v in today_vals) / 1e8, 1),
-    },
+    }
+
+flow_source = {
+    "src": wind.get("src") if wind_ok else "eastmoney",
+    "label": wind.get("srcLabel") if wind_ok else "东财 clist",
+    "date": wind.get("date") if wind_ok else today,
+    "ok": wind_ok,
+}
+
+payload = {
+    "schema": "v2",
+    "generatedAt": datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).strftime("%Y-%m-%d %H:%M"),
+    "date": today,
+    "market": market,
+    "today": today_block,
+    "flowSource": flow_source,
     "cum": {"days": 12, "up": pack_cum(cum_up), "down": pack_cum(cum_dn)},
     "history": history,
     "mainline": mainline,

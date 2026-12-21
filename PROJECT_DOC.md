@@ -654,3 +654,26 @@ git push -f origin main:gh-pages
 **已恢复（本轮）**
 - 养鱼池：新浪行业 `vip.stock.finance.sina.com.cn` 可达，`build_fishpond.py` 当日重建 20 个板块池，已在例行管线内（`update_site.ps1` 第 64 行）。
 
+## 19. 行业资金稳定源：Wind Alice 接入（P0，2026-12-21 实测）
+
+**结论**：东财 clist 直连被封后，行业级资金改用 **Wind 申万一级行业指数**，妙想筛选器仅作代码清单与交叉核对；**暂不需要授权通达信**。
+
+**已验证可用字段**（`get_index_price_indicators`，批量 8 只/次可返回）
+- 快照：最新交易日、中文简称、涨跌幅、成交额、当日主力净流入额、上涨/下跌家数。
+- 累计：近 5 / 10 / 20 日主力净流入额（含占比、天数，未取）。
+- 历史：`get_index_kline` 可取申万行业指数日 K（开/收/高/低/成交额/量/换手），可支撑后续 RRG 四象限与底部启动重算。
+- 代码：妙想 `mx_stocks_screener` 取 31 个申万一级 `801xxx.SWI`；Wind 内部转 `801xxx.SI`。纯中文名无法解析到板块指数，必须带代码。
+
+**落地**
+- 会话内拉数 → `scripts/emit_wind_sector.py` 落盘 `data/wind_sector.json`（31 项，单位元）。
+- `export_data.py`：`wind_ok`（日期对齐当日）时，`level1` / `flowMain` / `today.top·bottom` 全部改用 Wind 行；旧东财 `flow` 仅在 Wind 缺失时兜底。payload 新增 `flowSource:{src,label,date,ok}`，前端据此切换表头与来源角标。
+- 前端：`qushi.html` Wind 口径下列头为「今日/5日/10日」；`duanxian.html` 角标「行业资金 日期 · Wind 一级」，不再显示「待补」。
+
+**口径与边界（务必保留）**
+- Wind「主力净流入」与东财/妙想主力净额定义不同（大单阈值口径差异）：12-21 计算机 Wind +219.5 亿 vs 妙想 +104.7 亿；电力 Wind +1.0 亿 vs 妙想 -6.1 亿。**两套数不可混算、不可相减**；页面已标注「Wind 主力口径，与市场总口径不同源，不作加减」。
+- 31 个申万一级当日合计 +823.5 亿（Wind 主力口径），而市场总口径 +211.3 亿（妙想全A）；`today.total` 仍用市场总口径，行业榜只作结构对比。
+- Wind 只给累计窗口（5/10/20 日），**不给逐日资金序列**；12 日累计、轮动重合度仍基于残缺旧序列。
+- 概念板块（人形机器人/AI 等）资金印证仍走旧 `flow`，与 Wind 一级行业不互通；`mainline` 的资金共振在概念侧仍偏弱。
+- Wind MCP 仅 agent 运行时可调用，`emit_wind_sector.py` 是把会话结果结构化落盘，**不能进无人值守 PowerShell 管线**；例行跑批沿用上一份 `wind_sector.json`，下次会话刷新。
+- 概念级资金流、ETF 份额/二级净额、底部启动日线仍未接（见第 18 节遗留）。
+

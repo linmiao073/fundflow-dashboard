@@ -17,6 +17,8 @@
   const B = mount({page:'qushi.html', title:'趋势波段 · 主线与资金'});
 
   const lvl = D.level1 || [];
+  const FS = D.flowSource || {};
+  const wind = FS.ok === true;
   const cum = D.cum || {up:[],down:[]};
   const ml = D.mainline || [];
   const faded = D.faded || [];
@@ -24,17 +26,19 @@
   const res = ml.filter(g=>g.resonance==='共振' || g.resonance==='今日回补');
 
   const sum5 = lvl.reduce((a,x)=>a+x.d5,0);
+  const thirdKey = wind ? 'd10' : 'd12';
+  const thirdLabel = wind ? '10 日' : '12 日';
 
   B.innerHTML = `
     <div class="card">
-      <div class="card-h"><h2>一级行业资金</h2><em>今日 / 5 日 / 12 日 · 亿元</em></div>
-      ${tbl(['行业','今日','5日','12日'], lvl.map(x=>[
+      <div class="card-h"><h2>一级行业资金</h2><em>今日 / 5 日 / ${thirdLabel} · 亿元${wind?' · Wind 主力口径':''}</em></div>
+      ${tbl(['行业','今日','5日',thirdLabel], lvl.map(x=>[
         `<span class="nm">${esc(x.name)}</span>`,
         `<span class="${cls(x.today)}">${fmt(x.today)}</span>`,
         `<span class="${cls(x.d5)}">${fmt(x.d5)}</span>`,
-        `<span class="${cls(x.d12)}">${fmt(x.d12)}</span>`
+        `<span class="${cls(x[thirdKey])}">${fmt(x[thirdKey])}</span>`
       ]))}
-      <div class="note" style="margin-top:10px">全市场今日合计 ${fmt0(D.today.total)} 亿，5 日合计 ${fmt0(sum5)} 亿。一级行业口径不含「电力」，避免与公用事业重复。</div>
+      <div class="note" style="margin-top:10px">全市场今日合计 ${fmt0(D.today.total)} 亿（市场总口径），5 日合计 ${fmt0(sum5)} 亿。${wind ? '行业榜为 Wind 申万一级主力净额口径，与市场总口径不同源，不作加减。' : '一级行业口径不含「电力」，避免与公用事业重复。'}</div>
     </div>
 
     <div class="grid g2">
