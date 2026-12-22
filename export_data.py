@@ -59,6 +59,13 @@ wind_ok = bool(wind_items) and str(wind.get("date", "")).replace("-", "") == tod
 
 # 情绪展示口径：炸板率取整、最高连板取整
 if sentiment:
+    if sentiment.get("zbCount") is None and sentiment.get("reopen") is not None:
+        sentiment["zbCount"] = sentiment["reopen"]
+    if not sentiment.get("zbr") and sentiment.get("zbCount") is not None:
+        _zt = sentiment.get("ztCount") or 0
+        _zb = sentiment.get("zbCount") or 0
+        if _zt + _zb > 0:
+            sentiment["zbr"] = round(_zb / (_zt + _zb) * 100, 1)
     if sentiment.get("zbr") is not None:
         sentiment["zbr"] = int(round(sentiment["zbr"])) if sentiment["zbr"] > 1 else int(round(sentiment["zbr"] * 100))
     if sentiment.get("maxLbc") is not None:
@@ -544,30 +551,33 @@ def compute_alert(today, s, b, flow_today, snap):
     spread_ls = round(p300 - p1000, 2) if (p300 is not None and p1000 is not None) else None
     spread_50cyb = round(p50 - pcyb, 2) if (p50 is not None and pcyb is not None) else None
 
-    # ---- A. 普跌轨道 ----
-    fall_l1, fall_l2, fall_l3 = [], [], []
+    # ---- A. 普跌轨道（同指标只保留最高档位） ----
+    fall_sig = {}  # key -> (tier, text)
+    def fall_add(tier, key, text):
+        if key not in fall_sig or tier > fall_sig[key][0]:
+            fall_sig[key] = (tier, text)
     if score is not None and score < 35:
-        fall_l2.append("情绪分 %d（冰点区）" % score)
+        fall_add(2, "score", "情绪分 %d（冰点区）" % score)
     if zt is not None and zt < 40:
-        fall_l1.append("涨停 %d 家" % zt)
+        fall_add(1, "zt", "涨停 %d 家" % zt)
     if zbr is not None and zbr >= 35:
-        fall_l1.append("炸板率 %d%%" % zbr)
+        fall_add(1, "zbr", "炸板率 %d%%" % zbr)
     if dt is not None and dt >= 40:
-        fall_l2.append("跌停 %d 家" % dt)
+        fall_add(2, "dt", "跌停 %d 家" % dt)
     if zt is not None and score is not None and zt < 40 and score < 35:
-        fall_l2.append("涨停不足且情绪低迷")
+        fall_add(2, "ztScore", "涨停不足且情绪低迷")
     if down_ratio is not None and down_ratio >= 75:
-        fall_l2.append("下跌占比 %.0f%%" % down_ratio)
-    if flow_today is not None and flow_today < -300:
-        fall_l2.append("全A主力 %.0f 亿" % flow_today)
+        fall_add(2, "breadth", "下跌占比 %.0f%%" % down_ratio)
     if flow_today is not None and flow_today < -500:
-        fall_l3.append("全A主力 %.0f 亿（恐慌流出）" % flow_today)
+        fall_add(3, "flow", "全A主力 %.0f 亿（恐慌流出）" % flow_today)
+    elif flow_today is not None and flow_today < -300:
+        fall_add(2, "flow", "全A主力 %.0f 亿" % flow_today)
     if dt is not None and zt is not None and lb is not None and dt >= 40 and dt >= zt and lb < 8:
-        fall_l3.append("跌停压涨停、连板断档")
+        fall_add(3, "dtOver", "跌停压涨停、连板断档")
 
-    fall_level = 3 if fall_l3 else (2 if fall_l2 else (1 if fall_l1 else 0))
-    for x in fall_l1 + fall_l2 + fall_l3:
-        sig.append({"text": x, "track": "普跌"})
+    fall_level = max([t for t, _ in fall_sig.values()], default=0)
+    for _k, (_tier, text) in sorted(fall_sig.items(), key=lambda kv: -kv[1][0]):
+        sig.append({"text": text, "track": "普跌"})
 
     # ---- B. 失真轨道 ----
     div_level = 0
@@ -645,11 +655,12 @@ else:
         "detailSum": round(sum(v for _, v in today_vals) / 1e8, 1),
     }
 
+em_fresh = bool(market) and str(market[-1].get("d", "")).replace("-", "") == today.replace("-", "")
 flow_source = {
     "src": wind.get("src") if wind_ok else "eastmoney",
     "label": wind.get("srcLabel") if wind_ok else "东财 clist",
     "date": wind.get("date") if wind_ok else today,
-    "ok": wind_ok,
+    "ok": wind_ok or em_fresh,
 }
 
 payload = {
