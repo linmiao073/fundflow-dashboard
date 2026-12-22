@@ -14,7 +14,7 @@
 <script src="assets/base.js"></script>
 <script>
 (function(){
-  const {D,$,fmt,fmt0,num,cls,esc,mount} = window.APP;
+  const {D,$,fmt,fmt0,num,cls,esc,mount,alertBar} = window.APP;
   const T = window.THEMES3 || null;
   const T3D = (T && T.date) ? T.date : (D.date || '');
   const RISK_LV = {high:['rh','高危'], mid:['rm','注意'], low:['rl','关注']};
@@ -115,6 +115,7 @@
   const words = (T.words||[]).filter(w=>w.n>=2).slice(0,24);
 
   B.innerHTML = `
+    ${alertBar()}
     <div class="card">
       <div class="card-h"><h2>赚钱效应</h2><em>涨停池 · 近 8 个交易日</em></div>
       <div class="kpis kpis4">

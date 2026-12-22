@@ -36,6 +36,9 @@ wind_items = wind.get("items") or []
 wind_by_name = {x["name"]: x for x in wind_items}
 wind_ok = False
 
+# Wind 宽基/大小盘指数快照（agent 会话内取数后由 emit_wind_index.py 落盘）
+idx_snap = load("index_market.json") or {}
+
 sent_path = os.path.join(OUT_DIR, "sentiment.json")
 sentiment = None
 if os.path.exists(sent_path):
@@ -493,6 +496,130 @@ def compute_sentiment(s, b):
 
 sentiment = compute_sentiment(sentiment, breadth_stock)
 
+# ---------------- 普跌 / 指数失真 预警（收盘复盘版） ----------------
+def compute_alert(today, s, b, flow_today, snap):
+    """分级：L0 平稳 / L1 偏弱 / L2 普跌或失真 / L3 恐慌或失真恶化。
+    两类轨道分开打标：普跌（情绪+资金+广度）、失真（大小盘剪刀差）。
+    缺数据的信号进 degraded，不硬算。"""
+    degraded = []
+    sig = []  # {k, v, cls, track}
+
+    # ---- 广度 ----
+    breadth = None
+    up = down = up_ratio = None
+    if b and b.get("up") is not None:
+        up, down, up_ratio = b.get("up"), b.get("down"), b.get("upRatio")
+    elif snap.get("breadth"):
+        br = snap["breadth"]
+        up, down = br.get("up"), br.get("down")
+        if up is not None and down is not None and up + down:
+            up_ratio = round(up / (up + down) * 100, 1)
+    if up is None:
+        degraded.append("涨跌家数未采集，广度判定降级")
+    else:
+        breadth = {"up": up, "down": down, "upRatio": up_ratio}
+    down_ratio = round(100 - up_ratio, 1) if up_ratio is not None else None
+
+    # ---- 情绪 ----
+    score = phase = zt = dt = lb = zbr = None
+    if s:
+        score, phase = s.get("score"), s.get("phase")
+        zt, dt, lb, zbr = s.get("ztCount"), s.get("dtCount"), s.get("lianban"), s.get("zbr")
+    else:
+        degraded.append("情绪结构未采集，普跌判定降级")
+
+    if flow_today is None:
+        degraded.append("全市场资金未采集，资金阈值降级")
+
+    # ---- 指数快照（日期不一致视为缺失，背离判定降级） ----
+    idx_ok = bool(snap) and str(snap.get("date", "")).replace("-", "") == str(today).replace("-", "")
+    if not idx_ok:
+        degraded.append("指数行情未采集到当日，大小盘背离判定降级")
+    pct = {}
+    if idx_ok:
+        for it in snap.get("indices") or []:
+            pct[it["code"]] = it.get("pct")
+    p50 = pct.get("000016.SH"); p300 = pct.get("000300.SH")
+    p1000 = pct.get("000852.SH"); pcyb = pct.get("399006.SZ")
+    spread_ls = round(p300 - p1000, 2) if (p300 is not None and p1000 is not None) else None
+    spread_50cyb = round(p50 - pcyb, 2) if (p50 is not None and pcyb is not None) else None
+
+    # ---- A. 普跌轨道 ----
+    fall_l1, fall_l2, fall_l3 = [], [], []
+    if score is not None and score < 35:
+        fall_l2.append("情绪分 %d（冰点区）" % score)
+    if zt is not None and zt < 40:
+        fall_l1.append("涨停 %d 家" % zt)
+    if zbr is not None and zbr >= 35:
+        fall_l1.append("炸板率 %d%%" % zbr)
+    if dt is not None and dt >= 40:
+        fall_l2.append("跌停 %d 家" % dt)
+    if zt is not None and score is not None and zt < 40 and score < 35:
+        fall_l2.append("涨停不足且情绪低迷")
+    if down_ratio is not None and down_ratio >= 75:
+        fall_l2.append("下跌占比 %.0f%%" % down_ratio)
+    if flow_today is not None and flow_today < -300:
+        fall_l2.append("全A主力 %.0f 亿" % flow_today)
+    if flow_today is not None and flow_today < -500:
+        fall_l3.append("全A主力 %.0f 亿（恐慌流出）" % flow_today)
+    if dt is not None and zt is not None and lb is not None and dt >= 40 and dt >= zt and lb < 8:
+        fall_l3.append("跌停压涨停、连板断档")
+
+    fall_level = 3 if fall_l3 else (2 if fall_l2 else (1 if fall_l1 else 0))
+    for x in fall_l1 + fall_l2 + fall_l3:
+        sig.append({"text": x, "track": "普跌"})
+
+    # ---- B. 失真轨道 ----
+    div_level = 0
+    struct = False
+    if idx_ok:
+        struct = (p50 is not None and p50 >= -0.3 and
+                  ((p1000 is not None and p1000 <= -1.0) or (pcyb is not None and pcyb <= -1.5)) and
+                  ((spread_50cyb is not None and spread_50cyb >= 2.0) or
+                   (spread_ls is not None and spread_ls >= 1.0)))
+        confirm = ((score is not None and score < 50) or
+                   (dt is not None and zt is not None and dt >= zt) or
+                   (flow_today is not None and flow_today < -300))
+        if struct:
+            div_level = 3 if confirm else 2
+            idx_txt = []
+            if p50 is not None: idx_txt.append("上证50 %.2f%%" % p50)
+            if p1000 is not None: idx_txt.append("中证1000 %.2f%%" % p1000)
+            if pcyb is not None: idx_txt.append("创业板 %.2f%%" % pcyb)
+            if spread_50cyb is not None: idx_txt.append("50-创业板剪刀差 %+.2fpp" % spread_50cyb)
+            sig.append({"text": " · ".join(idx_txt), "track": "失真"})
+            if not confirm:
+                degraded.append("背离暂未获情绪/资金确认，按结构背离提示")
+
+    level = max(fall_level, div_level)
+    tracks = []
+    if fall_level > 0: tracks.append("普跌")
+    if div_level > 0: tracks.append("失真")
+
+    if level == 3:
+        title = "普跌 + 指数失真" if tracks == ["普跌", "失真"] else ("失真护盘 · 盘面恶化" if "失真" in tracks else "恐慌普跌")
+    elif level == 2:
+        title = "普跌 + 指数失真" if len(tracks) == 2 else ("指数失真 · 权重护盘" if "失真" in tracks else "普跌转弱")
+    elif level == 1:
+        title = "结构偏弱"
+    else:
+        title = "盘面平稳"
+
+    return {
+        "level": level, "tracks": tracks, "title": title,
+        "signals": sig, "degraded": degraded,
+        "phase": phase, "score": score, "flow": flow_today,
+        "breadth": breadth,
+        "indices": [{"code": c, "name": next((i["name"] for i in snap.get("indices", []) if i["code"] == c), ""), "pct": v}
+                    for c, v in pct.items()] if idx_ok else [],
+        "spread": {"ls": spread_ls, "50cyb": spread_50cyb},
+        "date": today,
+        "src": snap.get("srcLabel") if idx_ok else None,
+    }
+
+alert = compute_alert(today, sentiment, breadth_stock,
+                      market[-1]["v"] if market else None, idx_snap)
+
 # ---------------- 输出 ----------------
 if wind_ok:
     w_sorted = sorted(wind_items, key=lambda r: -r["today"])
@@ -561,6 +688,7 @@ payload = {
     "regime": (watch.get("regime") or {}),
     "level1": lvl_rows,
     "flowMain": flow_main,
+    "alert": alert,
 }
 
 os.makedirs(OUT_DIR, exist_ok=True)

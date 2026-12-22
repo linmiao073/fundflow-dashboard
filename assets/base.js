@@ -229,9 +229,28 @@
       <tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   }
 
+  /* ---------- 普跌 / 失真 预警横幅 ---------- */
+  function alertBar() {
+    const a = D.alert || {};
+    if (!a || !a.level) return '';
+    const lv = ['', 'l1', 'l2', 'l3'][a.level] || '';
+    const lvTxt = ['', 'L1 偏弱', 'L2 预警', 'L3 恐慌'][a.level] || '';
+    const trackChips = (a.tracks || []).map(t =>
+      `<span class="chip ${t === '失真' ? 'warn' : 'acc'}">${esc(t)}</span>`).join('');
+    const sigChips = (a.signals || []).map(x =>
+      `<span class="chip ${x.track === '失真' ? 'warn' : ''}">${esc(x.text)}</span>`).join('');
+    const deg = (a.degraded || []).length
+      ? `<div class="ad">${(a.degraded || []).map(esc).join('；')}</div>` : '';
+    return `<div class="alert ${lv}">
+      <div class="ah"><span class="alv ${lv}">${lvTxt}</span><span class="at">${esc(a.title || '')}</span>${trackChips}</div>
+      ${sigChips ? `<div class="as">${sigChips}</div>` : ''}
+      ${deg}
+    </div>`;
+  }
+
   window.APP = {
     D, F, $, fmt, fmt0, num, yi, cls, esc, nav, mount, rowsHtml, sparkSvg, combo,
-    gaugeSvg, themeCard, tbl, defaultFoot, PHASE_COLOR,
+    gaugeSvg, themeCard, tbl, defaultFoot, PHASE_COLOR, alertBar,
   };
   window.DATA = D;
 })();

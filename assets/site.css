@@ -436,6 +436,24 @@ footer b{color:var(--dim)}
 .crow .n{font-weight:550}
 .crow .s{text-align:right;font-variant-numeric:tabular-nums;color:var(--acc);font-weight:650}
 .crow .p{text-align:right;font-variant-numeric:tabular-nums;color:var(--txt-2)}
+
+/* ---------- 普跌 / 失真 预警横幅 ---------- */
+.alert{padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--card);margin-bottom:12px}
+.alert .ah{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.alert .alv{font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap;letter-spacing:.3px}
+.alert .at{font-size:14px;font-weight:600}
+.alert .as{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.alert .ad{font-size:11px;color:var(--dim-2);line-height:1.6;margin-top:8px}
+.alert.l1{border-color:rgba(243,178,63,.35)}
+.alert.l1 .alv{color:var(--warn);border:1px solid rgba(243,178,63,.35);background:rgba(243,178,63,.1)}
+.alert.l2{border-color:rgba(243,178,63,.5);background:rgba(243,178,63,.07)}
+.alert.l2 .alv{color:var(--warn);border:1px solid rgba(243,178,63,.45);background:rgba(243,178,63,.14)}
+.alert.l3{border-color:rgba(242,85,92,.45);background:var(--up-soft)}
+.alert.l3 .alv{color:var(--up);border:1px solid rgba(242,85,92,.4);background:var(--up-soft)}
+@media (max-width:460px){
+  .alert{padding:12px 13px}
+  .alert .at{font-size:13px}
+}
 @media (max-width:460px){
   .bcard .bchart{flex-direction:column;align-items:stretch;gap:10px}
   .bcard .bchart .sp{flex:none;align-self:stretch;width:100%}

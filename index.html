@@ -15,7 +15,7 @@
 <script src="assets/base.js"></script>
 <script>
 (function(){
-  const {D,$,fmt,fmt0,num,cls,esc,mount,rowsHtml,sparkSvg,combo,themeCard} = window.APP;
+  const {D,$,fmt,fmt0,num,cls,esc,mount,rowsHtml,sparkSvg,combo,themeCard,alertBar} = window.APP;
   const B = mount({page:'index.html', title:'今日整体'});
 
   const t = D.today || {};
@@ -70,6 +70,7 @@
       <span class="chip acc">题材 · 涨停池 <b>${esc(T3.date||'—')}</b></span>
       <span class="chip">行业资金流 <b>${esc(D.date||'—')}</b></span>
     </div>
+    ${alertBar()}
     ${botAlert}
     ${riskAlert}
     <div class="hero">

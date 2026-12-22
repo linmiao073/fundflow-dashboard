@@ -1,6 +1,6 @@
 {
  "schema": "v2",
- "generatedAt": "2026-12-22 00:11",
+ "generatedAt": "2026-12-22 18:28",
  "date": "2026-12-21",
  "market": [
   {
@@ -6823,5 +6823,29 @@
     "src": "wind"
    }
   ]
+ },
+ "alert": {
+  "level": 0,
+  "tracks": [],
+  "title": "盘面平稳",
+  "signals": [],
+  "degraded": [
+   "指数行情未采集到当日，大小盘背离判定降级"
+  ],
+  "phase": "主升",
+  "score": 82,
+  "flow": 211.3,
+  "breadth": {
+   "up": 4714,
+   "down": 777,
+   "upRatio": 85.8
+  },
+  "indices": [],
+  "spread": {
+   "ls": null,
+   "50cyb": null
+  },
+  "date": "2026-12-21",
+  "src": null
  }
 }
