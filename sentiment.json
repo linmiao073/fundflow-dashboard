@@ -1,35 +1,35 @@
 {
- "date": "20261222",
- "generatedAt": "2026-12-22T11:10:40.163Z",
+ "date": "20261223",
+ "generatedAt": "2026-12-23T11:03:40.519Z",
  "source": "ths-pool + em-comprehensive(manual)",
- "ztCount": 31,
- "dtCount": 28,
+ "ztCount": 32,
+ "dtCount": 35,
  "zbCount": null,
  "zbr": null,
- "maxLbc": 4,
+ "maxLbc": 5,
  "lianban": 13,
  "lbcHist": {
-  "1": 18,
+  "1": 19,
   "2": 11,
-  "3": 1,
-  "4": 1
+  "4": 1,
+  "5": 1
  },
  "high": [
   {
    "name": "粤宏远A",
    "code": "000573",
-   "lbc": 4,
-   "fbt": "1797902700",
-   "fund": 205126600,
+   "lbc": 5,
+   "fbt": "1797989400",
+   "fund": 234036240,
    "board": "",
    "zbc": 0
   },
   {
-   "name": "凯撒旅业",
-   "code": "000796",
-   "lbc": 3,
-   "fbt": "1797903012",
-   "fund": 90975989,
+   "name": "三星新材",
+   "code": "603578",
+   "lbc": 4,
+   "fbt": "1797989987",
+   "fund": 5397169.8,
    "board": "",
    "zbc": 1
   }
@@ -37,16 +37,16 @@
  "boardTop": [],
  "lbBoardTop": [],
  "dtBoardTop": [],
- "reopen": 17,
+ "reopen": 20,
  "breadth": {
-  "up": 1081,
-  "down": 4404,
+  "up": 717,
+  "down": 4815,
   "flat": null
  },
  "phase": "冰点",
- "phaseReason": "涨停 31 家、连板 13 只、最高 4 板；跌停 28 家；全市场 1081 涨 / 4404 跌。炸板数据备用源缺失，封板质量按中性计。",
- "score": 37,
- "prevZT": 86,
- "dZT": -55,
- "ztPct": -64
+ "phaseReason": "涨停 32 家、连板 13 只、最高 5 板；跌停 35 家；全市场 717 涨 / 4815 跌。炸板数据备用源缺失，封板质量按中性计。",
+ "score": 39,
+ "prevZT": 31,
+ "dZT": 1,
+ "ztPct": 3.2
 }
