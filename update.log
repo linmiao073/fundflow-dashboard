@@ -889,3 +889,87 @@
 [2026-12-14 16:01:39] push gh-pages: To https://github.com/linmiao073/fundflow-dashboard.git
 [2026-12-14 16:01:39] push gh-pages:    25dc4a7..71741a7  main -> gh-pages
 [2026-12-14 16:01:39] === done ===
+
+===== manual E2E test 2026-12-23 19:10:16 =====
+[2026-12-23 19:10:18] sandbox base = 443d029cf52a32ab98529bf54f395ce1
+[2026-12-23 19:10:18] === start ===
+[2026-12-23 19:10:18] zt: 20261223 娑ㄥ仠=32 杩炴澘=13 鏈€楂?5 鐐告澘=20 棰樻潗璇?96 棣栦綅=鈥滅緤鈥濆瓧杈坸2
+[2026-12-23 19:10:29] risk: risk scan done: 32 pool, 4 warned, fail 0
+[2026-12-23 19:10:29] risk:   [high] 603578 涓夋槦鏂版潗 鈥?椋庨櫓鎻愮ず/婢勬竻路璇夎/浠茶路澶勭綒/绔嬫
+[2026-12-23 19:10:29] risk:   [high] 002086 涓滄柟娴锋磱 鈥?椋庨櫓鎻愮ず/婢勬竻路澶勭綒/绔嬫路璇夎/浠茶
+[2026-12-23 19:10:29] risk:   [mid] 002191 鍔插槈鑲′唤 鈥?鍑忔寔/鍐荤粨
+[2026-12-23 19:10:29] risk:   [mid] 002005 寰疯豹娑﹁揪 鈥?璇夎/浠茶
+[2026-12-23 19:10:29] concept: mode=full
+[2026-12-23 19:10:29] concept:   conceptMap retry 1: gnSection not found len=404
+[2026-12-23 19:10:31] concept:   conceptMap retry 2: gnSection not found len=404
+[2026-12-23 19:10:36] concept:   conceptMap retry 3: gnSection not found len=404
+[2026-12-23 19:10:42] concept:   !! 姒傚康姒滃彇涓嶅埌锛屾部鐢ㄤ笂娆℃竻鍗?310 涓?concepts: 310 閲忓瓙: 885730:閲忓瓙绉戞妧
+[2026-12-23 19:11:09] concept:   50/310 ...
+[2026-12-23 19:11:35] concept:   100/310 ...
+[2026-12-23 19:12:02] concept:   150/310 ...
+[2026-12-23 19:12:29] concept:   200/310 ...
+[2026-12-23 19:13:01] concept:   250/310 ...
+[2026-12-23 19:13:48] concept:   300/310 ...
+[2026-12-23 19:13:53] concept: done items=310 (+hot 0) fail=0 date=2026-12-23 size=8.24MB
+[2026-12-23 19:13:53] trade date = 20261223
+[2026-12-23 19:13:56] breadth: ok 2026-12-23 boards 90 up 717 down 4815 ratio 13.0
+[2026-12-23 19:13:56] breadth:   閾惰         up 40 dn  0  1.18%  闀挎矙閾惰
+[2026-12-23 19:13:56] breadth:   鐜娌荤悊       up 25 dn 80  -1.98%  椤烘帶鍙戝睍
+[2026-12-23 19:13:56] breadth:   瀹跺眳鐢ㄥ搧       up 23 dn 75  -0.99%  瀹惰仈绉戞妧
+[2026-12-23 19:13:56] breadth:   姹借溅闆堕儴浠?     up 22 dn254  -2.45%  缁挎帶浼犲姩
+[2026-12-23 19:13:56] breadth:   閫氱敤璁惧       up 22 dn233  -3.09%  閾埄杈?
+[2026-12-23 19:13:56] breadth:   鍏矾閾佽矾杩愯緭     up 20 dn 10  -0.02%  鐨栭€氶珮閫?
+[2026-12-23 19:13:56] breadth:   娓彛鑸繍       up 18 dn 17  0.05%  瀹佹尝娓?
+[2026-12-23 19:13:56] breadth:   鍖栧鍒跺搧       up 18 dn166  -2.17%  闀垮崕鍖栧
+[2026-12-23 19:13:56] breadth: -- 鏈€寮?--
+[2026-12-23 19:13:56] breadth:   姹借溅闆堕儴浠?     up 22 dn254  -2.45%
+[2026-12-23 19:13:56] breadth:   閫氱敤璁惧       up 22 dn233  -3.09%
+[2026-12-23 19:13:56] breadth:   鍗婂浣?       up 10 dn180  -3.54%
+[2026-12-23 19:13:56] breadth:   涓撶敤璁惧       up 17 dn185  -2.7%
+[2026-12-23 19:13:56] breadth:   鍖栧鍒跺搧       up 18 dn166  -2.17%
+[2026-12-23 19:14:00] ths: limit_up_pool skip: status_code=-1
+[2026-12-23 19:14:00] ths: date=20261223 themes=12 xuanxue=2 boardTheme=2 dtBoards=6 shortReason=False
+[2026-12-23 19:14:00] ths: top: 绮ゆ腐婢冲ぇ婀惧尯 9娑ㄥ仠/3杩炴澘 5澶?鏉? 鏂拌兘婧愭苯杞?7娑ㄥ仠/3杩炴澘 4澶?鏉? 鍗庝负姒傚康 5娑ㄥ仠/3杩炴澘 4澶?鏉? 鏈哄櫒浜烘蹇?6娑ㄥ仠/2杩炴澘 2澶?鏉? 涓撶簿鐗规柊 6娑ㄥ仠/2杩炴澘 5澶?鏉? 涓€甯︿竴璺?4娑ㄥ仠/3杩炴澘 4澶?鏉?
+[2026-12-23 19:14:00] ths: 鐜勫: 涔濋槼鑲′唤(1銆佹嵁2026骞?鏈?0鏃ヨ偂绁ㄤ氦鏄撳紓甯告尝鍔ㄥ叕鍛婏紝鍏徃涓昏惀), 涓滄柟娴锋磱(1銆佹嵁2026骞?1鏈?7鏃ヤ簰鍔ㄦ槗锛屽叕鍙镐富钀ヤ笟鍔″垎涓烘捣娲?
+[2026-12-23 19:14:00] pool: pool=32 -> zt_pool_20261223.json
+[2026-12-23 19:14:00] sent(local): {"zt":32,"dt":24,"lb":13,"max":5,"reopen":20,"up":717,"down":4815,"phase":"鍐扮偣","score":39,"prevZT":31}
+[2026-12-23 19:14:03] flow: C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\collect_node2.js:37
+[2026-12-23 19:14:03] flow:   if (!klineHost) throw new Error('kline host unavailable');
+[2026-12-23 19:14:03] flow:                         ^
+[2026-12-23 19:14:03] flow: System.Management.Automation.RemoteException
+[2026-12-23 19:14:03] flow: Error: kline host unavailable
+[2026-12-23 19:14:03] flow:     at C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\collect_node2.js:37:25
+[2026-12-23 19:14:03] flow: System.Management.Automation.RemoteException
+[2026-12-23 19:14:03] flow: Node.js v22.23.2
+[2026-12-23 19:14:03] flowCount=495
+[2026-12-23 19:14:03] strength: ok 20261223 boards 12 groups 7 hy 1 pool 32
+[2026-12-23 19:14:03] strength: -- 鏄庣粏棰樻潗 --
+[2026-12-23 19:14:03] strength:   绮ゆ腐婢冲ぇ婀惧尯       score100  9娑ㄥ仠  3杩炴澘 5澶?鏉?  榫欏ご 绮ゅ畯杩淎 5鏉?tags=3
+[2026-12-23 19:14:03] strength:   閿傜數姹犳蹇?       score 82  5娑ㄥ仠  2杩炴澘 5澶?鏉?  榫欏ご 绮ゅ畯杩淎 5鏉?tags=3
+[2026-12-23 19:14:03] strength:   鍒涙姇           score 81  4娑ㄥ仠  3杩炴澘 5澶?鏉?  榫欏ご 绮ゅ畯杩淎 5鏉?tags=3
+[2026-12-23 19:14:03] strength:   涓撶簿鐗规柊         score 76  6娑ㄥ仠  2杩炴澘 5澶?鏉?  榫欏ご 涓夋槦鏂版潗 4鏉?tags=1
+[2026-12-23 19:14:03] strength:   鏂拌兘婧愭苯杞?       score 55  7娑ㄥ仠  3杩炴澘 4澶?鏉?  榫欏ご 骞夸笢楦垮浘 2鏉?tags=5
+[2026-12-23 19:14:03] strength:   鑺墖姒傚康         score 50  7娑ㄥ仠  1杩炴澘 3澶?鏉?  榫欏ご 鎭掑疂鑲′唤 2鏉?tags=4
+[2026-12-23 19:14:03] strength:   鏈哄櫒浜烘蹇?       score 49  6娑ㄥ仠  2杩炴澘 2澶?鏉?  榫欏ご 骞夸笢楦垮浘 2鏉?tags=5
+[2026-12-23 19:14:03] strength:   鍗庝负姒傚康         score 47  5娑ㄥ仠  3杩炴澘 4澶?鏉?  榫欏ご 鎭掑疂鑲′唤 2鏉?tags=4
+[2026-12-23 19:14:03] strength:   鍖哄潡閾?         score 45  5娑ㄥ仠  2杩炴澘 4澶?鏉?  榫欏ご 鎭掑疂鑲′唤 2鏉?tags=4
+[2026-12-23 19:14:03] strength:   涓€甯︿竴璺?        score 44  4娑ㄥ仠  3杩炴澘 4澶?鏉?  榫欏ご 鎭掑疂鑲′唤 2鏉?tags=4
+[2026-12-23 19:14:03] strength: -- 鍚堝苟鍚庝富绾跨粍 --
+[2026-12-23 19:14:03] strength:   绮ゆ腐婢冲ぇ婀惧尯       score100 13娑ㄥ仠  7杩炴澘 鏈€楂?鏉?榫欏ご 绮ゅ畯杩淎 5鏉?瀛?鍒涙姇,鍗庝负姒傚康,鍖哄潡閾?涓€甯︿竴璺?鍨冨溇鍒嗙被
+[2026-12-23 19:14:03] strength:   閿傜數姹犳蹇?       score 65  5娑ㄥ仠  2杩炴澘 鏈€楂?鏉?榫欏ご 绮ゅ畯杩淎 5鏉?瀛?-
+[2026-12-23 19:14:03] strength:   涓撶簿鐗规柊         score 60  6娑ㄥ仠  2杩炴澘 鏈€楂?鏉?榫欏ご 涓夋槦鏂版潗 4鏉?瀛?-
+[2026-12-23 19:14:03] strength:   鏂拌兘婧愭苯杞?       score 44  7娑ㄥ仠  3杩炴澘 鏈€楂?鏉?榫欏ご 鑻辨礇鍗?2鏉?瀛?-
+[2026-12-23 19:14:03] strength:   鑺墖姒傚康         score 40  7娑ㄥ仠  1杩炴澘 鏈€楂?鏉?榫欏ご 鎭掑疂鑲′唤 2鏉?瀛?-
+[2026-12-23 19:14:03] strength:   鏈哄櫒浜烘蹇?       score 39  6娑ㄥ仠  2杩炴澘 鏈€楂?鏉?榫欏ご 鑻辨礇鍗?2鏉?瀛?-
+[2026-12-23 19:14:03] strength:   娴峰场涓ゅ哺         score 33  4娑ㄥ仠  2杩炴澘 鏈€楂?鏉?榫欏ご 瀹夎椋熷搧 2鏉?瀛?-
+[2026-12-23 19:14:03] strength: -- 琛屼笟 --
+[2026-12-23 19:14:03] strength:   鍏朵粬         score100 32娑ㄥ仠 榫欏ご 绮ゅ畯杩淎 5鏉?
+[2026-12-23 19:14:03] strength: -- 楂樺害 --
+[2026-12-23 19:14:03] strength:   5鏉?1瀹? 绮ゅ畯杩淎(澶氶鏉惵?
+[2026-12-23 19:14:03] strength:   4鏉?1瀹? 涓夋槦鏂版潗(涓撶簿鐗规柊)
+[2026-12-23 19:14:03] strength:   2鏉?11瀹? 鑻辨礇鍗?澶氶鏉惵?銆佸箍涓滈缚鍥?澶氶鏉惵?銆佽挋濞滀附鑾?绮ゆ腐婢冲ぇ婀惧尯)銆佹亽瀹濊偂浠?澶氶鏉惵?銆佺埍涓藉灞?-)銆佸痉璞鼎杈?鏂拌兘婧愭苯杞?
+[2026-12-23 19:14:03] kline: mode=refresh lmt=NaN total=496 todo=0
+[2026-12-23 19:14:03] kline: done boards=0 new=0 fail=0 size=0.00MB
+[2026-12-23 19:14:04] push main: fatal: not a git repository (or any of the parent directories): .git
+[2026-12-23 19:14:04] push gh-pages: fatal: not a git repository (or any of the parent directories): .git
+[2026-12-23 19:14:04] === done (flowOK=True, date=20261223) ===
