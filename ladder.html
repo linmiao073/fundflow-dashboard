@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#07090e" />
+<title>连板梯队 · A股资金流</title>
+<script>try{var t=localStorage.getItem('ff-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+<script src="data.js"></script>
+<script src="ladder.js"></script>
+<script src="assets/base.js"></script>
+<script>
+(function(){
+  const {D,$,fmt,num,cls,esc,mount} = window.APP;
+  const L = window.LADDER || null;
+  const B = mount({
+    page:'ladder.html', title:'连板梯队 · 逐日高度', minimal:true,
+    dateText: L ? (L.window.label + ' · ' + L.window.days + ' 个交易日 · 生成于 ' + L.generated) : '数据未生成',
+    badges: L ? [`<span class="badge acc">最高 ${L.head.maxLbc} 板</span>`,
+                 `<span class="badge warn">${esc(L.head.tag)}</span>`] : [],
+  });
+
+  if (!L || !L.rows || !L.rows.length) {
+    B.innerHTML = '<div class="card"><div class="empty">梯队数据未生成。运行 python build_ladder.py 后刷新。</div></div>';
+    return;
+  }
+
+  const h = L.head, W = L.window, rows = L.rows.slice().reverse();  // 新 → 旧
+  const promo = h.promo || {};
+  const levels = L.levels || [1,2,3,4,5,6];
+  const todayMax = h.maxLbc;
+
+  /* ---------- 头部：日期 | 高度·龙头 | 一句话 ---------- */
+  const lead = h.leader ? `${esc(h.leader.name)}` : '—';
+  const head = `<div class="lad-hero">
+      <div class="lh-top">
+        <div class="lh-d"><b>${esc(h.date)}</b><span>${esc(h.wd)}</span></div>
+        <div class="lh-h"><span class="chip acc">高度 ${h.maxLbc} 板</span><b>${lead}</b>${h.leader && h.leader.why ? `<i>${esc(h.leader.why)}</i>` : ''}</div>
+        <div class="lh-t ${h.tagCls}">${esc(h.tag)}</div>
+      </div>
+      <div class="lh-k">
+        <span>涨停 <b>${h.zt}</b> 家<em>${h.dzt >= 0 ? '+' : ''}${h.dzt}</em></span>
+        <span>连板 <b>${h.lb}</b> 只<em>接口口径 ${h.lbRaw == null ? '—' : h.lbRaw}</em></span>
+        <span>昨日连板留存 <b class="${promo.rate >= 40 ? 'up' : 'dn'}">${promo.rate == null ? '—' : promo.rate + '%'}</b>（${promo.cont || 0}/${promo.prev || 0}）</span>
+        <span>断板 <b>${(L.broken || []).length}</b> 只</span>
+      </div>
+      <div class="lh-sub">${esc(W.label)} 连板高度 · ${W.days} 个交易日 · 1 板列只放「次日晋 2 板」的首板</div>
+    </div>`;
+
+  /* ---------- 矩阵 ---------- */
+  const hd = `<tr><th class="c0">日期</th>${levels.map(k => `<th>${k}板</th>`).join('')}</tr>`;
+  const body = rows.map(r => {
+    const tds = levels.map(k => {
+      const arr = (r.cells && r.cells[k]) || [];
+      if (!arr.length) return `<td class="em"></td>`;
+      const hi = (k === r.max) && r.max >= 2;
+      const names = arr.map((x, i) => {
+        const tip = [x.why, x.amt ? '封单 ' + x.amt + ' 亿' : '', x.fbt ? '首封 ' + x.fbt : '', x.rec ? '回封' : '']
+          .filter(Boolean).join(' · ');
+        return `<span class="s${i >= 2 ? ' x' : ''}" title="${esc(x.n + ' · ' + k + '板' + (tip ? ' · ' + tip : ''))}">${esc(x.n)}${x.rec ? '<em>回</em>' : ''}</span>`;
+      }).join('');
+      const extra = arr.length > 2 ? `<span class="mo">+${arr.length - 2}</span>` : '';
+      return `<td class="lv${k}${hi ? ' hi' : ''}">${hi ? '<i class="ar">▲</i>' : ''}${names}${extra}</td>`;
+    }).join('');
+    return `<tr class="${r.d === W.end ? 'now' : ''}">
+      <td class="c0" title="涨停 ${r.zt} 家 / 连板 ${r.lb} 只"><b>${esc(r.md)}</b><span>${esc(r.wd)}</span><i>${r.zt}·${r.lb}</i></td>${tds}</tr>`;
+  }).join('');
+
+  /* ---------- 在板链条 / 今日断板 ---------- */
+  const alive = (L.chains || []).filter(x => x.alive).slice(0, 14);
+  const brk = L.broken || [];
+  const chainHtml = alive.length ? `<div class="t3c">${alive.map(x =>
+    `<span class="chip acc" title="${esc(x.theme || '')}">${esc(x.name)} <b>${x.hi}</b>板<i class="ct">${x.start}起</i></span>`).join('')}</div>`
+    : '<div class="empty">今日无连板在板</div>';
+  const brkHtml = brk.length ? `<div class="t3c">${brk.map(x =>
+    `<span class="chip dn">${esc(x.name)} ${x.lbc}板断</span>`).join('')}</div>` : '<div class="empty">昨日连板全部晋级</div>';
+
+  B.innerHTML = `
+    ${head}
+    <div class="card">
+      <div class="card-h"><h2>连板梯队</h2>
+        <div class="ch-r"><em>点「展开」看每格全部个股</em>
+        <button class="lad-btn" id="ladBtn" type="button">展开全部</button></div></div>
+      <div class="lad-scroll">
+        <table class="lad"><thead>${hd}</thead><tbody>${body}</tbody></table>
+      </div>
+      <div class="legend-inline" style="margin-top:8px">
+        <span class="up">▲ 当日最高板</span><span>底色越深＝板数越高</span><span class="dim">日期下小字＝涨停·连板家数</span><span class="dim">＋n＝还有 n 只，展开可见「回」＝回封</span>
+      </div>
+      <div class="note" style="margin-top:8px">
+        斜着看＝一只票的连板路径（如 粤宏远A：12.17 首板 → 12.18 二板 → 12.23 五板）；横着看＝当日梯队结构。
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>在板链条</h2><em>今日仍在连板 · 按高度</em></div>
+      ${chainHtml}
+      <div class="card-h" style="margin-top:14px"><h2>昨日断板</h2><em>昨天连板、今天没封住</em></div>
+      ${brkHtml}
+    </div>
+
+    <div class="card tight">
+      <div class="card-h"><h2>口径</h2><em>可复现</em></div>
+      <div class="note">${esc(L.caliber)}</div>
+    </div>`;
+
+  const btn = $('ladBtn');
+  if (btn) btn.onclick = () => {
+    const on = document.body.classList.toggle('lad-all');
+    btn.textContent = on ? '收起' : '展开全部';
+  };
+})();
+</script>
+</body>
+</html>

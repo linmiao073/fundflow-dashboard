@@ -24,6 +24,7 @@ fundflow/                          # 站点（git 仓库）
 ├─ index.html                      # 今日整体
 ├─ huisu.html                      # 近几日回顾
 ├─ duanxian.html                   # 短线情绪
+├─ ladder.html                     # 连板梯队矩阵（日期 × 板数）
 ├─ fishpond.html                   # 养鱼池
 ├─ qushi.html                      # 趋势波段
 ├─ guojia.html                     # 国家队/ETF
@@ -36,8 +37,10 @@ fundflow/                          # 站点（git 仓库）
 ├─ sentiment.json                  # 当日情绪原始数据（collect_sentiment.js 输出）
 ├─ sentiment_history.json          # 情绪历史
 ├─ fishpond.json / fishpond.js     # 养鱼池数据（window.FISH）
+├─ ladder.json / ladder.js         # 连板梯队矩阵（window.LADDER，build_ladder.py 输出）
 ├─ export_data.py                  # 原始库 → data.js/data.json
 ├─ build_fishpond.py               # 新浪行业 → fishpond.json/js
+├─ build_ladder.py                 # 涨停池历史 → ladder.json/js（逐日自算连板高度）
 ├─ update_site.ps1                 # 每日更新总入口
 ├─ update.log                      # 运行日志
 ├─ .nojekyll                       # 关闭 GitHub Pages 的 Jekyll
@@ -169,6 +172,20 @@ workspace-stockexpert/
 - 取 TOP20，每板块取池内最强 3 只（涨幅优先、成交额过滤）
 - 连涨天数读 `data/fishpond_history.json`
 - 产出 `fishpond.json` 与 `fishpond.js`（`window.FISH`，为了 `file://` 本地打开也不跨域）
+
+### 3.8 连板梯队矩阵：`build_ladder.py`
+
+- 输入：工作区 `data/zt_ths_YYYYMMDD.json`（同花顺涨停池逐日快照，`fetch_ths_zt.js` 可按日期回补）
+- **连板高度逐日自算**：`今天 = 昨天 + 1`（昨天在这只票的涨停池里），否则重置为 1。
+  接口 `high_days` 里的「N 天 M 板」是 N 天内 M 板，不等于连板，直接拿来当高度会把反包串成斜线。
+  因此出现过断板再涨停的票（反包）在本表记 1 板；本表「连板 N 只」小于短线页的接口口径。
+- 链条：窗口内曾到 2 板及以上的票，取最近一段连续涨停，记 `start`（首板日）/`end`/`hi`/`alive`/`broke`。
+- 格子：2 板以上全留；1 板只留「次日真的晋到 2 板」的首板（斜线起点）；每格按封单额排序，
+  默认展示前 2 只、其余用「＋n」折叠。不计 ST / 退市整理。
+- 头部：`maxLbc` + 龙头（同高度里封单最大）+ 一句话（高度/连板/涨停的环比：高度打开 / 修复只来一半 / 接力修复 / 退潮未止 / 分歧中继）
+- 晋级率：昨日连板票今天仍在涨停池的比例；断板：昨日连板、今天不在池子
+- 产出 `ladder.json` 与 `ladder.js`（`window.LADDER`），窗口默认 23 个交易日（`--days N` 可改）
+- 每天由 `update_site.ps1` A 链回补 26 个交易日（已有文件跳过），C 链重建页面数据
 
 ---
 
@@ -313,6 +330,7 @@ workspace-stockexpert/
 | `index.html` | A股资金流 · 今日整体 | 4 个 KPI（今日/近5日/流入流出板块数/第一主线）、近 30 日柱状、市场状态与宽度、全市涨跌家数（板块榜）、今日流入/流出 TOP12 |
 | `huisu.html` | 近几日回顾 · 大盘资金流向 | 近 10 日净流入柱 + 累计线、逐日明细表、近 5/10 日板块累计 TOP12（chip 切换） |
 | `duanxian.html` | 短线情绪 · 涨停题材 | 情绪分与阶段、连板高度分布、题材主线榜、板块强度与龙头、玄学炒作、涨停板块 TOP10、连板板块、高位板梯队、跌停/退潮板块 |
+| `ladder.html` | 连板梯队 · 逐日高度 | 日期 × 板数矩阵（斜线＝同一只票的连板路径）、头部「日期 / 高度·龙头 / 一句话」、涨停·连板·昨日连板留存·断板、在板链条与昨日断板 |
 | `fishpond.html` | 养鱼池 · 板块活跃度 TOP20 | 板块排名 + 每板块鱼池格（最强 3 只、红绿强度牌、连涨标记） |
 | `qushi.html` | 趋势波段 · 主线与板块资金 | 主线监控（题材 × 行业印证）、今日与 12 日板块资金榜、旧口径行业候选、已退潮 |
 | `guojia.html` | 国家队 · ETF 申赎与宽基资金 | ETF 净申购 4 个页签（全A/宽基/行业/黄金）、沪深300ETF 主力净流入、每支 ETF 缩略图与热力图、监控 ETF 明细、个股 TOP10 |
@@ -399,6 +417,7 @@ node scripts\collect_etf_share.js      # ETF 份额快照
 python scripts\collect_etf_share_hist.py <今天-12天> <今天>
 python scripts\build_etf_subflow.py    # 净申购
 python build_fishpond.py               # 养鱼池
+python build_ladder.py                 # 连板梯队矩阵（近 23 个交易日）
 python export_data.py                  # data.js / data.json
 git add -A
 git commit -m "data: <日期> fund flow update"

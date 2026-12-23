@@ -61,6 +61,9 @@ if ($ztFile -and $ztFile.Name -match "zt_ths_(\d{8})") {
 }
 Log "trade date = $YMD"
 
+# 连板梯队历史回补：已有文件的日期会跳过，只补缺口（近 26 个交易日＝页面上 23 日矩阵的原料）
+& node "scripts\fetch_ths_zt.js" $YMD 26 2>&1 | ForEach-Object { Log "zt-hist: $_" }
+
 # ---------------- B. 备用链（东财 push2 直连被封，改用同花顺/本地口径；失败不阻塞） ----------------
 # 1) 涨跌家数（同花顺行业页 HTML，可达）
 & python "$WS\scripts\collect_breadth.py" 2>&1 | ForEach-Object { Log "breadth: $_" }
@@ -98,6 +101,7 @@ $d1 = (Get-Date).ToString("yyyy-MM-dd")
 # ---------------- C. 站点构建 ----------------
 Set-Location $SITE
 & python "build_themes3.py" 2>&1 | ForEach-Object { Log "themes3: $_" }
+& python "build_ladder.py" 2>&1 | ForEach-Object { Log "ladder: $_" }
 & python "build_fishpond.py" 2>&1 | ForEach-Object { Log "fish: $_" }
 & python "build_bottom.py" 2>&1 | ForEach-Object { Log "bottom: $_" }
 & python "export_data.py" 2>&1 | ForEach-Object { Log "export: $_" }

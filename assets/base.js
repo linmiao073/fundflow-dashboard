@@ -25,6 +25,7 @@
     ['index.html', '今日整体'],
     ['huisu.html', '近几日'],
     ['duanxian.html', '短线情绪'],
+    ['ladder.html', '连板梯队'],
     ['qushi.html', '趋势波段'],
     ['dibu.html', '底部启动'],
     ['fishpond.html', '养鱼池'],
