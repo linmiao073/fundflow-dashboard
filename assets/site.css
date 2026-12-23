@@ -546,8 +546,8 @@ footer b{color:var(--dim)}
 .lad td.lv4{background:rgba(242,85,92,.13)}
 .lad td.lv5{background:rgba(242,85,92,.17)}
 .lad td.lv6,.lad td.lv7,.lad td.lv8,.lad td.lv9{background:rgba(242,85,92,.21)}
-.lad tr.now td{background-color:rgba(91,140,255,.07)}
-.lad tr.now td.c0{border-left:2px solid var(--acc);padding-left:3px}
+.lad tr.now td{box-shadow:inset 0 1px 0 rgba(91,140,255,.22),inset 0 -1px 0 rgba(91,140,255,.22)}
+.lad tr.now td.c0{background:rgba(91,140,255,.10);border-left:2px solid var(--acc);padding-left:3px;box-shadow:none}
 .lad td.hi{background:rgba(243,178,63,.16);box-shadow:inset 0 0 0 1px rgba(243,178,63,.35)}
 .lad td.hi .s{color:var(--warn);font-weight:600}
 body:not(.lad-all) .lad .s.x{display:none}
