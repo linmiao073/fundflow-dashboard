@@ -64,6 +64,8 @@ Log "trade date = $YMD"
 # ---------------- B. 备用链（东财 push2 直连被封，改用同花顺/本地口径；失败不阻塞） ----------------
 # 1) 涨跌家数（同花顺行业页 HTML，可达）
 & python "$WS\scripts\collect_breadth.py" 2>&1 | ForEach-Object { Log "breadth: $_" }
+# 1b) 宽基/大小盘指数兜底（东财延时行情；Wind 连接器无法在计划任务里调用）
+& python "$WS\scripts\emit_em_index.py" 2>&1 | ForEach-Object { Log "index(em): $_" }
 # 2) 题材榜（同花顺 block_top，免 token）+ 池文件转换 + 本地情绪重建
 & python "$WS\scripts\collect_ths.py" 2>&1 | ForEach-Object { Log "ths: $_" }
 & node "$WS\scripts\build_pool_local.js" $YMD 2>&1 | ForEach-Object { Log "pool: $_" }
