@@ -973,3 +973,90 @@
 [2026-12-23 19:14:04] push main: fatal: not a git repository (or any of the parent directories): .git
 [2026-12-23 19:14:04] push gh-pages: fatal: not a git repository (or any of the parent directories): .git
 [2026-12-23 19:14:04] === done (flowOK=True, date=20261223) ===
+
+===== acceptance run 2026-12-23 19:17:55 =====
+[2026-12-23 19:17:56] sandbox base = 443d029cf52a32ab98529bf54f395ce1
+[2026-12-23 19:17:56] === start ===
+[2026-12-23 19:17:56] zt: 20261223 涨停=32 连板=13 最高=5 炸板=20 题材词=96 首位=“羊”字辈x2
+[2026-12-23 19:18:08] risk: risk scan done: 32 pool, 4 warned, fail 0
+[2026-12-23 19:18:08] risk:   [high] 603578 三星新材 — 风险提示/澄清·诉讼/仲裁·处罚/立案
+[2026-12-23 19:18:08] risk:   [high] 002086 东方海洋 — 风险提示/澄清·处罚/立案·诉讼/仲裁
+[2026-12-23 19:18:08] risk:   [mid] 002191 劲嘉股份 — 减持/冻结
+[2026-12-23 19:18:08] risk:   [mid] 002005 德豪润达 — 诉讼/仲裁
+[2026-12-23 19:18:08] concept: mode=full
+[2026-12-23 19:18:08] concept:   conceptMap retry 1: gnSection not found len=404
+[2026-12-23 19:18:10] concept:   conceptMap retry 2: gnSection not found len=404
+[2026-12-23 19:18:14] concept:   conceptMap retry 3: gnSection not found len=404
+[2026-12-23 19:18:21] concept:   !! 概念榜取不到，沿用上次清单 310 个
+[2026-12-23 19:18:21] concept: concepts: 310 量子: 885730:量子科技
+[2026-12-23 19:18:48] concept:   50/310 ...
+[2026-12-23 19:19:14] concept:   100/310 ...
+[2026-12-23 19:19:39] concept:   150/310 ...
+[2026-12-23 19:20:07] concept:   200/310 ...
+[2026-12-23 19:20:40] concept:   250/310 ...
+[2026-12-23 19:21:04] concept:   300/310 ...
+[2026-12-23 19:21:08] concept: done items=307 (+hot 1) fail=4 date=2026-12-23 size=7.33MB
+[2026-12-23 19:21:08] concept: failed: 消毒剂 | 海南自贸区 | 国资云 | 统一大市场
+[2026-12-23 19:21:08] trade date = 20261223
+[2026-12-23 19:21:10] breadth: ok 2026-12-23 boards 90 up 717 down 4815 ratio 13.0
+[2026-12-23 19:21:10] breadth:   银行         up 40 dn  0  1.18%  长沙银行
+[2026-12-23 19:21:10] breadth:   环境治理       up 25 dn 80  -1.98%  顺控发展
+[2026-12-23 19:21:10] breadth:   家居用品       up 23 dn 75  -0.99%  家联科技
+[2026-12-23 19:21:10] breadth:   汽车零部件      up 22 dn254  -2.45%  绿控传动
+[2026-12-23 19:21:10] breadth:   通用设备       up 22 dn233  -3.09%  铭利达
+[2026-12-23 19:21:10] breadth:   公路铁路运输     up 20 dn 10  -0.02%  皖通高速
+[2026-12-23 19:21:10] breadth:   港口航运       up 18 dn 17  0.05%  宁波港
+[2026-12-23 19:21:10] breadth:   化学制品       up 18 dn166  -2.17%  长华化学
+[2026-12-23 19:21:10] breadth: -- 最弱 --
+[2026-12-23 19:21:10] breadth:   汽车零部件      up 22 dn254  -2.45%
+[2026-12-23 19:21:10] breadth:   通用设备       up 22 dn233  -3.09%
+[2026-12-23 19:21:10] breadth:   半导体        up 10 dn180  -3.54%
+[2026-12-23 19:21:10] breadth:   专用设备       up 17 dn185  -2.7%
+[2026-12-23 19:21:10] breadth:   化学制品       up 18 dn166  -2.17%
+[2026-12-23 19:21:10] index(em): index_market(em) items= 4 breadth= {'up': 717, 'down': 4815, 'flat': None, 'pct': None}
+[2026-12-23 19:21:14] ths: limit_up_pool skip: status_code=-1
+[2026-12-23 19:21:14] ths: date=20261223 themes=12 xuanxue=2 boardTheme=2 dtBoards=6 shortReason=False
+[2026-12-23 19:21:14] ths: top: 粤港澳大湾区 9涨停/3连板 5天5板, 新能源汽车 7涨停/3连板 4天2板, 华为概念 5涨停/3连板 4天2板, 机器人概念 6涨停/2连板 2天2板, 专精特新 6涨停/2连板 5天4板, 一带一路 4涨停/3连板 4天2板
+[2026-12-23 19:21:14] ths: 玄学: 九阳股份(1、据2026年9月30日股票交易异常波动公告，公司主营), 东方海洋(1、据2026年11月17日互动易，公司主营业务分为海洋)
+[2026-12-23 19:21:15] pool: pool=32 -> zt_pool_20261223.json
+[2026-12-23 19:21:15] sent(local): {"zt":32,"dt":24,"lb":13,"max":5,"reopen":20,"up":717,"down":4815,"phase":"冰点","score":39,"prevZT":31}
+[2026-12-23 19:21:17] flow: C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\collect_node2.js:37
+[2026-12-23 19:21:17] flow:   if (!klineHost) throw new Error('kline host unavailable');
+[2026-12-23 19:21:17] flow:                         ^
+[2026-12-23 19:21:17] flow: System.Management.Automation.RemoteException
+[2026-12-23 19:21:17] flow: Error: kline host unavailable
+[2026-12-23 19:21:17] flow:     at C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\collect_node2.js:37:25
+[2026-12-23 19:21:17] flow: System.Management.Automation.RemoteException
+[2026-12-23 19:21:17] flow: Node.js v22.23.2
+[2026-12-23 19:21:17] flowCount=495
+[2026-12-23 19:21:17] strength: ok 20261223 boards 12 groups 7 hy 1 pool 32
+[2026-12-23 19:21:17] strength: -- 明细题材 --
+[2026-12-23 19:21:17] strength:   粤港澳大湾区       score100  9涨停  3连板 5天5板   龙头 粤宏远A 5板 tags=3
+[2026-12-23 19:21:17] strength:   锂电池概念        score 82  5涨停  2连板 5天5板   龙头 粤宏远A 5板 tags=3
+[2026-12-23 19:21:17] strength:   创投           score 81  4涨停  3连板 5天5板   龙头 粤宏远A 5板 tags=3
+[2026-12-23 19:21:17] strength:   专精特新         score 76  6涨停  2连板 5天4板   龙头 三星新材 4板 tags=1
+[2026-12-23 19:21:17] strength:   新能源汽车        score 55  7涨停  3连板 4天2板   龙头 德豪润达 2板 tags=1
+[2026-12-23 19:21:17] strength:   芯片概念         score 50  7涨停  1连板 3天2板   龙头 恒宝股份 2板 tags=4
+[2026-12-23 19:21:17] strength:   机器人概念        score 49  6涨停  2连板 2天2板   龙头 英洛华 2板 tags=3
+[2026-12-23 19:21:17] strength:   华为概念         score 47  5涨停  3连板 4天2板   龙头 广东鸿图 2板 tags=5
+[2026-12-23 19:21:17] strength:   区块链          score 45  5涨停  2连板 4天2板   龙头 恒宝股份 2板 tags=4
+[2026-12-23 19:21:17] strength:   一带一路         score 44  4涨停  3连板 4天2板   龙头 恒宝股份 2板 tags=4
+[2026-12-23 19:21:17] strength: -- 合并后主线组 --
+[2026-12-23 19:21:17] strength:   粤港澳大湾区       score100 13涨停  7连板 最高5板 龙头 粤宏远A 5板 子:创投,华为概念,区块链,一带一路,垃圾分类
+[2026-12-23 19:21:17] strength:   锂电池概念        score 65  5涨停  2连板 最高5板 龙头 粤宏远A 5板 子:-
+[2026-12-23 19:21:17] strength:   专精特新         score 60  6涨停  2连板 最高4板 龙头 三星新材 4板 子:-
+[2026-12-23 19:21:17] strength:   新能源汽车        score 44  7涨停  3连板 最高2板 龙头 英洛华 2板 子:-
+[2026-12-23 19:21:17] strength:   芯片概念         score 40  7涨停  1连板 最高2板 龙头 恒宝股份 2板 子:-
+[2026-12-23 19:21:17] strength:   机器人概念        score 39  6涨停  2连板 最高2板 龙头 英洛华 2板 子:-
+[2026-12-23 19:21:17] strength:   海峡两岸         score 33  4涨停  2连板 最高2板 龙头 安记食品 2板 子:-
+[2026-12-23 19:21:17] strength: -- 行业 --
+[2026-12-23 19:21:17] strength:   其他         score100 32涨停 龙头 粤宏远A 5板
+[2026-12-23 19:21:17] strength: -- 高度 --
+[2026-12-23 19:21:17] strength:   5板 1家: 粤宏远A(多题材·)
+[2026-12-23 19:21:17] strength:   4板 1家: 三星新材(专精特新)
+[2026-12-23 19:21:17] strength:   2板 11家: 英洛华(多题材·)、广东鸿图(多题材·)、蒙娜丽莎(粤港澳大湾区)、恒宝股份(多题材·)、爱丽家居(-)、德豪润达(新能源汽车)
+[2026-12-23 19:21:17] kline: mode=refresh lmt=NaN total=496 todo=0
+[2026-12-23 19:21:17] kline: done boards=0 new=0 fail=0 size=0.00MB
+[2026-12-23 19:21:19] push main: Everything up-to-date
+[2026-12-23 19:21:21] push gh-pages: Everything up-to-date
+[2026-12-23 19:21:21] === done (flowOK=True, date=20261223) ===

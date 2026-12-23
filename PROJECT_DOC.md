@@ -436,6 +436,15 @@ git push -f origin main:gh-pages
 
 **历史教训**：早期的 15:35/15:45 两个 job 只「采集 + 写报告」，从不执行 `export_data.py`，也从不 git push，所以站点数据长期停在 11-25。重建时务必把「发布」纳入同一个 job，或单独设一个发布 job。
 
+### 9.1 本地 Windows 计划任务（`fundflow-dashboard-update`）
+
+- 触发器：工作日（周一~周五）16:00，`StartWhenAvailable` 开启（错过开机可补跑），电池不限。
+- 动作：系统 `C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File update_site.ps1`，工作目录为站点根目录。
+- **关键坑（2026-12-23 修复）**：pwsh/node/python 只在飞书沙箱 `sandbox_runtime\bases\<hash>\` 下，不在系统 PATH；计划任务是沙箱外会话，裸调 `pwsh.exe` 会报 `0x80070002（文件找不到）`、脚本根本不启动。`update_site.ps1` 启动时自动探测最新 base，把其 `node/python/pwsh` 目录加进 `$env:PATH`；git 一律用 `git -C $SITE` 显式指定仓库目录，不依赖当前工作目录。
+- 交易日取最新 `zt_ths_YYYYMMDD.json` 的日期（节假日不会造新文件），传给 `build_pool_local.js` / `build_sentiment_local.js`，不再用脚本里写死的默认日期。
+- 无人值守拿不到 Wind/妙想连接器：宽基快照由 `scripts/emit_em_index.py` 走东财延时行情兜底（`push2delay`，4 个宽基/大小盘指数）；跌停家数取 `ths_sentiment.emDtCount`（东财 DTPool 口径，不含 ST/北交所/20cm，会偏少，阈值 ≥40 不受影响）。
+- **限制**：任务以 Interactive 登录态运行，电脑关机或未登录不会执行；沙箱 base 哈希若随运行时版本更换，脚本按最新目录自动适配，但若整目录被清理需重跑探测。脱离电脑的云端定时（GitHub Actions）尚未落地，属后续待办。
+
 ---
 
 ## 10. 已知坑与排障
