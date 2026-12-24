@@ -7,7 +7,7 @@
     {
       "code": "000016.SH",
       "name": "上证50",
-      "pct": -0.46,
+      "pct": -0.49,
       "up": null,
       "down": null,
       "flat": null
@@ -15,7 +15,7 @@
     {
       "code": "000300.SH",
       "name": "沪深300",
-      "pct": -0.07,
+      "pct": -0.22,
       "up": null,
       "down": null,
       "flat": null
@@ -23,7 +23,7 @@
     {
       "code": "000852.SH",
       "name": "中证1000",
-      "pct": 1.12,
+      "pct": 1.08,
       "up": null,
       "down": null,
       "flat": null
@@ -31,15 +31,15 @@
     {
       "code": "399006.SZ",
       "name": "创业板指",
-      "pct": 0.51,
+      "pct": 0.34,
       "up": null,
       "down": null,
       "flat": null
     }
   ],
   "breadth": {
-    "up": 3427,
-    "down": 1904,
+    "up": 2604,
+    "down": 2740,
     "flat": null,
     "pct": null
   }
