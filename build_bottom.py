@@ -23,10 +23,10 @@ import re
 import sys
 from datetime import datetime
 
-WS = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..",
+DATA = os.environ.get("FLOW_DATA_DIR") or os.path.join(
+    os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..",
                                  "AppData", "Roaming", "LobsterAI", "openclaw",
-                                 "state", "workspace-stockexpert"))
-DATA = os.path.join(WS, "data")
+                                 "state", "workspace-stockexpert")), "data")
 SITE = os.path.dirname(os.path.abspath(__file__))
 KLINE = os.path.join(DATA, "board_kline.json")
 FLOW = os.path.join(DATA, "flow_history.json")

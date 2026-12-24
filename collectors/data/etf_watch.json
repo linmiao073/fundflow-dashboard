@@ -1,0 +1,21 @@
+{
+  "note": "监控清单（2026-09-11 精简版，用户指定）。group: anchor=国家队锚点(宽基核心), tech=科创/创业板, semi=半导体/芯片, index=指数",
+  "items": [
+    {"secid": "1.510300", "name": "沪深300ETF(华泰柏瑞)", "group": "anchor", "index": false},
+    {"secid": "1.510050", "name": "上证50ETF", "group": "anchor", "index": false},
+
+    {"secid": "1.588000", "name": "科创50ETF(华夏)", "group": "tech", "index": false},
+    {"secid": "1.588080", "name": "科创50ETF(易方达)", "group": "tech", "index": false},
+    {"secid": "0.159915", "name": "创业板ETF(易方达)", "group": "tech", "index": false},
+    {"secid": "0.159952", "name": "创业板ETF(广发)", "group": "tech", "index": false},
+    {"secid": "0.159949", "name": "创业板50ETF(华安)", "group": "tech", "index": false},
+
+    {"secid": "1.512480", "name": "半导体ETF(国联安)", "group": "semi", "index": false},
+    {"secid": "0.159995", "name": "芯片ETF(华夏)", "group": "semi", "index": false},
+    {"secid": "0.159516", "name": "半导体设备ETF(国泰)", "group": "semi", "index": false},
+
+    {"secid": "1.000688", "name": "科创50指数", "group": "index", "index": true},
+    {"secid": "0.399006", "name": "创业板指", "group": "index", "index": true},
+    {"secid": "1.000001", "name": "上证指数", "group": "index", "index": true}
+  ]
+}

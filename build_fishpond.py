@@ -8,9 +8,10 @@
 """
 import json, os, re, time, urllib.request, urllib.parse, math, datetime
 
-SITE = r"C:\Users\game-netease\lobsterai\project\fundflow"
-WS = r"C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert"
-HIST = os.path.join(WS, "data", "fishpond_history.json")
+SITE = os.environ.get("SITE_DIR") or os.path.dirname(os.path.abspath(__file__))
+_DATA = os.environ.get("FLOW_DATA_DIR") or os.path.join(
+    r"C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert", "data")
+HIST = os.path.join(_DATA, "fishpond_history.json")
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0 Safari/537.36"
 H = {"User-Agent": UA, "Referer": "https://finance.sina.com.cn/", "Accept": "*/*"}

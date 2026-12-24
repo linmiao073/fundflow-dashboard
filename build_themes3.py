@@ -35,8 +35,8 @@ import os
 import re
 from datetime import datetime
 
-WS = r"C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert"
-DATA = os.path.join(WS, "data")
+DATA = os.environ.get("FLOW_DATA_DIR") or os.path.join(
+    r"C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert", "data")
 SITE = os.path.dirname(os.path.abspath(__file__))
 
 CONCEPT = os.path.join(DATA, "ths_concepts.json")

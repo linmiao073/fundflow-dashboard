@@ -1,0 +1,96 @@
+// fetch_board_kline.js — 拉取东财 496 个板块的日线历史，供"底部抬升"甄别系统使用
+// 用法: node scripts\fetch_board_kline.js [lmt]   默认 700 根日线（约 2.7 年）
+// 支持断点续跑：已存在的 board_kline.json 会被复用，只补缺失板块。
+const fs = require('fs');
+const path = require('path');
+
+const WS = path.resolve(__dirname, '..');
+const DATA = path.join(WS, 'data');
+const LMT = parseInt(process.argv[2] || '700', 10);
+const REFRESH = process.argv.includes('--refresh');
+const OUT = path.join(DATA, 'board_kline.json');
+
+const H = {
+  'User-Agent':
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0 Safari/537.36',
+  Referer: 'https://data.eastmoney.com/',
+};
+
+const boards = JSON.parse(fs.readFileSync(path.join(DATA, 'boards_cache.json'), 'utf8')).map(
+  (x) => ({ code: x[0], name: x[1] })
+);
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+let out = { updated: new Date().toISOString().slice(0, 10), host: 'push2his', lmt: LMT, boards: {} };
+if (fs.existsSync(OUT)) {
+  try {
+    const old = JSON.parse(fs.readFileSync(OUT, 'utf8'));
+    if (old.lmt === LMT && old.boards) out.boards = old.boards;
+  } catch (e) {}
+}
+
+async function kline(code, lmt) {
+  const u = `https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=90.${code}&klt=101&fqt=1&lmt=${lmt}&end=20500101&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55,f57,f59`;
+  let lastErr = null;
+  for (let t = 0; t < 5; t++) {
+    try {
+      const j = JSON.parse(await (await fetch(u, { headers: H })).text());
+      if (j && j.rc === 0 && j.data && j.data.klines) return j.data.klines;
+      lastErr = 'rc=' + (j && j.rc);
+    } catch (e) {
+      lastErr = e.message;
+    }
+    await sleep(700 * (t + 1));
+  }
+  return { err: lastErr };
+}
+
+(async () => {
+  const todo = REFRESH
+    ? boards.filter((b) => out.boards[b.name])
+    : boards.filter((b) => !out.boards[b.name]);
+  console.log(`mode=${REFRESH ? 'refresh' : 'full'} lmt=${LMT} total=${boards.length} todo=${todo.length}`);
+  let ok = 0,
+    fail = [];
+  const queue = todo.slice();
+
+  async function worker(id) {
+    while (queue.length) {
+      const b = queue.shift();
+      const rows = await kline(b.code, REFRESH ? 40 : LMT);
+      if (!Array.isArray(rows)) {
+        fail.push(b.name + ':' + (rows && rows.err));
+        continue;
+      }
+      if (!rows.length) {
+        fail.push(b.name + ':empty');
+        continue;
+      }
+      let tgt = out.boards[b.name];
+      if (!tgt) tgt = out.boards[b.name] = { code: b.code, date: [], close: [], high: [], low: [], amount: [], pct: [] };
+      for (const r of rows) {
+        const p = r.split(',');
+        const k = tgt.date.indexOf(p[0]);
+        if (k >= 0) {
+          tgt.close[k] = +p[2]; tgt.high[k] = +p[3]; tgt.low[k] = +p[4];
+          tgt.amount[k] = +p[5]; tgt.pct[k] = +p[6];
+        } else {
+          tgt.date.push(p[0]); tgt.close.push(+p[2]); tgt.high.push(+p[3]);
+          tgt.low.push(+p[4]); tgt.amount.push(+p[5]); tgt.pct.push(+p[6]);
+        }
+      }
+      ok++;
+      if (ok % 40 === 0) console.log(`  ${ok}/${todo.length} ...`);
+      fs.writeFileSync(OUT, JSON.stringify(out), 'utf8');
+      await sleep(100);
+    }
+  }
+
+  await Promise.all([worker(1), worker(2), worker(3)]);
+  out.updated = new Date().toISOString().slice(0, 10);
+  fs.writeFileSync(OUT, JSON.stringify(out), 'utf8');
+  const n = Object.keys(out.boards).length;
+  console.log(`done boards=${n} new=${ok} fail=${fail.length} size=${(fs.statSync(OUT).size / 1048576).toFixed(2)}MB`);
+  if (fail.length) console.log('failed: ' + fail.slice(0, 20).join(' | '));
+})();

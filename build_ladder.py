@@ -17,8 +17,8 @@ build_ladder.py — 连板梯队「时间轴矩阵」
 """
 import io, json, os, re, sys, datetime as dt
 
-DATA = r"C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\data"
-SITE = os.path.dirname(os.path.abspath(__file__))
+DATA = os.environ.get("FLOW_DATA_DIR") or r"C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\data"
+SITE = os.environ.get("SITE_DIR") or os.path.dirname(os.path.abspath(__file__))
 TZ = dt.timezone(dt.timedelta(hours=8))
 WD = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"]
 CELL_CAP = 2          # 每格默认显示几只（页面上可一键展开全部）

@@ -11,8 +11,8 @@ import json, os, datetime, sys, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import theme_logic
 
-DATA_DIR = r"C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\data"
-OUT_DIR = r"C:\Users\game-netease\lobsterai\project\fundflow"
+DATA_DIR = os.environ.get("FLOW_DATA_DIR") or r"C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\data"
+OUT_DIR = os.environ.get("SITE_DIR") or os.path.dirname(os.path.abspath(__file__))
 
 BLACK = {"电子","通信","计算机","医药生物","食品饮料","电力设备","机械设备","汽车","房地产","银行",
          "非银金融","国防军工","基础化工","有色金属","钢铁","煤炭","石油石化","公用事业","建筑材料",
