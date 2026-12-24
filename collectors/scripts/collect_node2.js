@@ -34,8 +34,13 @@ const KLINE = ['https://push2delay.eastmoney.com', 'https://push2his.eastmoney.c
       if (j && j.data && j.data.klines) { klineHost = h; break; }
     } catch (e) {}
   }
-  if (!klineHost) throw new Error('kline host unavailable');
-  console.log('klineHost=' + klineHost);
+  if (!klineHost) {
+    // 软降级：健康探测不通也继续，逐项请求容错；拿不到资金流时沿用缓存/上次产物
+    klineHost = KLINE[0];
+    console.log('kline host unavailable, degrade: per-request fallback');
+  } else {
+    console.log('klineHost=' + klineHost);
+  }
 
   // board list: clist if possible, else cache
   let boards = [];

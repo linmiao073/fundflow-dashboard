@@ -6,7 +6,7 @@ v2（2026-12-11）改动：
 - 情绪评分改为六因子透明加权，信号强弱按阈值标注
 - 新增一级行业资金榜（level1 / flowMain），把「资金主线」和「情绪主线」分开
 """
-import json, os, datetime, sys, re
+import json, os, datetime, sys, re, glob
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import theme_logic
@@ -53,7 +53,14 @@ ths_date = ths.get("date") or ""
 ths_stale = False
 
 dates = sorted({d for s in flow.values() for d in s})
-today = dates[-1]
+today = dates[-1] if dates else ""
+# 资金流源不可用时，用题材日期/最新涨停池日期兜底，避免主线被整段清空
+_pool_dates = [os.path.basename(p)[8:16] for p in glob.glob(os.path.join(DATA_DIR, "zt_pool_*.json"))]
+_cand = [today.replace("-", ""), ths_date] + _pool_dates
+_cand = [c for c in _cand if c and re.match(r"^\d{8}$", c)]
+if _cand:
+    _t = max(_cand)
+    today = "%s-%s-%s" % (_t[:4], _t[4:6], _t[6:8])
 last30 = dates[-30:]
 wind_ok = bool(wind_items) and str(wind.get("date", "")).replace("-", "") == today.replace("-", "")
 

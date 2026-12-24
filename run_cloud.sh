@@ -31,8 +31,9 @@ run "$NODE" "$SCRIPTS/fetch_ths_zt.js"
 run "$NODE" "$SCRIPTS/fetch_risk.js"
 run "$NODE" "$SCRIPTS/fetch_ths_concepts.js"
 
-# 交易日：取最新 zt_ths_*.json，缺省回退今天
-YMD="$(ls -1 "$DATA"/zt_ths_*.json 2>/dev/null | sort | tail -1 | grep -oE '[0-9]{8}' || true)"
+# 交易日：取最新 zt_ths_*.json 的文件名日期（basename 避免路径里的数字被误匹配）
+latest="$(ls -1 "$DATA"/zt_ths_*.json 2>/dev/null | sort | tail -1 || true)"
+YMD="$(basename "$latest" 2>/dev/null | grep -oE '[0-9]{8}' || true)"
 [ -z "${YMD:-}" ] && YMD="$(date +%Y%m%d)"
 log "trade date = $YMD"
 

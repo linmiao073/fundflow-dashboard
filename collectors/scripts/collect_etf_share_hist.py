@@ -36,13 +36,17 @@ def get(url, headers, timeout=40):
 
 
 def trading_days(start, end):
-    """用腾讯上证指数日线取交易日（可靠、不被墙）"""
+    """用腾讯上证指数日线取交易日（可靠、不被墙）；失败返回空列表，由主流程降级跳过"""
     u = ("https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,"
          f"{start},{end},320,qfq")
-    j = json.loads(get(u, {"User-Agent": "Mozilla/5.0"}, 20).decode("utf-8"))
-    d = j["data"]["sh000001"]
-    k = d.get("qfqday") or d.get("day") or []
-    return [row[0] for row in k if start <= row[0] <= end]
+    try:
+        j = json.loads(get(u, {"User-Agent": "Mozilla/5.0"}, 20).decode("utf-8"))
+        d = j["data"]["sh000001"]
+        k = d.get("qfqday") or d.get("day") or []
+        return [row[0] for row in k if start <= row[0] <= end]
+    except Exception as e:
+        print("trading_days fail:", repr(e)[:120])
+        return []
 
 
 def fetch_sse(date):

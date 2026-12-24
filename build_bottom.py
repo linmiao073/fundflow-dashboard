@@ -311,6 +311,9 @@ def main(backtest=False):
     boards = kl["boards"]
     for name, b in boards.items():
         b["name"] = name
+    if not boards:
+        print("bottom: 无板块日K数据，跳过底部启动信号（降级，沿用上次 bottom_watch.json）")
+        return
     # 盘中保护：15:05 前当日 K 线未收完，丢掉最后一根，避免用未完成日线出信号
     now = datetime.now()
     if now.strftime("%H:%M") < "15:05":

@@ -57,7 +57,11 @@ def tencent_closes(code, days=60):
 
 
 def main():
-    hist = json.load(open(os.path.join(DATA, "etf_share_hist.json"), encoding="utf-8"))
+    hist_path = os.path.join(DATA, "etf_share_hist.json")
+    if not os.path.exists(hist_path):
+        print("WARN etf_share_hist.json 缺失（交易所源不可用），跳过净申购，沿用上次 sub_flow.json")
+        return
+    hist = json.load(open(hist_path, encoding="utf-8"))
     dates = hist["dates"]
     shares = hist["shares"]
     meta = hist["meta"]
