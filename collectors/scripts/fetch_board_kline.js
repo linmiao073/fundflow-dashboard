@@ -56,8 +56,10 @@ async function kline(code, lmt) {
     console.log(`kline history warmup needed: boards=${have} < 80, skip daily refresh (run backfill-kline workflow to seed history)`);
     return;
   }
-  // 断点续跑：已在库的板块跳过，只补缺失；--full 全量、--refresh 增量
-  const todo = boards.filter((b) => !out.boards[b.name]);
+  // --full（backfill 播种）：全量队列，含缺失板块；
+  // 每日 refresh：只刷新已在库板块的最近 40 根，缺失板块不进每日链（避免失败重试拖垮定时任务），
+  // 留待 backfill 工作流断点续跑补齐。
+  const todo = IS_FULL ? boards.slice() : boards.filter((b) => out.boards[b.name]);
   console.log(`mode=${IS_FULL ? 'full' : 'refresh'} lmt=${LMT} total=${boards.length} todo=${todo.length} have=${have}`);
   let ok = 0,
     fail = [];
