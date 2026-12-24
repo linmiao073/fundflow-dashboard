@@ -1,0 +1,124 @@
+{
+  "timestamp": "2026-12-24 02:14:55 UTC",
+  "runner": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+  "geo": {
+    "ip": "172.206.95.185",
+    "city": "Boydton",
+    "region": "Virginia",
+    "country": "US",
+    "org": "AS8075 Microsoft Corporation"
+  },
+  "results": [
+    {
+      "name": "ths_pool",
+      "url": "https://data.10jqka.com.cn/dataapi/limit_up/limit_up_pool?page=1&limit=3&date=20261223",
+      "status": 200,
+      "bytes": 1079,
+      "elapsed_ms": 1785,
+      "snippet": "{\"status_code\":0,\"data\":{\"page\":{\"limit\":3,\"total\":32,\"count\":11,\"page\":1},\"info\":[{\"code\":\"002918\",\"is_new\":0,\"name\":\"蒙娜丽莎\",\"high_days_value\":null,\"mar"
+    },
+    {
+      "name": "ths_breadth",
+      "url": "https://q.10jqka.com.cn/thshy/",
+      "status": 200,
+      "bytes": 4096,
+      "elapsed_ms": 1003,
+      "snippet": "<!DOCTYPE html>\r <html>\r <head>\r     <meta http-equiv=\"X-UA-Compatible\" content=\"edge\" charset=\"gbk\"> </meta>\r     <title>ͬ˳ҵ_ͬ˳_ͬ˳ƾ"
+    },
+    {
+      "name": "ths_concept",
+      "url": "https://q.10jqka.com.cn/gn/index/field/199112/order/desc/page/1/ajax/1/",
+      "status": 401,
+      "elapsed_ms": 789,
+      "snippet": "<html><body>     <script type=\"text/javascript\" src=\"//s.thsi.cn/js/chameleon/chameleon.1.7.min.1798078.js\"></script> <script src=\"//s.thsi.cn/js/chameleon/chameleon.1.7.min.1798078.js\" type=\"text/jav",
+      "error": "HTTP Error 401: Unauthorized"
+    },
+    {
+      "name": "ths_hot",
+      "url": "https://dq.10jqka.com.cn/fuyao/hot_list_data/out/hot_list/v1/plate?type=concept",
+      "status": 200,
+      "bytes": 4096,
+      "elapsed_ms": 1831,
+      "snippet": "{\"status_code\":0,\"data\":{\"plate_list\":[{\"code\":\"886069\",\"rise_and_fall\":2.4231,\"etf_rise_and_fall\":4.0566,\"hot_rank_chg\":0,\"market_id\":48,\"hot_tag\":\"连续50天"
+    },
+    {
+      "name": "ths_kline",
+      "url": "https://d.10jqka.com.cn/v6/line/48_885531/01/last.js",
+      "status": 200,
+      "bytes": 4096,
+      "elapsed_ms": 1721,
+      "snippet": "quotebridge_v6_line_48_885531_01_last({\"num\":140,\"start\":\"20140421\",\"year\":{\"2014\":173,\"2015\":244,\"2016\":244,\"2017\":244,\"2018\":243,\"2019\":244,\"2020\":243,\"2021\":"
+    },
+    {
+      "name": "em_push2delay",
+      "url": "https://push2delay.eastmoney.com/api/qt/ulist.np/get?fltt=2&invt=2&secids=1.000016&fields=f12,f14,f3",
+      "status": 200,
+      "bytes": 151,
+      "elapsed_ms": 1267,
+      "snippet": "{\"rc\":0,\"rt\":11,\"svr\":177542533,\"lt\":2,\"full\":1,\"dlmkts\":\"8,10,128\",\"dsc\":\"0\",\"data\":{\"total\":1,\"diff\":[{\"f3\":-0.43,\"f12\":\"000016\",\"f14\":\"上证50\"}]}}"
+    },
+    {
+      "name": "em_push2ex",
+      "url": "https://push2ex.eastmoney.com/getTopicZTPool?ut=7eea3edcaed734bea9cbfc24409ed989&dpt=wz.ztzt&Pageindex=0&pagesize=5",
+      "status": 200,
+      "bytes": 61,
+      "elapsed_ms": 1169,
+      "snippet": "{\"rc\":102,\"rt\":1,\"svr\":181734952,\"lt\":2,\"full\":1,\"data\":null}"
+    },
+    {
+      "name": "em_datacenter",
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_DMSK_TS_STOCK&pageSize=1",
+      "status": 200,
+      "bytes": 101,
+      "elapsed_ms": 846,
+      "snippet": "{\"version\":null,\"result\":null,\"success\":false,\"message\":\"返回字段参数不能为空\",\"code\":9501}"
+    },
+    {
+      "name": "em_notice",
+      "url": "https://np-anotice-stock.eastmoney.com/api/security/ann?sr=-1&page_size=5&page_index=1&ann_type=A&client_source=web",
+      "status": 200,
+      "bytes": 4096,
+      "elapsed_ms": 643,
+      "snippet": "{\"data\":{\"list\":[{\"art_code\":\"AN202612241833066120\",\"codes\":[{\"ann_type\":\"Index\",\"inner_code\":\"44952494127157\",\"market_code\":\"1\",\"short_name\":\"羲禾科技\",\"st"
+    },
+    {
+      "name": "tx_quote",
+      "url": "https://qt.gtimg.cn/q=sh000016",
+      "status": 200,
+      "bytes": 456,
+      "elapsed_ms": 1477,
+      "snippet": "v_sh000016=\"1~֤50~000016~2752.83~2764.63~2762.13~9108487~0~0~0.00~0~0.00~0~0.00~0~0.00~0~0.00~0~0.00~0~0.00~0~0.00~0~0.00~0~0.00~0~~20261224101445~-11.80~-0."
+    },
+    {
+      "name": "tx_kline",
+      "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000016,day,,,2,",
+      "status": 200,
+      "bytes": 1762,
+      "elapsed_ms": 1532,
+      "snippet": "{\"code\":0,\"msg\":\"\",\"data\":{\"sh000016\":{\"day\":[[\"2026-12-22\",\"2761.950\",\"2765.180\",\"2769.660\",\"2752.940\",\"33680971.000\"],[\"2026-12-23\",\"2759.570\",\"2764.630\",\"277"
+    },
+    {
+      "name": "sse",
+      "url": "https://query.sse.com.cn/commonQuery.do?isPagination=true&pageHelp.pageSize=1&sqlId=COMMON_SSE_FUND_ETF_VOLUMN",
+      "status": 200,
+      "bytes": 496,
+      "elapsed_ms": 1525,
+      "snippet": "{\"actionErrors\":[],\"actionMessages\":[],\"fieldErrors\":{},\"isPagination\":\"true\",\"jsonCallBack\":null,\"locale\":\"en_CN\",\"pageHelp\":{\"beginPage\":1,\"cacheSize\":5,\"data"
+    },
+    {
+      "name": "szse",
+      "url": "https://www.szse.cn/api/report/ShowReport?SHOWTYPE=xlsx&CATALOGID=scsj_fund_jjgm",
+      "status": null,
+      "elapsed_ms": 3430,
+      "error": "URLError: <urlopen error [Errno 104] Connection reset by peer>"
+    },
+    {
+      "name": "sina_quote",
+      "url": "https://hq.sinajs.cn/list=sh000016",
+      "status": 200,
+      "bytes": 168,
+      "elapsed_ms": 1724,
+      "snippet": "var hq_str_sh000016=\"֤50,2762.1295,2764.6326,2753.7911,2765.2930,2750.5080,0,0,9134382,27185463325,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2026-12-24,10:14:5"
+    }
+  ]
+}
