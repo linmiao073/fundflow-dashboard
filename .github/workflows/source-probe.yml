@@ -1,0 +1,35 @@
+name: source-probe
+
+# 仅用于从 GitHub 云端（海外 runner）实测各行情/题材源的可达性。
+# 探测结果写回 probe/result.json，不触碰站点 data.js / 页面数据。
+# 拿到结论后再决定云端定时接哪些源；临时 cron 在结论确定后移除。
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/20 * * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run reachability probe
+        run: python3 probe/probe.py
+
+      - name: Publish probe result
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add probe/result.json
+          if git diff --cached --quiet; then
+            echo "no change"
+          else
+            git commit -m "probe: reachability $(date -u +%FT%TZ)"
+            git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" HEAD:main
+          fi
