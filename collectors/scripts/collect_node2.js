@@ -13,18 +13,19 @@ async function getJson(url, tries = 3) {
   let last;
   for (let i = 0; i < tries; i++) {
     try {
-      const r = await fetch(url, { headers: H, signal: AbortSignal.timeout(9000) });
+      const r = await fetch(url, { headers: H, signal: AbortSignal.timeout(12000) });
       if (!r.ok) throw new Error('http' + r.status);
       const t = await r.text();
       if (!t || t[0] !== '{') throw new Error('nonjson');
       return JSON.parse(t);
-    } catch (e) { last = e; await sleep(300 * (i + 1)); }
+    } catch (e) { last = e; await sleep(400 * (i + 1)); }
   }
   throw last;
 }
 
 const CLIST = ['https://push2delay.eastmoney.com', 'https://push2.eastmoney.com'];
-const KLINE = ['https://push2delay.eastmoney.com', 'https://push2his.eastmoney.com'];
+// fflow/日K 只有 push2his 出数（delay 主机 fflow 返回 rc100 data:null），his 优先
+const KLINE = ['https://push2his.eastmoney.com', 'https://push2delay.eastmoney.com'];
 
 (async () => {
   let klineHost = null;
@@ -117,16 +118,16 @@ const KLINE = ['https://push2delay.eastmoney.com', 'https://push2his.eastmoney.c
       const i = idx++;
       const [code, name] = boards[i];
       try {
-        const j = await getJson(klineHost + '/api/qt/stock/fflow/daykline/get?lmt=0&klt=101&secid=90.' + code + '&fields1=f1,f2,f3,f7&fields2=f51,f52', 2);
+        const j = await getJson(klineHost + '/api/qt/stock/fflow/daykline/get?lmt=0&klt=101&secid=90.' + code + '&fields1=f1,f2,f3,f7&fields2=f51,f52', 3);
         const kl = (j.data && j.data.klines) || [];
         const l12 = {};
         for (const line of kl.slice(-12)) { const p = line.split(','); l12[p[0]] = Math.round(parseFloat(p[1])); }
         if (Object.keys(l12).length) { flow[name] = l12; ok++; } else fail++;
       } catch (e) { fail++; }
-      if (i % 100 === 99) await sleep(400); else await sleep(12);
+      if (i % 100 === 99) await sleep(500); else await sleep(40);
     }
   };
-  await Promise.all([worker(), worker(), worker(), worker(), worker(), worker()]);
+  await Promise.all([worker(), worker(), worker()]);
   console.log('flow ok=' + ok + ' fail=' + fail);
 
   // pick the latest date present in flow

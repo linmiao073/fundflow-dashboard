@@ -47,9 +47,8 @@ async function kline(code, lmt) {
 }
 
 (async () => {
-  const todo = REFRESH
-    ? boards.filter((b) => out.boards[b.name])
-    : boards.filter((b) => !out.boards[b.name]);
+  // 已有板块增量刷新（40 根），缺失板块补全量；空库时也能全量采，不再被滤成 0
+  const todo = boards.slice();
   console.log(`mode=${REFRESH ? 'refresh' : 'full'} lmt=${LMT} total=${boards.length} todo=${todo.length}`);
   let ok = 0,
     fail = [];

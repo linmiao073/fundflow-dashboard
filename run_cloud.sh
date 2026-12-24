@@ -55,11 +55,12 @@ if [ -f "$DATA/daily_flow_raw.json" ]; then
   log "flowCount=${fc:-0}"
   [ "${fc:-0}" -ge 400 ] && flowOK=true
 fi
-if $flowOK; then
-  run "$PY" "$SCRIPTS/build_board_strength.py"
-  run "$NODE" "$SCRIPTS/fetch_board_kline.js" --refresh
-else
-  log "WARN 行业资金流不可用，本轮跳过，沿用上次资金快照"
+# 板块强度（题材+涨停池口径，不依赖东财资金）与板块日K（push2his 价格源）各自独立采集；
+# flowOK 仅用于标注资金快照是否沿用上次。
+run "$PY" "$SCRIPTS/build_board_strength.py"
+run "$NODE" "$SCRIPTS/fetch_board_kline.js" --refresh
+if ! $flowOK; then
+  log "WARN 行业资金流不可用，本轮沿用上次资金快照"
 fi
 
 # ETF 申赎（交易所口径）
