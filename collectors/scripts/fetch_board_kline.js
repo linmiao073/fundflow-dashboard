@@ -34,7 +34,7 @@ if (fs.existsSync(OUT)) {
 async function kline(code, lmt) {
   const u = `https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=90.${code}&klt=101&fqt=1&lmt=${lmt}&end=20500101&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55,f57,f59`;
   let lastErr = null;
-  for (let t = 0; t < 3; t++) {
+  for (let t = 0; t < 4; t++) {
     try {
       const j = JSON.parse(await (await fetch(u, { headers: H, signal: AbortSignal.timeout(10000) })).text());
       if (j && j.rc === 0 && j.data && j.data.klines) return j.data.klines;
@@ -42,7 +42,7 @@ async function kline(code, lmt) {
     } catch (e) {
       lastErr = e.message;
     }
-    await sleep(300 * (t + 1));
+    await sleep(500 * (t + 1));
   }
   return { err: lastErr };
 }
@@ -56,8 +56,8 @@ async function kline(code, lmt) {
     console.log(`kline history warmup needed: boards=${have} < 80, skip daily refresh (run backfill-kline workflow to seed history)`);
     return;
   }
-  // 已有板块增量刷新（40 根）；--full 时按 LMT 全量回填
-  const todo = boards.slice();
+  // 断点续跑：已在库的板块跳过，只补缺失；--full 全量、--refresh 增量
+  const todo = boards.filter((b) => !out.boards[b.name]);
   console.log(`mode=${IS_FULL ? 'full' : 'refresh'} lmt=${LMT} total=${boards.length} todo=${todo.length} have=${have}`);
   let ok = 0,
     fail = [];
@@ -89,14 +89,15 @@ async function kline(code, lmt) {
         }
       }
       ok++;
-      if (ok % 40 === 0) console.log(`  ${ok}/${todo.length} ...`);
+      if (ok % 50 === 0) { console.log(`  ${ok}/${todo.length} ...`); await sleep(1500); }
       fs.writeFileSync(OUT, JSON.stringify(out), 'utf8');
-      await sleep(100);
+      await sleep(250);
     }
   }
 
-  await Promise.all([worker(1), worker(2), worker(3)]);
+  await Promise.all([worker(1), worker(2)]);
   out.updated = new Date().toISOString().slice(0, 10);
+  out.fail = fail.slice(0, 60);
   fs.writeFileSync(OUT, JSON.stringify(out), 'utf8');
   const n = Object.keys(out.boards).length;
   console.log(`done boards=${n} new=${ok} fail=${fail.length} size=${(fs.statSync(OUT).size / 1048576).toFixed(2)}MB`);
