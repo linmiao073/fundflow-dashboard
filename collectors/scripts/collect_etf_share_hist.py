@@ -72,7 +72,7 @@ def fetch_sse(date):
 def fetch_szse(start, end):
     u = ("https://www.szse.cn/api/report/ShowReport?SHOWTYPE=xlsx&CATALOGID=scsj_fund_jjgm"
          f"&jjlb=ETF&txtStart={start}&txtEnd={end}")
-    b = get(u, H_SZSE, 120)
+    b = get(u, H_SZSE, 20)
     z = zipfile.ZipFile(io.BytesIO(b))
     sh = z.read("xl/worksheets/sheet1.xml").decode("utf-8", "ignore")
     rows = {}

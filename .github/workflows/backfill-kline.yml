@@ -1,0 +1,38 @@
+name: backfill-kline
+
+# 一次性 / 低频：从云端海外 runner 全量回填板块日K历史（≥250 根），供"底部抬升"甄别。
+# 每日 dashboard-update 只做增量；历史库不足时由本工作流在 Actions 页面手动触发播种，
+# 避免把 496 个板块的全量历史灌进每日定时链而撞超时上限。
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Seed board kline history (260 bars)
+        run: node collectors/scripts/fetch_board_kline.js --full 260
+
+      - name: Commit kline history
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add collectors/data/board_kline.json
+          if git diff --cached --quiet; then
+            echo "no change to publish"
+          else
+            git commit -m "data: backfill board kline history $(date -u +%F)"
+            git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" HEAD:main
+          fi

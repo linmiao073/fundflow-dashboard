@@ -6,7 +6,8 @@ const path = require('path');
 
 const WS = path.resolve(__dirname, '..');
 const DATA = path.join(WS, 'data');
-const LMT = parseInt(process.argv[2] || '700', 10);
+const numArg = process.argv.find((a) => /^\d+$/.test(a));
+const LMT = parseInt(numArg || '700', 10);
 const REFRESH = process.argv.includes('--refresh');
 const OUT = path.join(DATA, 'board_kline.json');
 
@@ -26,30 +27,38 @@ let out = { updated: new Date().toISOString().slice(0, 10), host: 'push2his', lm
 if (fs.existsSync(OUT)) {
   try {
     const old = JSON.parse(fs.readFileSync(OUT, 'utf8'));
-    if (old.lmt === LMT && old.boards) out.boards = old.boards;
+    if (old.boards) out.boards = old.boards;
   } catch (e) {}
 }
 
 async function kline(code, lmt) {
   const u = `https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=90.${code}&klt=101&fqt=1&lmt=${lmt}&end=20500101&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55,f57,f59`;
   let lastErr = null;
-  for (let t = 0; t < 5; t++) {
+  for (let t = 0; t < 3; t++) {
     try {
-      const j = JSON.parse(await (await fetch(u, { headers: H })).text());
+      const j = JSON.parse(await (await fetch(u, { headers: H, signal: AbortSignal.timeout(10000) })).text());
       if (j && j.rc === 0 && j.data && j.data.klines) return j.data.klines;
       lastErr = 'rc=' + (j && j.rc);
     } catch (e) {
       lastErr = e.message;
     }
-    await sleep(700 * (t + 1));
+    await sleep(300 * (t + 1));
   }
   return { err: lastErr };
 }
 
 (async () => {
-  // 已有板块增量刷新（40 根），缺失板块补全量；空库时也能全量采，不再被滤成 0
+  const IS_FULL = process.argv.includes('--full');
+  const have = Object.keys(out.boards).length;
+  // 冷启动门控：每日链只做增量；历史库不足 80 个板块时不在定时任务里全量灌历史，
+  // 改由 backfill-kline 工作流手动跑 --full 一次性回填，避免单次运行超时被砍。
+  if (!IS_FULL && have < 80) {
+    console.log(`kline history warmup needed: boards=${have} < 80, skip daily refresh (run backfill-kline workflow to seed history)`);
+    return;
+  }
+  // 已有板块增量刷新（40 根）；--full 时按 LMT 全量回填
   const todo = boards.slice();
-  console.log(`mode=${REFRESH ? 'refresh' : 'full'} lmt=${LMT} total=${boards.length} todo=${todo.length}`);
+  console.log(`mode=${IS_FULL ? 'full' : 'refresh'} lmt=${LMT} total=${boards.length} todo=${todo.length} have=${have}`);
   let ok = 0,
     fail = [];
   const queue = todo.slice();
@@ -57,7 +66,7 @@ async function kline(code, lmt) {
   async function worker(id) {
     while (queue.length) {
       const b = queue.shift();
-      const rows = await kline(b.code, REFRESH ? 40 : LMT);
+      const rows = await kline(b.code, IS_FULL ? LMT : 40);
       if (!Array.isArray(rows)) {
         fail.push(b.name + ':' + (rows && rows.err));
         continue;
