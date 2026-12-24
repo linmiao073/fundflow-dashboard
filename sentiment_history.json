@@ -328,5 +328,16 @@
   "lianban": 13,
   "phase": "冰点",
   "score": 39
+ },
+ {
+  "date": "20261224",
+  "ztCount": 51,
+  "dtCount": 11,
+  "zbCount": null,
+  "zbr": null,
+  "maxLbc": 6,
+  "lianban": 15,
+  "phase": "修复",
+  "score": 66
  }
 ]

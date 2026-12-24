@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-23",
-  "dateRaw": "20261223",
+  "date": "2026-12-24",
+  "dateRaw": "20261224",
   "src": "eastmoney-delay",
   "srcLabel": "东财延时行情兜底（宽基涨跌）",
   "indices": [
     {
       "code": "000016.SH",
       "name": "上证50",
-      "pct": -0.02,
+      "pct": -0.46,
       "up": null,
       "down": null,
       "flat": null
@@ -15,7 +15,7 @@
     {
       "code": "000300.SH",
       "name": "沪深300",
-      "pct": -0.68,
+      "pct": -0.07,
       "up": null,
       "down": null,
       "flat": null
@@ -23,7 +23,7 @@
     {
       "code": "000852.SH",
       "name": "中证1000",
-      "pct": -2.26,
+      "pct": 1.12,
       "up": null,
       "down": null,
       "flat": null
@@ -31,15 +31,15 @@
     {
       "code": "399006.SZ",
       "name": "创业板指",
-      "pct": -2.52,
+      "pct": 0.51,
       "up": null,
       "down": null,
       "flat": null
     }
   ],
   "breadth": {
-    "up": 717,
-    "down": 4815,
+    "up": 3427,
+    "down": 1904,
     "flat": null,
     "pct": null
   }
