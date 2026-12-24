@@ -1,9 +1,9 @@
 {
  "date": "20261224",
- "generatedAt": "2026-12-24T06:20:10.178Z",
+ "generatedAt": "2026-12-24T15:40:56.037Z",
  "source": "ths-pool + em-dtpool(fallback)",
  "ztCount": 51,
- "dtCount": 12,
+ "dtCount": 14,
  "zbCount": 22,
  "zbr": 30,
  "maxLbc": 6,
@@ -94,13 +94,13 @@
  "dtBoardTop": [],
  "reopen": 22,
  "breadth": {
-  "up": 2604,
-  "down": 2740,
+  "up": 2943,
+  "down": 2383,
   "flat": null
  },
  "phase": "修复",
- "phaseReason": "涨停 51 家、连板 15 只、最高 6 板；跌停 12 家；全市场 2604 涨 / 2740 跌。炸板数据备用源缺失，封板质量按中性计。",
- "score": 59,
+ "phaseReason": "涨停 51 家、连板 15 只、最高 6 板；跌停 14 家；全市场 2943 涨 / 2383 跌。炸板数据备用源缺失，封板质量按中性计。",
+ "score": 60,
  "prevZT": 32,
  "dZT": 19,
  "ztPct": 59.4
