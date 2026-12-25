@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-24",
-  "dateRaw": "20261224",
-  "src": "tencent-quote",
-  "srcLabel": "腾讯行情兜底（宽基涨跌）",
+  "date": "2026-12-25",
+  "dateRaw": "20261225",
+  "src": "eastmoney-delay",
+  "srcLabel": "东财延时行情兜底（宽基涨跌）",
   "indices": [
     {
       "code": "000016.SH",
       "name": "上证50",
-      "pct": -0.2,
+      "pct": -0.27,
       "up": null,
       "down": null,
       "flat": null
@@ -15,7 +15,7 @@
     {
       "code": "000300.SH",
       "name": "沪深300",
-      "pct": 0.0,
+      "pct": -0.68,
       "up": null,
       "down": null,
       "flat": null
@@ -23,7 +23,7 @@
     {
       "code": "000852.SH",
       "name": "中证1000",
-      "pct": 1.17,
+      "pct": -2.21,
       "up": null,
       "down": null,
       "flat": null
@@ -31,15 +31,15 @@
     {
       "code": "399006.SZ",
       "name": "创业板指",
-      "pct": 0.48,
+      "pct": -2.18,
       "up": null,
       "down": null,
       "flat": null
     }
   ],
   "breadth": {
-    "up": 2943,
-    "down": 2383,
+    "up": 735,
+    "down": 4788,
     "flat": null,
     "pct": null
   }
