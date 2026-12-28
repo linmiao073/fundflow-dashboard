@@ -350,5 +350,16 @@
   "lianban": 8,
   "phase": "冰点",
   "score": 31
+ },
+ {
+  "date": "20261228",
+  "ztCount": 44,
+  "dtCount": 46,
+  "zbCount": null,
+  "zbr": null,
+  "maxLbc": 5,
+  "lianban": 8,
+  "phase": "分歧",
+  "score": 43
  }
 ]

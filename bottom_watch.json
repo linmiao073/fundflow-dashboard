@@ -1,6 +1,6 @@
 {
  "date": "2026-12-25",
- "generated": "2026-12-28 20:29",
+ "generated": "2026-12-28 13:24",
  "fresh": {
   "dataDate": "2026-12-25",
   "tradeDate": "2026-12-28",
@@ -192,10 +192,10 @@
    "reward": 10.1,
    "rr": 1.28,
    "flow": {
-    "net5": 8.65,
+    "net5": 3.69,
     "inDays": 3,
-    "ratio": 3.47,
-    "pctile": 97
+    "ratio": 1.22,
+    "pctile": 83
    }
   },
   {
