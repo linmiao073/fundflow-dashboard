@@ -23,6 +23,16 @@ const boards = JSON.parse(fs.readFileSync(path.join(DATA, 'boards_cache.json'), 
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// 最新交易日：以涨停池快照文件名日期为准（与 build_bottom.py 同口径）
+const TRADE_DAY = (() => {
+  const ds = fs.readdirSync(DATA)
+    .map((f) => /^zt_(?:ths|em)_(\d{8})\.json$/.exec(f))
+    .filter(Boolean).map((m) => m[1]).sort();
+  const s = ds[ds.length - 1];
+  return s ? `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6)}` : '';
+})();
+let fqtFallbackHit = 0;
+
 let out = { updated: new Date().toISOString().slice(0, 10), host: 'push2his', lmt: LMT, boards: {} };
 if (fs.existsSync(OUT)) {
   try {
@@ -35,19 +45,19 @@ if (fs.existsSync(OUT)) {
 // 熔断：某域名连续失败 6 次即本轮拉黑，避免每个板块都把所有死域名重试一遍拖垮 CI 预算。
 const HOSTS = ['push2his.eastmoney.com', '1.push2his.eastmoney.com',
   '7.push2his.eastmoney.com', '29.push2his.eastmoney.com', 'push2delay.eastmoney.com'];
-const dead = new Set();
+const dead = new Map();   // host -> 拉黑时刻；60s 冷却后自动复活（限流是暂时的，不该整轮封死）
 const failStreak = {};
+const COOLDOWN = 60000;
+const isDead = (h) => dead.has(h) && (Date.now() - dead.get(h)) < COOLDOWN;
 
-async function kline(code, lmt) {
-  const q = `/api/qt/stock/kline/get?secid=90.${code}&klt=101&fqt=1&lmt=${lmt}&end=20500101&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55,f57,f59`;
-  const live = HOSTS.filter((h) => !dead.has(h));
-  if (!live.length) return { err: 'all hosts circuit-broken' };
+async function kline(code, lmt, fqt) {
+  const q = `/api/qt/stock/kline/get?secid=90.${code}&klt=101&fqt=${fqt == null ? 1 : fqt}&lmt=${lmt}&end=20500101&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55,f57,f59`;
+  const live = HOSTS.filter((h) => !isDead(h));
+  if (!live.length) return { err: 'all hosts cooling down' };
   let lastErr = null;
-  // 总尝试次数固定 4 次（与改造前一致），只是每次换一个活着的域名，
-  // 避免"每域名各试2次"把单板块最坏耗时从 45s 抬到 122s 拖垮 40min 的 CI 预算。
   for (let t = 0; t < 4; t++) {
     const host = live[t % live.length];
-    if (dead.has(host)) continue;
+    if (isDead(host)) continue;
     try {
       const j = JSON.parse(await (await fetch(`https://${host}${q}`,
         { headers: H, signal: AbortSignal.timeout(10000) })).text());
@@ -61,8 +71,9 @@ async function kline(code, lmt) {
     }
     failStreak[host] = (failStreak[host] || 0) + 1;
     if (failStreak[host] >= 6) {
-      dead.add(host);
-      console.log(`  host circuit-broken: ${host} (${lastErr})`);
+      dead.set(host, Date.now());
+      failStreak[host] = 0;
+      console.log(`  host cooling down 60s: ${host} (${lastErr})`);
     }
     await sleep(400 * (t + 1));
   }
@@ -90,7 +101,20 @@ async function kline(code, lmt) {
   async function worker(id) {
     while (queue.length) {
       const b = queue.shift();
-      const rows = await kline(b.code, IS_FULL ? LMT : 40);
+      let rows = await kline(b.code, IS_FULL ? LMT : 40);
+      // 前复权当日 bar 有时盘后延迟才生成（实测 20:37 仍只到上一交易日）。
+      // 若最后一根落后于最新交易日，用不复权再取一次；板块指数无分红，复权口径差异可忽略。
+      if (Array.isArray(rows) && rows.length && TRADE_DAY) {
+        const last = rows[rows.length - 1].split(',')[0];
+        if (last < TRADE_DAY) {
+          const alt = await kline(b.code, IS_FULL ? LMT : 40, 0);
+          if (Array.isArray(alt) && alt.length &&
+              alt[alt.length - 1].split(',')[0] > last) {
+            rows = alt;
+            fqtFallbackHit++;
+          }
+        }
+      }
       if (!Array.isArray(rows)) {
         fail.push(b.name + ':' + (rows && rows.err));
         continue;
@@ -131,6 +155,7 @@ async function kline(code, lmt) {
   }
   console.log(`done boards=${n} new=${ok} fail=${fail.length} size=${(fs.statSync(OUT).size / 1048576).toFixed(2)}MB`);
   console.log('last bar distribution: ' + JSON.stringify(lastDays));
-  if (dead.size) console.log('dead hosts: ' + [...dead].join(', '));
+  console.log(`tradeDay=${TRADE_DAY} fqt0_fallback_hit=${fqtFallbackHit}`);
+  if (dead.size) console.log('cooled hosts: ' + [...dead.keys()].join(', '));
   if (fail.length) console.log('failed: ' + fail.slice(0, 20).join(' | '));
 })();
