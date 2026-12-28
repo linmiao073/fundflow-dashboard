@@ -31,6 +31,9 @@
   const staleBar = stale ? `<div class="card" style="border-color:var(--warn,#e8a33d);background:rgba(232,163,61,.12);margin-bottom:12px">
     <b style="color:var(--warn,#e8a33d)">数据滞后 ${lagDays || ''} 个交易日</b> · 本页板块日线截至 <b>${esc(B.date)}</b>，最新交易日为 <b>${esc(refDate)}</b>${F && F.lagBoards ? `（${F.lagBoards}/${F.universe} 个板块未对齐）` : ''}。
     板块日线是本页唯一输入，它不更新本页就不会更新。下列信号与买点/止损/目标<b>暂勿据此下单</b>，待日线源恢复后重算。</div>` : '';
+  // 口径日已追平交易日，但部分板块（限流/缺 bar）日线未对齐：它们已剔除不参与甄别，本页候选池因此偏小
+  const partialBar = !stale && F && F.lagBoards ? `<div class="card" style="border-color:var(--warn,#e8a33d);background:rgba(232,163,61,.08);margin-bottom:12px">
+    <b style="color:var(--warn,#e8a33d)">${F.lagBoards}/${F.universe} 个板块日线未对齐</b> · 板块日线截至 <b>${esc(B.date)}</b>；未对齐板块已剔除、不参与今日甄别，候选池可能不完整。下一轮更新会自动补齐。</div>` : '';
   const picks = B.picks || [], watch = B.watch || [], st = B.stats || {};
 
   const chip = (p) => p.streak > 1
@@ -72,7 +75,7 @@
   ]) : [];
 
   body.innerHTML = `
-    ${staleBar}
+    ${staleBar}${partialBar}
     <div class="sigbar">
       <div class="n ${picks.length ? 'up' : ''}">${picks.length}</div>
       <div class="t">

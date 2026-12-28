@@ -49,11 +49,31 @@ const dead = new Map();   // host -> 拉黑时刻；60s 冷却后自动复活（
 const failStreak = {};
 const COOLDOWN = 60000;
 const isDead = (h) => dead.has(h) && (Date.now() - dead.get(h)) < COOLDOWN;
+// 总时限：run_cloud.sh 给本脚本 720s，默认留 180s 余量写盘退出，避免被 timeout 杀掉丢进度。
+const DEADLINE = Date.now() + (parseInt(process.env.KLINE_BUDGET_MS || '540000', 10));
+const RETRY_PASSES = 3;
+
+// 全部域名熔断时等最近一个复活（最多一个冷却周期），受总时限约束。
+async function waitRevive() {
+  let ms = 0;
+  for (const h of HOSTS) {
+    if (dead.has(h)) ms = Math.max(ms, dead.get(h) + COOLDOWN - Date.now());
+  }
+  ms = Math.min(Math.max(ms, 0), COOLDOWN);
+  if (ms > 0 && Date.now() + ms < DEADLINE) {
+    console.log(`  all hosts cooling down, wait ${Math.round(ms / 1000)}s for revive`);
+    await sleep(ms);
+  }
+}
 
 async function kline(code, lmt, fqt) {
   const q = `/api/qt/stock/kline/get?secid=90.${code}&klt=101&fqt=${fqt == null ? 1 : fqt}&lmt=${lmt}&end=20500101&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55,f57,f59`;
-  const live = HOSTS.filter((h) => !isDead(h));
-  if (!live.length) return { err: 'all hosts cooling down' };
+  let live = HOSTS.filter((h) => !isDead(h));
+  if (!live.length) {
+    await waitRevive();
+    live = HOSTS.filter((h) => !isDead(h));
+    if (!live.length) return { err: 'all hosts cooling down' };
+  }
   let lastErr = null;
   for (let t = 0; t < 4; t++) {
     const host = live[t % live.length];
@@ -94,12 +114,15 @@ async function kline(code, lmt, fqt) {
   // 留待 backfill 工作流断点续跑补齐。
   const todo = IS_FULL ? boards.slice() : boards.filter((b) => out.boards[b.name]);
   console.log(`mode=${IS_FULL ? 'full' : 'refresh'} lmt=${LMT} total=${boards.length} todo=${todo.length} have=${have}`);
-  let ok = 0,
-    fail = [];
+  let ok = 0;
+  const fail = [];          // "板块名:原因"，仅用于日志/产物
+  const failed = new Set(); // 本轮失败板块名，供补拉轮重排队
   const queue = todo.slice();
+  const start = Date.now();
 
   async function worker(id) {
     while (queue.length) {
+      if (Date.now() > DEADLINE) return;
       const b = queue.shift();
       let rows = await kline(b.code, IS_FULL ? LMT : 40);
       // 前复权当日 bar 有时盘后延迟才生成（实测 20:37 仍只到上一交易日）。
@@ -117,10 +140,12 @@ async function kline(code, lmt, fqt) {
       }
       if (!Array.isArray(rows)) {
         fail.push(b.name + ':' + (rows && rows.err));
+        failed.add(b.name);
         continue;
       }
       if (!rows.length) {
         fail.push(b.name + ':empty');
+        failed.add(b.name);
         continue;
       }
       let tgt = out.boards[b.name];
@@ -139,11 +164,26 @@ async function kline(code, lmt, fqt) {
       ok++;
       if (ok % 50 === 0) { console.log(`  ${ok}/${todo.length} ...`); await sleep(1500); }
       fs.writeFileSync(OUT, JSON.stringify(out), 'utf8');
-      await sleep(250);
+      // 实测 runner 约 50s 内 95 次请求后被 IP 级限流（5 个域名同时 fetch failed），单 worker 放缓节奏。
+      await sleep(700);
     }
   }
 
-  await Promise.all([worker(1), worker(2)]);
+  // 单 worker、约 1 次/秒；主轮失败（限流/熔断）的板块等冷却后补拉，最多 RETRY_PASSES 轮，受总时限约束。
+  let pass = 0;
+  do {
+    if (pass) {
+      await waitRevive();
+      console.log(`retry pass ${pass}: ${failed.size} boards (${((Date.now() - start) / 1000) | 0}s elapsed)`);
+    }
+    queue.push(...todo.filter((b) => pass === 0 || failed.has(b.name)));
+    failed.clear();
+    fail.length = 0;
+    await worker(1);
+    pass++;
+  } while (failed.size && pass <= RETRY_PASSES && Date.now() < DEADLINE);
+  if (failed.size) console.log(`give up ${failed.size} boards after ${pass} passes (${((Date.now() - start) / 1000) | 0}s)`);
+  ok = todo.length - failed.size;
   out.updated = new Date().toISOString().slice(0, 10);
   out.fail = fail.slice(0, 60);
   fs.writeFileSync(OUT, JSON.stringify(out), 'utf8');

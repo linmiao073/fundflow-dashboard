@@ -21,7 +21,15 @@ import json
 import os
 import re
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
+
+# A 股按北京时间收市；GitHub runner 是 UTC，直接用 datetime.now() 会把 13:24 UTC
+# 当成 08:24 而误剥当天已收完的 K 线（实测导致 date 倒退 1 个交易日）。
+BJT = timezone(timedelta(hours=8))
+
+
+def now_bjt():
+    return datetime.now(BJT).replace(tzinfo=None)
 
 DATA = os.environ.get("FLOW_DATA_DIR") or os.path.join(
     os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..",
@@ -334,14 +342,23 @@ def main(backtest=False):
         print("bottom: 无板块日K数据，跳过底部启动信号（降级，沿用上次 bottom_watch.json）")
         return
     # 盘中保护：15:05 前当日 K 线未收完，丢掉最后一根，避免用未完成日线出信号
-    now = datetime.now()
+    now = now_bjt()
     if now.strftime("%H:%M") < "15:05":
         today = now.strftime("%Y-%m-%d")
         for b in boards.values():
             if b["date"] and b["date"][-1] == today:
                 for k in ("close", "high", "low", "amount", "pct", "date"):
                     b[k] = b[k][:-1]
-    day = sorted({d for b in boards.values() for d in b["date"]})[-1]
+    # 本页口径日 = 多数板块最后一根 K 线的日期（平局取最新）。
+    # 限流会让部分板块拉不到当日 bar（实测 95 个到 12-28、72 个停在 12-24/25），
+    # 用"最新一根"当口径日会让少数板块决定全页日期；用众数则未对齐板块被明确剔除，而不是拿旧 K 线出信号。
+    last_cnt = {}
+    for b in boards.values():
+        if b["date"]:
+            d = b["date"][-1]
+            last_cnt[d] = last_cnt.get(d, 0) + 1
+    day = max(last_cnt, key=lambda d: (last_cnt[d], d)) if last_cnt else ""
+    stale_boards = {n for n, b in boards.items() if not b["date"] or b["date"][-1] != day}
 
     # 数据新鲜度自检：板块日K是本页唯一输入，它滞后本页就滞后。
     # 旧版静默沿用旧K线，页面照常显示旧日期，看不出"没更新"——这里显式算出滞后并写进产物。
@@ -352,16 +369,21 @@ def main(backtest=False):
             lag_days = sum(1 for d in all_trade_days() if day < d <= trade_day)
         except Exception:
             lag_days = 1
-    lag_boards = sum(1 for b in boards.values() if b["date"] and b["date"][-1] != day)
+    lag_boards = len(stale_boards)
     fresh = dict(dataDate=day, tradeDate=trade_day, lagDays=lag_days,
                  lagBoards=lag_boards, universe=len(boards),
                  klineUpdated=kl.get("updated", ""))
     if lag_days:
         print(f"bottom: WARN 板块日K停在 {day}，最新交易日 {trade_day}，滞后 {lag_days} 个交易日"
               f"（{lag_boards}/{len(boards)} 个板块未对齐）——先跑 fetch_board_kline.js --refresh")
+    elif lag_boards:
+        print(f"bottom: WARN {lag_boards}/{len(boards)} 个板块日线未对齐到 {day}（限流/缺 bar），"
+              f"已剔除、不参与今日甄别")
 
     picks, watch, notes, rejected = [], [], [], []
     for name, b in boards.items():
+        if name in stale_boards:
+            continue  # 日线未对齐口径日的板块不评估：旧 K 线出的买点/止损都不可信
         r = evaluate(b, flows_all.get(name) or {})
         if not r:
             continue
@@ -404,10 +426,10 @@ def main(backtest=False):
     picks, watch, notes = dedup(picks), dedup(watch), dedup(notes)
 
     out = dict(
-        date=day, generated=datetime.now().strftime("%Y-%m-%d %H:%M"),
+        date=day, generated=now_bjt().strftime("%Y-%m-%d %H:%M"),
         fresh=fresh,
         params={k: v for k, v in P.items()},
-        stats=dict(universe=len(boards), rejected=len(rejected), buy=len(picks),
+        stats=dict(universe=len(boards), evaluated=len(boards) - lag_boards, rejected=len(rejected), buy=len(picks),
                    watch=len(watch), note=len(notes), today=sum(1 for r in boards.values() if False)),
         picks=[dict(slim(r), why=r["why"]) for r in picks[:10]],
         watch=[slim(r) for r in watch[:14]],
