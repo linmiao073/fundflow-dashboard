@@ -1,6 +1,14 @@
 {
  "date": "2026-12-25",
- "generated": "2026-12-25 15:51",
+ "generated": "2026-12-28 20:29",
+ "fresh": {
+  "dataDate": "2026-12-25",
+  "tradeDate": "2026-12-28",
+  "lagDays": 1,
+  "lagBoards": 53,
+  "universe": 167,
+  "klineUpdated": "2026-12-28"
+ },
  "params": {
   "min_bars": 250,
   "min_amt20": 1500000000.0,

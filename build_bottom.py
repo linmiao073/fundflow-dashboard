@@ -53,6 +53,25 @@ OUT_JSON = os.path.join(SITE, "bottom_watch.json")
 OUT_JS = os.path.join(SITE, "bottom_watch.js")
 
 
+def all_trade_days():
+    """以涨停池快照的文件名日期作为交易日历（采集链每日落一份，比系统日期可靠）。"""
+    days = set()
+    try:
+        for fn in os.listdir(DATA):
+            m = re.fullmatch(r"zt_(?:ths|em)_(\d{8})\.json", fn)
+            if m:
+                s = m.group(1)
+                days.add(f"{s[:4]}-{s[4:6]}-{s[6:]}")
+    except OSError:
+        pass
+    return sorted(days)
+
+
+def latest_trade_day():
+    days = all_trade_days()
+    return days[-1] if days else ""
+
+
 # ---------------- 指标 ----------------
 def sma(a, n, i):
     if i < n - 1:
@@ -324,6 +343,23 @@ def main(backtest=False):
                     b[k] = b[k][:-1]
     day = sorted({d for b in boards.values() for d in b["date"]})[-1]
 
+    # 数据新鲜度自检：板块日K是本页唯一输入，它滞后本页就滞后。
+    # 旧版静默沿用旧K线，页面照常显示旧日期，看不出"没更新"——这里显式算出滞后并写进产物。
+    trade_day = latest_trade_day()
+    lag_days = 0
+    if trade_day and trade_day > day:
+        try:
+            lag_days = sum(1 for d in all_trade_days() if day < d <= trade_day)
+        except Exception:
+            lag_days = 1
+    lag_boards = sum(1 for b in boards.values() if b["date"] and b["date"][-1] != day)
+    fresh = dict(dataDate=day, tradeDate=trade_day, lagDays=lag_days,
+                 lagBoards=lag_boards, universe=len(boards),
+                 klineUpdated=kl.get("updated", ""))
+    if lag_days:
+        print(f"bottom: WARN 板块日K停在 {day}，最新交易日 {trade_day}，滞后 {lag_days} 个交易日"
+              f"（{lag_boards}/{len(boards)} 个板块未对齐）——先跑 fetch_board_kline.js --refresh")
+
     picks, watch, notes, rejected = [], [], [], []
     for name, b in boards.items():
         r = evaluate(b, flows_all.get(name) or {})
@@ -369,6 +405,7 @@ def main(backtest=False):
 
     out = dict(
         date=day, generated=datetime.now().strftime("%Y-%m-%d %H:%M"),
+        fresh=fresh,
         params={k: v for k, v in P.items()},
         stats=dict(universe=len(boards), rejected=len(rejected), buy=len(picks),
                    watch=len(watch), note=len(notes), today=sum(1 for r in boards.values() if False)),

@@ -31,18 +31,38 @@ if (fs.existsSync(OUT)) {
   } catch (e) {}
 }
 
+// 单一域名被限流/封禁时整轮 167 个板块会全灭（曾实测 push2his 全 fail），故按域名轮转。
+// 熔断：某域名连续失败 6 次即本轮拉黑，避免每个板块都把所有死域名重试一遍拖垮 CI 预算。
+const HOSTS = ['push2his.eastmoney.com', '1.push2his.eastmoney.com',
+  '7.push2his.eastmoney.com', '29.push2his.eastmoney.com', 'push2delay.eastmoney.com'];
+const dead = new Set();
+const failStreak = {};
+
 async function kline(code, lmt) {
-  const u = `https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=90.${code}&klt=101&fqt=1&lmt=${lmt}&end=20500101&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55,f57,f59`;
+  const q = `/api/qt/stock/kline/get?secid=90.${code}&klt=101&fqt=1&lmt=${lmt}&end=20500101&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55,f57,f59`;
+  const live = HOSTS.filter((h) => !dead.has(h));
+  if (!live.length) return { err: 'all hosts circuit-broken' };
   let lastErr = null;
-  for (let t = 0; t < 4; t++) {
+  for (let t = 0; t < live.length * 2; t++) {
+    const host = live[t % live.length];
+    if (dead.has(host)) continue;
     try {
-      const j = JSON.parse(await (await fetch(u, { headers: H, signal: AbortSignal.timeout(10000) })).text());
-      if (j && j.rc === 0 && j.data && j.data.klines) return j.data.klines;
+      const j = JSON.parse(await (await fetch(`https://${host}${q}`,
+        { headers: H, signal: AbortSignal.timeout(10000) })).text());
+      if (j && j.rc === 0 && j.data && j.data.klines) {
+        failStreak[host] = 0;
+        return j.data.klines;
+      }
       lastErr = 'rc=' + (j && j.rc);
     } catch (e) {
       lastErr = e.message;
     }
-    await sleep(500 * (t + 1));
+    failStreak[host] = (failStreak[host] || 0) + 1;
+    if (failStreak[host] >= 6) {
+      dead.add(host);
+      console.log(`  host circuit-broken: ${host} (${lastErr})`);
+    }
+    await sleep(400 * (t + 1));
   }
   return { err: lastErr };
 }
@@ -102,6 +122,13 @@ async function kline(code, lmt) {
   out.fail = fail.slice(0, 60);
   fs.writeFileSync(OUT, JSON.stringify(out), 'utf8');
   const n = Object.keys(out.boards).length;
+  const lastDays = {};
+  for (const b of Object.values(out.boards)) {
+    const d = (b.date || []).slice(-1)[0] || 'none';
+    lastDays[d] = (lastDays[d] || 0) + 1;
+  }
   console.log(`done boards=${n} new=${ok} fail=${fail.length} size=${(fs.statSync(OUT).size / 1048576).toFixed(2)}MB`);
+  console.log('last bar distribution: ' + JSON.stringify(lastDays));
+  if (dead.size) console.log('dead hosts: ' + [...dead].join(', '));
   if (fail.length) console.log('failed: ' + fail.slice(0, 20).join(' | '));
 })();

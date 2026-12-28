@@ -2,14 +2,31 @@ name: dashboard-update
 
 # 云端无人值守更新：工作日收盘后跑采集→构建→发布到 GitHub Pages。
 # 时区：UTC；A 股 16:10（北京）= 08:10 UTC。也可在 Actions 页面手动触发。
+#
+# 为什么排了 4 个时段：GitHub 的 schedule 在低活跃仓库上会被延迟甚至整场丢弃
+# （本仓库 12-24 建链后，08:10 这一档一次都没触发过，6 次运行全是手动）。
+# 单点 cron 不可靠，故排 16:10 / 16:40 / 17:10 / 18:10 四档兜底，
+# 靠 .cloud_stamp 做当日幂等：当天成功跑完一次，后面几档直接跳过。
 
 on:
   workflow_dispatch:
+    inputs:
+      force:
+        description: "忽略当日幂等，强制重跑"
+        type: boolean
+        default: false
   schedule:
     - cron: "10 8 * * 1-5"
+    - cron: "40 8 * * 1-5"
+    - cron: "10 9 * * 1-5"
+    - cron: "10 10 * * 1-5"
 
 permissions:
   contents: write
+
+concurrency:
+  group: dashboard-update
+  cancel-in-progress: false
 
 jobs:
   update:
@@ -18,30 +35,81 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Guard (当日幂等)
+        id: guard
+        run: |
+          TODAY="$(TZ=Asia/Shanghai date +%F)"
+          STAMP="$(cat collectors/data/.cloud_stamp 2>/dev/null || echo '')"
+          echo "today=$TODAY stamp=$STAMP"
+          if [ "${{ github.event.inputs.force }}" != "true" ] && [ "$STAMP" = "$TODAY" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "今日已完成更新，跳过本档。"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "today=$TODAY" >> "$GITHUB_OUTPUT"
+
       - name: Setup Node
+        if: steps.guard.outputs.skip != 'true'
         uses: actions/setup-node@v4
         with:
           node-version: "22"
 
       - name: Setup Python
+        if: steps.guard.outputs.skip != 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: Run cloud update chain
+        if: steps.guard.outputs.skip != 'true'
         run: |
           chmod +x run_cloud.sh
           bash run_cloud.sh
 
+      - name: Report freshness (板块日线是否追上交易日)
+        id: fresh
+        if: steps.guard.outputs.skip != 'true'
+        run: |
+          python - <<'PY'
+          import json, io, os, glob, re
+          d = os.path.join('collectors', 'data')
+          days = sorted(re.search(r'(\d{8})', os.path.basename(p)).group(1)
+                        for p in glob.glob(os.path.join(d, 'zt_ths_*.json')))
+          trade = days[-1] if days else ''
+          trade = f"{trade[:4]}-{trade[4:6]}-{trade[6:]}" if trade else ''
+          kl = json.load(io.open(os.path.join(d, 'board_kline.json'), encoding='utf-8'))
+          last = {}
+          for b in kl.get('boards', {}).values():
+              k = (b.get('date') or ['none'])[-1]
+              last[k] = last.get(k, 0) + 1
+          print('最新交易日:', trade, '| 板块日线末日分布:', last)
+          bw = json.load(io.open('bottom_watch.json', encoding='utf-8'))
+          print('底部启动 date=', bw.get('date'), 'fresh=', bw.get('fresh'))
+          aligned = bool(trade) and bw.get('date') == trade
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as fh:
+              fh.write('aligned=%s\n' % ('true' if aligned else 'false'))
+          if not aligned:
+              print('::warning::底部启动滞后：板块日线停在 %s，最新交易日 %s（不落当日幂等戳，后一档会重试）'
+                    % (bw.get('date'), trade))
+          PY
+
       - name: Commit & publish
+        if: steps.guard.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          # 只有数据追平最新交易日才落当日幂等戳；仍滞后则留空，让后面几档继续重试
+          if [ "${{ steps.fresh.outputs.aligned }}" = "true" ]; then
+            echo "${{ steps.guard.outputs.today }}" > collectors/data/.cloud_stamp
+          else
+            echo "数据未追平交易日，不落幂等戳，保留后续档位重试"
+          fi
           git add -A
           if git diff --cached --quiet; then
             echo "no changes to publish"
             exit 0
           fi
-          git commit -m "data: $(date -u +%F) fund flow (cloud)"
+          git commit -m "data: $(TZ=Asia/Shanghai date +%F) fund flow (cloud)"
           git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" HEAD:main
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" HEAD:gh-pages
