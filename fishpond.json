@@ -1,6 +1,6 @@
 {
  "date": "2026-12-28",
- "generatedAt": "2026-12-28 13:24",
+ "generatedAt": "2026-12-28 13:52",
  "source": "新浪行业（49个）+ 板块内涨幅榜；入池热度=成交额分位×60%+涨跌幅方向分位×40%；活跃度另计",
  "total": 6036.97672648,
  "up": 20,
@@ -460,27 +460,8 @@
    "heat": 63.0,
    "score": 74,
    "streak": 1,
-   "fish": [
-    {
-     "code": "600391",
-     "name": "航发科技",
-     "pct": 6.761,
-     "amount": 7.81285611
-    },
-    {
-     "code": "600372",
-     "name": "中航机载",
-     "pct": 2.757,
-     "amount": 3.17877286
-    },
-    {
-     "code": "000738",
-     "name": "航发控制",
-     "pct": 2.694,
-     "amount": 2.37049948
-    }
-   ],
-   "error": null
+   "fish": [],
+   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
   },
   {
    "rank": 15,
@@ -528,8 +509,27 @@
    "heat": 59.6,
    "score": 51,
    "streak": 0,
-   "fish": [],
-   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+   "fish": [
+    {
+     "code": "600371",
+     "name": "万向德农",
+     "pct": 9.981,
+     "amount": 3.04654921
+    },
+    {
+     "code": "002041",
+     "name": "登海种业",
+     "pct": 4.065,
+     "amount": 2.02315437
+    },
+    {
+     "code": "600598",
+     "name": "北大荒",
+     "pct": 3.502,
+     "amount": 3.43278708
+    }
+   ],
+   "error": null
   },
   {
    "rank": 17,
