@@ -1,6 +1,6 @@
 {
  "date": "2026-12-28",
- "generated": "2026-12-28 21:52",
+ "generated": "2026-12-29 03:10",
  "fresh": {
   "dataDate": "2026-12-28",
   "tradeDate": "2026-12-28",
@@ -180,9 +180,9 @@
    "reward": 15.2,
    "rr": 2.55,
    "flow": {
-    "net5": -5.8,
+    "net5": -7.71,
     "inDays": 0,
-    "ratio": -6.16,
+    "ratio": -6.32,
     "pctile": 0
    }
   },
@@ -212,9 +212,9 @@
    "reward": 14.0,
    "rr": 1.96,
    "flow": {
-    "net5": -5.59,
+    "net5": -7.47,
     "inDays": 0,
-    "ratio": -8.62,
+    "ratio": -8.78,
     "pctile": 0
    }
   },
