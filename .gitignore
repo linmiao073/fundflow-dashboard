@@ -5,3 +5,4 @@ _shot.js
 _err.js
 __pycache__/
 .cowork-temp/
+collectors/data/kline_cache/

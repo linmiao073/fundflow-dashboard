@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#07090e" />
+<title>接力选股 · A股资金流</title>
+<script>try{var t=localStorage.getItem('ff-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+<script src="data.js"></script>
+<script src="pick.js"></script>
+<script src="assets/base.js"></script>
+<script>
+(function(){
+  const {$,fmt,esc,num,mount} = window.APP;
+  const P = window.PICK || null;
+  const B = mount({
+    page:'pick.html', title:'接力选股 · 先择时后选股', minimal:true,
+    dateText: P ? ('决策日 ' + P.date + ' · 生成于 ' + P.generated) : '数据未生成',
+    badges: P ? [`<span class="badge ${P.picks.length ? 'warn' : 'cool'}">${P.picks.length ? '出手 ' + P.picks.length + ' 只' : '今日空仓'}</span>`,
+                 `<span class="badge acc">${esc(P.mood.temp)}市 ${P.mood.rate != null ? P.mood.rate + '%' : '—'}</span>`] : [],
+  });
+
+  if (!P) {
+    B.innerHTML = '<div class="card"><div class="empty">选股数据未生成。运行 python pick_system.py 后刷新。</div></div>';
+    return;
+  }
+
+  const M = P.mood, PA = P.params, BT = P.backtest, EX = P.exec;
+  const hot = M.temp === '热', cold = M.temp === '冷';
+
+  function pickRow(x){
+    return `<div class="pk">
+      <div class="pk-hd">
+        <div class="pk-nm">${esc(x.n)}<span class="pk-cd">${x.c}</span>${x.lead ? '<span class="gn-lead">龙头</span>' : ''}${x.zbc ? '<span class="gn-zb">炸' + x.zbc + '</span>' : ''}</div>
+        <div class="pk-sc">${num(x.score,1)}</div>
+      </div>
+      <div class="pk-num">
+        <span>${x.lb} 板</span><span>首封 <b>${esc(x.fbt || '—')}</b></span>
+        <span>封单 <b>${fmt(x.seal,2)}亿</b>${x.sr != null ? '<em>占盘 ' + fmt(x.sr,2) + '%' + '</em>' : ''}</span>
+        <span>换手 <b>${x.turn != null ? fmt(x.turn,1) + '%' : '—'}</b></span>
+        <span>基因 <b>${num(x.raw,0)}</b><em>近一年 ${x.n250} 次</em></span>
+      </div>
+      <div class="pk-why">${esc(x.why || '')}</div>
+    </div>`;
+  }
+
+  function vetoRow(x){
+    return `<div class="pk off">
+      <div class="pk-hd"><div class="pk-nm">${esc(x.n)}<span class="pk-cd">${x.c}</span></div><div class="pk-sc dim">—</div></div>
+      <div class="pk-vt">${esc(x.veto || '')}</div>
+    </div>`;
+  }
+
+  const btRow = (lab, s) => s
+    ? `<tr><td>${lab}</td><td class="n">${s.n}</td><td class="n ${s.mean > 0 ? 'up' : 'dn'}">${fmt(s.mean,2)}%</td><td class="n">${fmt(s.win,1)}%</td><td class="n dn">${fmt(s.worst,2)}%</td></tr>`
+    : `<tr><td>${lab}</td><td class="n" colspan="4">无交易（空仓）</td></tr>`;
+
+  B.innerHTML = `
+    <div class="card">
+      <div class="pk-gate ${hot ? 'go' : cold ? 'stop' : 'wait'}">
+        <div class="pk-gate-h">${P.picks.length ? '✅ 今天可以出手' : '🛑 今天不出手'}</div>
+        <div class="pk-gate-t">${esc(P.empty || ('热市，选 ' + P.picks.length + ' 只，次日竞价执行'))}</div>
+        <div class="pk-gate-m">昨日 ${M.prevN || 0} 只涨停 → 今日晋级 <b>${M.up || 0}</b> 只（<b>${M.rate != null ? M.rate : '—'}%</b>）· 昨日炸板率 ${M.zb != null ? M.zb : '—'}% · 出手线 ${PA.moodMin}%</div>
+      </div>
+      <div class="say" style="font-size:13px;color:var(--txt-2);line-height:1.75">
+        这套系统的第一条规则不是选哪只票，是<b class="hl">今天该不该动手</b>。
+        回测里热市（昨日晋级率≥${PA.moodMin}%）次日均 <b class="up">+2.82%</b>、温市 +0.68%、冷市 -0.37%——
+        情绪比任何个股因子都重要一个数量级。所以<b>大部分交易日这里就该是空的</b>。
+      </div>
+      ${P.picks.length ? `<div class="gn-sec-h"><b>🎯 次日竞价候选</b><em>${P.picks.length} 只 · 按分数排序</em></div>${P.picks.map(pickRow).join('')}` : ''}
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>执行纪律</h2><em>买卖点与仓位</em></div>
+      <div class="note">
+        <b class="hl">买入</b>：${esc(EX.buy)}<br>
+        <b class="hl">仓位</b>：${esc(EX.size)}<br>
+        <b class="hl">止盈止损</b>：${esc(EX.stop)}<br>
+        <b class="hl">提醒</b>：${esc(EX.note)}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>回测 · 训练与样本外分开</h2><em>阈值只在前 2/3 选</em></div>
+      <div class="pk-warn">${esc(P.warning)}</div>
+      <div class="note" style="margin-bottom:8px">
+        训练 ${PA.train[0]}~${PA.train[1]}／样本外 ${PA.test[0]}~${PA.test[1]}。
+        收益口径＝<b class="hl">次日竞价买入</b>，开盘即一字涨停的判买不到、直接剔除样本。
+      </div>
+      <table class="pk-tb">
+        <thead><tr><th>口径</th><th class="n">笔数</th><th class="n">均值</th><th class="n">胜率</th><th class="n">最差</th></tr></thead>
+        <tbody>
+          <tr class="pk-sp"><td colspan="5">训练集 · 出手 ${BT.trainDays} 天</td></tr>
+          ${btRow('竞价买→当日收盘卖', BT.train.close)}
+          ${btRow('挂 +5% 止盈否则收盘', BT.train.tp)}
+          ${btRow('竞价买→次日开盘卖', BT.train.next)}
+          ${btRow('基准：涨停池全买', BT.baseline.train)}
+          <tr class="pk-sp"><td colspan="5">样本外 · 出手 ${BT.testDays} 天</td></tr>
+          ${btRow('本系统', BT.test.close)}
+          ${btRow('基准：涨停池全买', BT.baseline.test)}
+        </tbody>
+      </table>
+      <div class="note" style="margin-top:8px">
+        样本外那 ${PA.test[1].slice(4,6)}-${PA.test[1].slice(6)} 前后共 10 个交易日里<b class="hl">一个热市都没有</b>，
+        所以系统全程空仓、收益 0%，而同期涨停池全买是 <b class="dn">${BT.baseline.test ? fmt(BT.baseline.test.mean,2) : '—'}%</b>。
+        <b>空仓跑赢基准，靠的不是选股，是没动手。</b>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>今日候选池 · 逐票裁决</h2><em>${P.all.length} 只</em></div>
+      <div class="gn-fl" id="pkFl">
+        <button class="chip on" data-f="pass">通过 ${P.all.filter(x => !x.veto).length}</button>
+        <button class="chip" data-f="veto">被否决 ${P.all.filter(x => x.veto).length}</button>
+        <button class="chip" data-f="all">全部 ${P.all.length}</button>
+      </div>
+      <div id="pkList"></div>
+    </div>
+
+    <div class="card tight">
+      <div class="card-h"><h2>设计依据 · 每条都是踩过的坑</h2><em>可复现</em></div>
+      <div class="note">
+        ${(P.lessons || []).map((t,i) => `<b class="hl">${i+1}</b> ${esc(t)}`).join('<br>')}
+      </div>
+    </div>`;
+
+  function render(f){
+    const L = $('pkList');
+    const pass = P.all.filter(x => !x.veto), vt = P.all.filter(x => x.veto);
+    if (f === 'pass') { L.innerHTML = pass.length ? pass.map(pickRow).join('') : '<div class="empty">今天没有票通过否决层</div>'; return; }
+    if (f === 'veto') { L.innerHTML = vt.length ? vt.map(vetoRow).join('') : '<div class="empty">无</div>'; return; }
+    L.innerHTML = pass.map(pickRow).join('') + vt.map(vetoRow).join('');
+  }
+  render('pass');
+  const fl = $('pkFl');
+  fl.onclick = e => {
+    const b = e.target.closest('button[data-f]');
+    if (!b) return;
+    [].forEach.call(fl.children, c => c.classList.toggle('on', c === b));
+    render(b.dataset.f);
+  };
+})();
+</script>
+</body>
+</html>

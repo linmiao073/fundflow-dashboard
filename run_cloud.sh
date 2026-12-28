@@ -77,5 +77,7 @@ run "$PY" build_ladder.py
 run "$PY" build_fishpond.py
 run "$PY" build_bottom.py
 run "$PY" export_data.py
+run "$PY" build_gene.py   # 涨停基因：复盘候选二次筛（依赖 data.json / ladder.json / fishpond.json）
+run "$PY" pick_system.py  # 接力选股：先择时后选股（依赖涨停池 + kline_cache）
 
 log "=== cloud done (flowOK=$flowOK, date=$YMD) ==="

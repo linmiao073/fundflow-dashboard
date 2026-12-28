@@ -105,6 +105,8 @@ Set-Location $SITE
 & python "build_fishpond.py" 2>&1 | ForEach-Object { Log "fish: $_" }
 & python "build_bottom.py" 2>&1 | ForEach-Object { Log "bottom: $_" }
 & python "export_data.py" 2>&1 | ForEach-Object { Log "export: $_" }
+& python "build_gene.py" 2>&1 | ForEach-Object { Log "gene: $_" }
+& python "pick_system.py" 2>&1 | ForEach-Object { Log "pick: $_" }
 
 # ---------------- D. 发布（显式 -C 站点目录，不依赖当前工作目录） ----------------
 $today = Get-Date -Format "yyyy-MM-dd"

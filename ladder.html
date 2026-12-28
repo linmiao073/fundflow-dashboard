@@ -58,9 +58,11 @@
       if (!arr.length) return `<td class="em"></td>`;
       const hi = (k === r.max) && r.max >= 2;
       const names = arr.map((x, i) => {
-        const tip = [x.why, x.amt ? '封单 ' + x.amt + ' 亿' : '', x.fbt ? '首封 ' + x.fbt : '', x.rec ? '回封' : '']
+        const nbTxt = x.nb ? (x.nb.n + '天' + x.nb.m + '板') : '';
+        const tip = [nbTxt ? nbTxt + '（断 ' + (x.nb.n - x.nb.m) + ' 次）' : '', x.why,
+          x.amt ? '封单 ' + x.amt + ' 亿' : '', x.fbt ? '首封 ' + x.fbt : '', x.rec ? '回封' : '']
           .filter(Boolean).join(' · ');
-        return `<span class="s${i >= 2 ? ' x' : ''}" title="${esc(x.n + ' · ' + k + '板' + (tip ? ' · ' + tip : ''))}">${esc(x.n)}${x.rec ? '<em>回</em>' : ''}</span>`;
+        return `<span class="s${i >= 2 ? ' x' : ''}${x.nb ? ' nb' : ''}" title="${esc(x.n + ' · ' + k + '板' + (tip ? ' · ' + tip : ''))}">${x.nb ? '<i class="nbi">◆</i>' : ''}${esc(x.n)}${x.rec ? '<em>回</em>' : ''}</span>`;
       }).join('');
       const extra = arr.length > 2 ? `<span class="mo">+${arr.length - 2}</span>` : '';
       return `<td class="lv${k}${hi ? ' hi' : ''}">${hi ? '<i class="ar">▲</i>' : ''}${names}${extra}</td>`;
@@ -68,6 +70,29 @@
     return `<tr class="${r.d === W.end ? 'now' : ''}">
       <td class="c0" title="涨停 ${r.zt} 家 / 连板 ${r.lb} 只"><b>${esc(r.md)}</b><span>${esc(r.wd)}</span><i>${r.zt}·${r.lb}</i></td>${tds}</tr>`;
   }).join('');
+
+  /* ---------- X 天 X 板 · 断板走趋势 ---------- */
+  const WD = {}; (L.rows || []).forEach(r => { WD[r.md] = r.wd; });
+  const TR = L.trend || [];
+  const ts = h.trend || {};
+  const gg = [];
+  TR.forEach(x => {
+    let g = gg.filter(y => y.d === x.last)[0];
+    if (!g) { g = {d: x.last, ago: x.ago, items: []}; gg.push(g); }
+    g.items.push(x);
+  });
+  const near = gg.filter(g => g.ago <= 9), far = gg.filter(g => g.ago > 9);
+  const trdHtml = near.length ? near.map(g => {
+    const tag = g.ago === 0 ? '<i class="tg now">今日触发</i>'
+      : (g.ago === 1 ? '<i class="tg">昨板</i>' : `<i class="tg">歇 ${g.ago} 日</i>`);
+    const chips = g.items.map(x =>
+      `<span class="chip trd${g.ago === 0 ? ' t' : ''}" title="首板 ${x.start} → 最近板 ${x.last} · 断板 ${x.broke} 次 · 现连板 ${x.lb} · ${esc(x.why || '')}">${esc(x.name)} <b>${x.n}天${x.m}板</b><i>断${x.broke}</i></span>`).join('');
+    return `<div class="trd-g">
+      <div class="trd-gh"><b>${g.d}</b><span>${WD[g.d] || ''}</span>${tag}<em>${g.items.length} 只</em></div>
+      <div class="t3c">${chips}</div></div>`;
+  }).join('') : '<div class="empty">窗口里还没有断板走趋势的票</div>';
+  const farTxt = far.length
+    ? `<div class="note">更早还有 ${far.reduce((s, g) => s + g.items.length, 0)} 只（${far.map(g => g.d).join('、')}），明细只保留近 10 个交易日。</div>` : '';
 
   /* ---------- 在板链条 / 今日断板 ---------- */
   const alive = (L.chains || []).filter(x => x.alive).slice(0, 14);
@@ -88,10 +113,27 @@
         <table class="lad"><thead>${hd}</thead><tbody>${body}</tbody></table>
       </div>
       <div class="legend-inline" style="margin-top:8px">
-        <span class="up">▲ 当日最高板</span><span>底色越深＝板数越高</span><span class="dim">日期下小字＝涨停·连板家数</span><span class="dim">＋n＝还有 n 只，展开可见「回」＝回封</span>
+        <span class="up">▲ 当日最高板</span><span>底色越深＝板数越高</span><span class="nb-lg"><i class="nbi">◆</i>N 天 M 板（断过板）</span><span class="dim">＋n＝还有 n 只，展开可见「回」＝回封</span>
       </div>
       <div class="note" style="margin-top:8px">
         斜着看＝一只票的连板路径（如 粤宏远A：12.17 首板 → 12.18 二板 → 12.23 五板）；横着看＝当日梯队结构。
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>X 天 X 板 · 断板走趋势</h2><em>按最近涨停日记录</em></div>
+      <div class="note" style="margin-bottom:10px">
+        上面那张表只数「连续板」。断板后回封、走趋势的票在这里记账：<b class="hl">N 天 M 板</b>＝首板到最近涨停跨 N 个交易日、其间涨停 M 次，<b class="hl">M&lt;N 就是断过板</b>，表里打 <i class="nbi">◆</i> 的格子即此类。
+      </div>
+      <div class="note" style="margin-bottom:10px;border-left:3px solid var(--warn);padding-left:9px">
+        <b class="hl">风险提示（回测 22 日 1764 个涨停样本）</b>：接口口径已经是 3 板以上、但连续板只剩 1 板的「断板走趋势」票，次日均 <b class="dn">+0.97%</b>、晋级率 <b>18.4%</b>、大跌（≤-7%）比例 <b class="dn">15.8%</b>，是全场最差的一类；同期连续 ≥3 板的票是 +3.89% / 32.7% / 5.6%。
+        所以这一栏是<b>记账用的，不是低吸清单</b>——真要做，只做当日<b>唯一最高板</b>的龙头（回测晋级 53.8%），并列最高板只有 31.6%、大跌 15.8%。
+      </div>
+      <div class="trd-k"><span>今日触发 <b>${ts.today || 0}</b> 只</span><span>近 5 日 <b>${ts.d5 || 0}</b> 只</span><span>窗口内 <b>${ts.all || 0}</b> 只</span></div>
+      ${trdHtml}
+      ${farTxt}
+      <div class="note" style="margin-top:8px">
+        口径：相邻两板间隔 ≤ ${(L.rule || {}).gap || 3} 个交易日才连记、总跨度 ≤ ${(L.rule || {}).span || 10} 个交易日；「歇 N 日」＝最近一次涨停距今 N 个交易日没再封板。同一只票每天都按当天重算，所以历史行里的标签会随后续走势变化。
       </div>
     </div>
 

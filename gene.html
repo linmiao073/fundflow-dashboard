@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#07090e" />
+<title>涨停基因 · A股资金流</title>
+<script>try{var t=localStorage.getItem('ff-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+<script src="data.js"></script>
+<script src="gene.js"></script>
+<script src="assets/base.js"></script>
+<script>
+(function(){
+  const {$,fmt,esc,num,mount} = window.APP;
+  const G = window.GENE || null;
+  const B = mount({
+    page:'gene.html', title:'涨停基因 · 复盘二次筛', minimal:true,
+    dateText: G ? ('校验日 ' + G.date + ' · 生成于 ' + G.generated) : '数据未生成',
+    badges: G ? [`<span class="badge acc">候选 ${G.stats.checked}</span>`,
+                 `<span class="badge warn">剔除 ${G.stats.drop}</span>`,
+                 `<span class="badge cool">降级 ${G.stats.down}</span>`] : [],
+  });
+
+  if (!G || !G.items || !G.items.length) {
+    B.innerHTML = '<div class="card"><div class="empty">涨停基因未生成。运行 python build_gene.py 后刷新。</div></div>';
+    return;
+  }
+
+  const S = G.stats, IT = G.items, M = G.mood || {temp:'未知',down:18,note:''};
+  let coldGate = false;                       // 冷市不接力：默认关，回测里它买的是尾部保护不是胜率
+  const vd = x => (coldGate && x.coldWatch) ? '观望' : x.verdict;
+  const hotAll = IT.filter(x => x.hot);
+  const A = IT.filter(x => x.grade === 'A');
+  const grp = () => ({
+    keep: IT.filter(x => vd(x) === '保留'),
+    watch: IT.filter(x => vd(x) === '观望'),
+    down: IT.filter(x => vd(x) === '降级'),
+    drop: IT.filter(x => vd(x) === '剔除'),
+  });
+  const K0 = grp();
+
+  const lastTxt = last => last == null ? '—' : (last === 0 ? '今日' : last + ' 天前');
+  const srcRows = (G.bySrc || []).map(x =>
+    `<span class="chip" title="该来源共 ${x.n} 只，过筛保留 ${x.keep} 只">${esc(x.src)} ${x.n}<b>·${x.rate}%</b></span>`).join('');
+
+  function row(x){
+    const g = x.grade, v = vd(x);
+    const vcls = v === '保留' ? 'keep' : v === '观望' ? 'watch' : v === '降级' ? 'warn' : 'drop';
+    const lbTag = x.high || x.nb
+      ? `<span class="gn-lb">${esc(x.high || x.nb)}</span>` : '';
+    const prem = x.prem1 == null ? '—' : fmt(x.prem1, 2) + '%';
+    const pcls = x.prem1 > 0 ? 'up' : (x.prem1 < 0 ? 'dn' : 'muted');
+    const win = x.win1 == null ? '—' : Math.round(x.win1 * 100) + '%';
+    const sr = x.src.map(s => `<i>${esc(s)}</i>`).join('');
+    return `<div class="gn">
+      <div class="gn-hd">
+        <div class="gn-nm">${esc(x.n)}<span class="gn-cd">${x.c}</span>${lbTag}${x.zbc ? '<span class="gn-zb">炸' + x.zbc + '</span>' : ''}${x.lead ? '<span class="gn-lead">龙头</span>' : ''}${x.broken ? '<span class="gn-broken">断板走趋势</span>' : ''}</div>
+        <div class="gn-g ${g.toLowerCase()}">${g} <b>${num(x.score, 0)}</b></div>
+      </div>
+      <div class="gn-num">
+        <span>近一年 <b>${x.n250}</b> 次涨停</span>
+        <span>近 60 日 <b>${x.n60}</b></span>
+        <span>最近 <b class="${x.last === 0 ? 'up' : ''}">${lastTxt(x.last)}</b></span>
+        <span>最高 <b>${x.maxlb}</b> 连板</span>
+        <span>涨停次日 <b class="${pcls}">${prem}</b><em>胜率 ${win}</em></span>
+        ${x.sr != null ? `<span>封单/流通盘 <b class="${x.sr < 1 ? 'dn' : x.sr >= 2 ? 'up' : ''}">${fmt(x.sr, 2)}%</b><em>${x.ltsz ? '流通 ' + fmt(x.ltsz, 0) + '亿' : ''}</em></span>` : ''}
+      </div>
+      ${x.pos ? `<div class="gn-pos${x.pos >= M.down ? ' hot' : ''}"><b>位置 −${x.pos}</b>${(x.posTags || []).map(t => `<i>${esc(t)}</i>`).join('')}<em>基因 ${num(x.scoreRaw, 0)} → ${num(x.score, 0)}</em></div>` : ''}
+      <div class="gn-ft"><span class="gn-v ${vcls}">${v}</span><span>${esc(v === '观望' ? ('基因过关，但' + M.note) : (x.verdictWhy || x.why || ''))}</span></div>
+      <div class="gn-src">${sr}</div>
+    </div>`;
+  }
+
+  function sec(title, arr, sub){
+    if (!arr.length) return `<div class="gn-sec-h"><b>${title}</b><em>0 只</em></div><div class="empty">这一类今天没有</div>`;
+    return `<div class="gn-sec-h"><b>${title}</b><em>${arr.length} 只${sub ? ' · ' + sub : ''}</em></div>${arr.map(row).join('')}`;
+  }
+
+  B.innerHTML = `
+    <div class="card">
+      <div class="card-h"><h2>复盘候选，再过一道基因</h2><em>${G.rule.bars} 根日线自算</em></div>
+      <div class="gn-mood ${M.temp === '冷' ? 'cold' : M.temp === '热' ? 'hot' : 'warm'}">
+        <div class="gn-mood-h"><b>接力温度 · ${esc(M.temp)}市</b><em>昨日 ${M.prevN || 0} 只涨停 → 今天晋级 ${M.prevUp || 0} 只（${M.rate != null ? M.rate : '—'}%）· 今日降级线 ${M.down} 分</em></div>
+        <div class="gn-mood-t">${esc(M.note || '')}</div>
+        ${M.gate ? `<label class="gn-gate"><input type="checkbox" id="gnCold"> 冷市不接力（把 ${S.coldWatch || 0} 只保留票改判观望）<span>${esc(M.gateNote || '')}</span></label>` : ''}
+      </div>
+      <div class="say" style="font-size:13px;color:var(--txt-2);line-height:1.7">
+        今天复盘捋出来的 <b class="hl">${S.checked}</b> 只票，先过基因筛：
+        <b class="up">保留 ${S.keep}</b>、降级 ${S.down}、剔除 ${S.drop}。
+        今日涨停的 <b class="hl">${hotAll.length}</b> 只里，过关 <b class="up">${hotAll.filter(x => x.verdict === '保留').length}</b> 只。
+        其中 <b class="hl">${S.high || 0}</b> 只被位置惩罚拦下、<b class="hl">${S.thin || 0}</b> 只封单太薄（占流通盘不到 1%）。
+        基因管赔率，位置管此刻能不能接，封单管有没有人真金白银抬。
+      </div>
+      <div class="gn-kpis">
+        <div class="gn-kpi a"><b>${S.A}</b><span>A 级强基因</span></div>
+        <div class="gn-kpi b"><b>${S.B}</b><span>B 级有基因</span></div>
+        <div class="gn-kpi c"><b>${S.C}</b><span>C 级弱/无</span></div>
+        <div class="gn-kpi d"><b>${S.hot}</b><span>今日涨停在册</span></div>
+      </div>
+      <div class="gn-fl" id="gnFl">
+        <button class="chip" data-f="all">全部 ${IT.length}</button>
+        <button class="chip on" data-f="keep">仅保留 ${K0.keep.length}</button>
+        <button class="chip" data-f="A">A 级 ${A.length}</button>
+        <button class="chip" data-f="hot">今日涨停 ${hotAll.length}</button>
+        <button class="chip" data-f="high">高位拦下 ${S.high || 0}</button>
+        <button class="chip" data-f="thin">薄封单 ${S.thin || 0}</button>
+        <button class="chip" data-f="lead">龙头 ${S.lead || 0}</button>
+      </div>
+      <div class="gn-srcbar"><span class="muted" style="font-size:11px">按来源的过筛保留率</span>${srcRows}</div>
+    </div>
+    <div id="gnList"></div>
+    <div class="card tight">
+      <div class="card-h"><h2>口径</h2><em>可复现</em></div>
+      <div class="note">
+        <b class="hl">评分</b>：${esc(G.rule.score)}，满分 100。<br>
+        <b class="hl">位置扣分</b>：${esc(G.rule.pos || '')}。<br>
+        <b class="hl">等级</b>：${esc(G.rule.grade)}。<br>
+        <b class="hl">结论</b>：${esc(G.rule.verdict)}。<br>
+        <b class="hl">接力温度</b>：${esc(G.rule.mood || '')}。<br>
+        <b class="hl">龙头豁免</b>：${esc(G.rule.lead || '')}。<br>
+        <b class="hl">相对封单</b>：${esc(G.rule.sr || '')}。<br>
+        <b class="hl">断板走趋势</b>：${esc(G.rule.broken || '')}。<br>
+        <b class="hl">回测</b>：${esc(G.rule.backtest || '')}。<br>
+        <b class="hl">数据</b>：${esc(G.source)}；${esc(G.caliber)}<br>
+        「涨停次日」＝ 每个涨停日的下一交易日涨跌幅均值，胜率＝次日收红比例的近似（用收盘价）；样本越少越不稳，近一年涨停少于 3 次的票，这一栏只当参考。
+      </div>
+    </div>`;
+
+  let curF = 'keep';
+  function render(f){
+    curF = f;
+    const K = grp(), keep = K.keep, down = K.down, drop = K.drop;
+    const list = $('gnList');
+    if (f === 'keep') { list.innerHTML = (K.watch.length ? sec('🧊 观望 · 冷市不接力', K.watch, '票没问题，是今天不该出手') : '') + sec('✅ 保留 · 基因过关', keep, '可直接进次日候选'); return; }
+    if (f === 'thin') { list.innerHTML = sec('🪶 薄封单 · 占流通盘不到 1%', IT.filter(x => x.sr != null && x.sr < 1), '回测次日晋级率仅 13.5%'); return; }
+    if (f === 'lead') { list.innerHTML = sec('👑 龙头 · 当日唯一最高板', IT.filter(x => x.lead), '位置扣分已×0.4'); return; }
+    if (f === 'A') { list.innerHTML = sec('🏅 A 级 · 强接力基因', A, '分≥70 且近一年≥3次涨停且次日胜率≥55%'); return; }
+    if (f === 'hot') { list.innerHTML = sec('🔥 今日涨停 · 基因校验', hotAll, '含首板与连板'); return; }
+    if (f === 'high') { list.innerHTML = sec('⛰ 高位拦下 · 基因再好也不接', IT.filter(x => x.pos >= M.down), '位置扣分 ≥' + M.down); return; }
+    list.innerHTML = sec('✅ 保留 · 基因过关', keep)
+      + sec('⚠ 降级 · 只能看不能接', down)
+      + sec('⛔ 剔除 · 近一年没涨停', drop);
+  }
+  render('keep');   // 默认只显示过关的，手机上先看能接的
+
+  const cb = $('gnCold');
+  if (cb) cb.onchange = () => { coldGate = cb.checked; render(curF); };
+
+  const fl = $('gnFl');
+  fl.onclick = e => {
+    const b = e.target.closest('button[data-f]');
+    if (!b) return;
+    [].forEach.call(fl.children, c => c.classList.toggle('on', c === b));
+    render(b.dataset.f);
+  };
+})();
+</script>
+</body>
+</html>
