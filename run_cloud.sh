@@ -58,7 +58,9 @@ fi
 # 板块强度（题材+涨停池口径，不依赖东财资金）与板块日K（push2his 价格源）各自独立采集；
 # flowOK 仅用于标注资金快照是否沿用上次。
 run "$PY" "$SCRIPTS/build_board_strength.py"
-run "$NODE" "$SCRIPTS/fetch_board_kline.js" --refresh
+# 重活一律加时间预算：CI 上没有本地缓存，取数一旦限流会无限重试，
+# 拖到 job 被杀会导致整轮不提交（连已经算好的页面也发不出去）。
+run timeout 720 "$NODE" "$SCRIPTS/fetch_board_kline.js" --refresh
 if ! $flowOK; then
   log "WARN 行业资金流不可用，本轮沿用上次资金快照"
 fi
@@ -77,7 +79,7 @@ run "$PY" build_ladder.py
 run "$PY" build_fishpond.py
 run "$PY" build_bottom.py
 run "$PY" export_data.py
-run "$PY" build_gene.py   # 涨停基因：复盘候选二次筛（依赖 data.json / ladder.json / fishpond.json）
-run "$PY" pick_system.py  # 接力选股：先择时后选股（依赖涨停池 + kline_cache）
+run timeout 420 "$PY" build_gene.py   # 涨停基因：复盘候选二次筛（依赖 data.json / ladder.json / fishpond.json）
+run timeout 240 "$PY" pick_system.py  # 接力选股：先择时后选股（依赖涨停池 + kline_cache）
 
 log "=== cloud done (flowOK=$flowOK, date=$YMD) ==="

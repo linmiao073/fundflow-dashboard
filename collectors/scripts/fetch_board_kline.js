@@ -43,7 +43,9 @@ async function kline(code, lmt) {
   const live = HOSTS.filter((h) => !dead.has(h));
   if (!live.length) return { err: 'all hosts circuit-broken' };
   let lastErr = null;
-  for (let t = 0; t < live.length * 2; t++) {
+  // 总尝试次数固定 4 次（与改造前一致），只是每次换一个活着的域名，
+  // 避免"每域名各试2次"把单板块最坏耗时从 45s 抬到 122s 拖垮 40min 的 CI 预算。
+  for (let t = 0; t < 4; t++) {
     const host = live[t % live.length];
     if (dead.has(host)) continue;
     try {
