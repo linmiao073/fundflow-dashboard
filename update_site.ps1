@@ -112,8 +112,15 @@ Set-Location $SITE
 $today = Get-Date -Format "yyyy-MM-dd"
 git -C $SITE add -A 2>&1 | Out-Null
 $commitOut = git -C $SITE -c core.quotepath=false commit -m "data: $today fund flow update" 2>&1
-if ("$commitOut" -match "nothing to commit") { Log "git: 无内容变更" } else { "$commitOut" | ForEach-Object { Log "git: $_" } }
-git -C $SITE push origin main 2>&1 | ForEach-Object { Log "push main: $_" }
+if ("$commitOut" -match "nothing to commit") { Log "git: no change to commit" } else { "$commitOut" | ForEach-Object { Log "git: $_" } }
+$pushOut = git -C $SITE push origin main 2>&1
+"$pushOut" | ForEach-Object { Log "push main: $_" }
+if ("$pushOut" -match "rejected|fetch first") {
+  # 云端 CI 可能已抢先提交：以本地为准 rebase 后重推一次
+  Log "push main: retry after pull --rebase -X ours"
+  git -C $SITE pull --rebase -X ours origin main 2>&1 | ForEach-Object { Log "pull: $_" }
+  git -C $SITE push origin main 2>&1 | ForEach-Object { Log "push main retry: $_" }
+}
 git -C $SITE push -f origin "main:gh-pages" 2>&1 | ForEach-Object { Log "push gh-pages: $_" }
 
 Log "=== done (flowOK=$flowOK, date=$YMD) ==="

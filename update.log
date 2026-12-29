@@ -1640,3 +1640,4 @@
 [2026-12-29 16:03:09] push gh-pages:  ! [remote rejected] main -> gh-pages (cannot lock ref 'refs/heads/gh-pages': is at 1e61853ab012d724b811b30e14cc70b9c05f9f5b but expected fd6cbe0fbafd9bc912ab794f08adfed410dd6b4c)
 [2026-12-29 16:03:09] push gh-pages: error: failed to push some refs to 'https://github.com/linmiao073/fundflow-dashboard.git'
 [2026-12-29 16:03:09] === done (flowOK=True, date=20261229) ===
+[2026-12-29 16:08:00] manual: section C (build+export) rerun after duplicate 16:00 runs; data date=2026-12-29 published
