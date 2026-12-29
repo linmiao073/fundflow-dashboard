@@ -361,5 +361,16 @@
   "lianban": 8,
   "phase": "分歧",
   "score": 43
+ },
+ {
+  "date": "20261229",
+  "ztCount": 60,
+  "dtCount": 15,
+  "zbCount": null,
+  "zbr": null,
+  "maxLbc": 6,
+  "lianban": 13,
+  "phase": "修复",
+  "score": 64
  }
 ]

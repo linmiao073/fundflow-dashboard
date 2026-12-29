@@ -1060,3 +1060,583 @@
 [2026-12-23 19:21:19] push main: Everything up-to-date
 [2026-12-23 19:21:21] push gh-pages: Everything up-to-date
 [2026-12-23 19:21:21] === done (flowOK=True, date=20261223) ===
+[2026-12-24 16:00:01] sandbox base = 443d029cf52a32ab98529bf54f395ce1
+[2026-12-24 16:00:01] === start ===
+[2026-12-24 16:00:02] zt: 20261224 涨停=62 连板=17 最高=4 炸板=34 题材词=161 首位=人形机器人x19
+[2026-12-24 16:00:27] risk: risk scan done: 62 pool, 13 warned, fail 0
+[2026-12-24 16:00:27] risk:   [high] 002872 天圣制药 — ST/风险警示
+[2026-12-24 16:00:27] risk:   [high] 002086 东方海洋 — 风险提示/澄清·处罚/立案·诉讼/仲裁
+[2026-12-24 16:00:27] risk:   [high] 603626 科森科技 — 处罚/立案
+[2026-12-24 16:00:27] risk:   [high] 603580 艾艾精工 — 股权变动·停牌
+[2026-12-24 16:00:27] risk:   [high] 002681 奋达科技 — 处罚/立案
+[2026-12-24 16:00:27] risk:   [mid] 603135 中重科技 — 股权变动
+[2026-12-24 16:00:27] risk:   [mid] 002172 澳洋健康 — 减持/冻结
+[2026-12-24 16:00:27] risk:   [mid] 600721 百花医药 — 诉讼/仲裁
+[2026-12-24 16:00:27] risk:   [mid] 003040 楚天龙 — 股权变动
+[2026-12-24 16:00:27] risk:   [mid] 603112 华翔股份 — 股权变动
+[2026-12-24 16:00:27] risk:   [mid] 002005 德豪润达 — 诉讼/仲裁
+[2026-12-24 16:00:27] risk:   [mid] 603028 赛福天 — 诉讼/仲裁
+[2026-12-24 16:00:27] risk:   [mid] 002708 光洋股份 — 减持/冻结
+[2026-12-24 16:00:27] concept: mode=full
+[2026-12-24 16:00:27] concept:   conceptMap retry 1: gnSection not found len=404
+[2026-12-24 16:00:29] concept:   conceptMap retry 2: gnSection not found len=404
+[2026-12-24 16:00:33] concept:   conceptMap retry 3: gnSection not found len=404
+[2026-12-24 16:00:39] concept:   !! 概念榜取不到，沿用上次清单 307 个
+[2026-12-24 16:00:39] concept: concepts: 307 量子: 885730:量子科技
+[2026-12-24 16:02:23] concept: done items=4 (+hot 0) fail=303 date=2026-12-24 size=0.11MB
+[2026-12-24 16:02:23] concept: hot-fail: 人形机器人 | 减速器 | 量子科技 | 机器人概念 | 网络安全 | 光刻机 | 共封装光学(CPO) | 华为昇腾 | 数据安全 | 数字货币 | 创新药 | AI应用 | 电子身份证 | ST板块 | 商业航天 | PCB概念 | 海南自贸区 | 脑机接口 | 芯片概念
+[2026-12-24 16:02:23] concept: failed: 页岩气 | 苹果概念 | 建筑节能 | 煤化工概念 | 食品安全 | 固废处理 | 文化传媒概念 | 安防 | 特高压 | 特钢概念 | 天然气 | 土地流转 | 手机游戏 | 网络安全 | 乳业
+[2026-12-24 16:02:23] trade date = 20261224
+[2026-12-24 16:02:25] breadth: ok 2026-12-24 boards 90 up 2943 down 2383 ratio 55.3
+[2026-12-24 16:02:25] breadth:   汽车零部件      up236 dn 32  2.68%  舜宇精工
+[2026-12-24 16:02:25] breadth:   通用设备       up193 dn 56  2.35%  翔楼新材
+[2026-12-24 16:02:25] breadth:   半导体        up151 dn 38  1.15%  赛微电子
+[2026-12-24 16:02:25] breadth:   专用设备       up130 dn 57  0.88%  杰克科技
+[2026-12-24 16:02:25] breadth:   软件开发       up118 dn 20  2.09%  思特奇
+[2026-12-24 16:02:25] breadth:   IT服务       up 94 dn 29  1.14%  云天励飞
+[2026-12-24 16:02:25] breadth:   化学制药       up 91 dn 63  0.39%  天圣制药
+[2026-12-24 16:02:25] breadth:   医疗器械       up 86 dn 49  0.74%  正川股份
+[2026-12-24 16:02:25] breadth: -- 最弱 --
+[2026-12-24 16:02:25] breadth:   零售         up  7 dn 57  -1.35%
+[2026-12-24 16:02:25] breadth:   食品加工制造     up 11 dn 55  -1.36%
+[2026-12-24 16:02:25] breadth:   饮料制造       up  3 dn 41  -1.42%
+[2026-12-24 16:02:25] breadth:   建筑材料       up 16 dn 52  -0.57%
+[2026-12-24 16:02:25] breadth:   建筑装饰       up 50 dn 83  -0.1%
+[2026-12-24 16:02:25] index(em): index_market(em) items= 4 breadth= {'up': 2943, 'down': 2383, 'flat': None, 'pct': None}
+[2026-12-24 16:02:31] ths: limit_up_pool skip: status_code=-1
+[2026-12-24 16:02:31] ths: date=20261224 themes=12 xuanxue=2 boardTheme=8 dtBoards=6 shortReason=False
+[2026-12-24 16:02:31] ths: top: 机器人概念 32涨停/5连板 8天4板, 新能源汽车 24涨停/4连板 8天4板, 华为概念 13涨停/6连板 7天3板, 人工智能 13涨停/5连板 7天3板, 人形机器人 21涨停/0连板 首板, 物联网 9涨停/5连板 6天4板
+[2026-12-24 16:02:31] ths: 玄学: 奥飞娱乐(1、据2026年11月3日投资者关系活动记录表，公司计划), 海洋王(1、据2026年11月26日互动易，公司携带绿色、智慧照)
+[2026-12-24 16:02:31] pool: pool=62 -> zt_pool_20261224.json
+[2026-12-24 16:02:31] sent(local): {"zt":62,"dt":14,"lb":17,"max":4,"reopen":34,"up":2943,"down":2383,"phase":"修复","score":61,"prevZT":32}
+[2026-12-24 16:02:33] flow: C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\collect_node2.js:37
+[2026-12-24 16:02:33] flow:   if (!klineHost) throw new Error('kline host unavailable');
+[2026-12-24 16:02:33] flow:                         ^
+[2026-12-24 16:02:33] flow: System.Management.Automation.RemoteException
+[2026-12-24 16:02:33] flow: Error: kline host unavailable
+[2026-12-24 16:02:33] flow:     at C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\collect_node2.js:37:25
+[2026-12-24 16:02:33] flow: System.Management.Automation.RemoteException
+[2026-12-24 16:02:33] flow: Node.js v22.23.2
+[2026-12-24 16:02:34] flowCount=495
+[2026-12-24 16:02:34] strength: ok 20261224 boards 12 groups 5 hy 1 pool 62
+[2026-12-24 16:02:34] strength: -- 明细题材 --
+[2026-12-24 16:02:34] strength:   机器人概念        score100 32涨停  5连板 8天4板   龙头 铁流股份 4板 tags=3
+[2026-12-24 16:02:34] strength:   新能源汽车        score 83 24涨停  4连板 8天4板   龙头 铁流股份 4板 tags=3
+[2026-12-24 16:02:34] strength:   华为概念         score 62 13涨停  6连板 7天3板   龙头 东信和平 3板 tags=5
+[2026-12-24 16:02:34] strength:   物联网          score 58  9涨停  5连板 6天4板   龙头 海洋王 4板 tags=1
+[2026-12-24 16:02:34] strength:   人工智能         score 54 13涨停  5连板 7天3板   龙头 日辰股份 2板 tags=1
+[2026-12-24 16:02:34] strength:   汽车零部件        score 52 11涨停  2连板 8天4板   龙头 铁流股份 4板 tags=3
+[2026-12-24 16:02:34] strength:   低空经济         score 51 11涨停  3连板 7天3板   龙头 东信和平 3板 tags=5
+[2026-12-24 16:02:34] strength:   比亚迪概念        score 49 14涨停  2连板 3天3板   龙头 宇环数控 2板 tags=5
+[2026-12-24 16:02:34] strength:   数字经济         score 47 10涨停  4连板 7天3板   龙头 中重科技 2板 tags=1
+[2026-12-24 16:02:34] strength:   人形机器人        score 46 21涨停  0连板 首板     龙头 模塑科技 1板 tags=5
+[2026-12-24 16:02:34] strength: -- 合并后主线组 --
+[2026-12-24 16:02:34] strength:   机器人概念        score100 44涨停  9连板 最高4板 龙头 铁流股份 4板 子:新能源汽车,汽车零部件,低空经济,比亚迪概念,人形机器人,消费电子概念,数据安全
+[2026-12-24 16:02:34] strength:   华为概念         score 45 13涨停  6连板 最高3板 龙头 东信和平 3板 子:-
+[2026-12-24 16:02:34] strength:   物联网          score 42  9涨停  5连板 最高4板 龙头 海洋王 4板 子:-
+[2026-12-24 16:02:34] strength:   人工智能         score 39 13涨停  5连板 最高3板 龙头 日辰股份 2板 子:-
+[2026-12-24 16:02:34] strength:   数字经济         score 34 10涨停  4连板 最高3板 龙头 中重科技 2板 子:-
+[2026-12-24 16:02:34] strength: -- 行业 --
+[2026-12-24 16:02:34] strength:   其他         score100 62涨停 龙头 铁流股份 4板
+[2026-12-24 16:02:34] strength: -- 高度 --
+[2026-12-24 16:02:34] strength:   4板 2家: 铁流股份(机器人概念)、海洋王(物联网)
+[2026-12-24 16:02:34] strength:   3板 6家: 东信和平(多题材·)、德豪润达(机器人概念)、广东鸿图(通用票·)、爱丽家居(-)、天融信(通用票·)、恒宝股份(通用票·)
+[2026-12-24 16:02:34] strength:   2板 9家: 日辰股份(人工智能)、大庆华科(-)、联域股份(多题材·)、合富中国(人工智能)、宇环数控(多题材·)、嘉美包装(-)
+[2026-12-24 16:02:34] kline: mode=refresh lmt=NaN total=496 todo=0
+[2026-12-24 16:02:34] kline: done boards=0 new=0 fail=0 size=0.00MB
+[2026-12-24 16:02:36] push main: To https://github.com/linmiao073/fundflow-dashboard.git
+[2026-12-24 16:02:36] push main:  ! [rejected]        main -> main (fetch first)
+[2026-12-24 16:02:36] push main: error: failed to push some refs to 'https://github.com/linmiao073/fundflow-dashboard.git'
+[2026-12-24 16:02:36] push main: hint: Updates were rejected because the remote contains work that you do not
+[2026-12-24 16:02:36] push main: hint: have locally. This is usually caused by another repository pushing to
+[2026-12-24 16:02:36] push main: hint: the same ref. If you want to integrate the remote changes, use
+[2026-12-24 16:02:36] push main: hint: 'git pull' before pushing again.
+[2026-12-24 16:02:36] push main: hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+[2026-12-24 16:02:42] push gh-pages: To https://github.com/linmiao073/fundflow-dashboard.git
+[2026-12-24 16:02:42] push gh-pages:  + 1070fbe...32b6c5a main -> gh-pages (forced update)
+[2026-12-24 16:02:42] === done (flowOK=True, date=20261224) ===
+[2026-12-25 16:00:01] sandbox base = 443d029cf52a32ab98529bf54f395ce1
+[2026-12-25 16:00:01] === start ===
+[2026-12-25 16:00:02] zt: 20261225 涨停=24 连板=8 最高=4 炸板=16 题材词=70 首位=AI安全x3
+[2026-12-25 16:00:12] risk: risk scan done: 24 pool, 3 warned, fail 0
+[2026-12-25 16:00:12] risk:   [mid] 600120 浙江东方 — 监管问询
+[2026-12-25 16:00:12] risk:   [mid] 300340 科恒股份 — 诉讼/仲裁
+[2026-12-25 16:00:12] risk:   [low] 603232 格尔软件 — 风险提示/澄清
+[2026-12-25 16:00:12] concept: mode=full
+[2026-12-25 16:00:12] concept:   conceptMap retry 1: gnSection not found len=404
+[2026-12-25 16:00:14] concept:   conceptMap retry 2: gnSection not found len=404
+[2026-12-25 16:00:18] concept:   conceptMap retry 3: gnSection not found len=404
+[2026-12-25 16:00:24] concept:   !! 概念榜取不到，沿用上次清单 4 个
+[2026-12-25 16:00:24] concept: concepts: 4 量子: 
+[2026-12-25 16:01:22] concept: done items=4 (+hot 0) fail=0 date=2026-12-24 size=0.11MB
+[2026-12-25 16:01:22] concept: hot-fail: 人形机器人 | 量子科技 | 网络安全 | 共封装光学(CPO) | 机器人概念 | 固态电池 | 光刻机 | ST板块 | 华为昇腾 | 数据安全 | 减速器 | 创新药 | 数字货币 | 存储芯片 | AI应用 | 海峡两岸 | 猪肉 | PCB概念 | 商业航天
+[2026-12-25 16:01:22] trade date = 20261225
+[2026-12-25 16:01:24] breadth: ok 2026-12-25 boards 90 up 735 down 4788 ratio 13.3
+[2026-12-25 16:01:24] breadth:   电池         up 48 dn 59  0.17%  科恒股份
+[2026-12-25 16:01:24] breadth:   软件开发       up 40 dn 97  -1.62%  格尔软件
+[2026-12-25 16:01:24] breadth:   银行         up 32 dn  5  0.47%  农业银行
+[2026-12-25 16:01:24] breadth:   证券         up 30 dn 10  0.24%  中银证券
+[2026-12-25 16:01:24] breadth:   通用设备       up 27 dn228  -3.9%  九菱科技
+[2026-12-25 16:01:24] breadth:   公路铁路运输     up 20 dn 12  -0.48%  深高速
+[2026-12-25 16:01:24] breadth:   中药         up 18 dn 50  -1.52%  片仔癀
+[2026-12-25 16:01:24] breadth:   电力         up 18 dn 86  -1.65%  梅雁吉祥
+[2026-12-25 16:01:24] breadth: -- 最弱 --
+[2026-12-25 16:01:24] breadth:   汽车零部件      up 15 dn262  -4.18%
+[2026-12-25 16:01:24] breadth:   通用设备       up 27 dn228  -3.9%
+[2026-12-25 16:01:24] breadth:   专用设备       up 13 dn188  -4.02%
+[2026-12-25 16:01:24] breadth:   半导体        up 12 dn180  -4.63%
+[2026-12-25 16:01:24] breadth:   化学制品       up 14 dn168  -2.87%
+[2026-12-25 16:01:24] index(em): index_market(em) items= 4 breadth= {'up': 735, 'down': 4788, 'flat': None, 'pct': None}
+[2026-12-25 16:01:29] ths: limit_up_pool skip: status_code=-1
+[2026-12-25 16:01:29] ths: date=20261225 themes=12 xuanxue=0 boardTheme=3 dtBoards=6 shortReason=False
+[2026-12-25 16:01:29] ths: top: 华为概念 9涨停/4连板 8天4板, 机器人概念 7涨停/4连板 8天4板, 数字经济 7涨停/3连板 8天4板, 人工智能 7涨停/3连板 8天4板, 区块链 6涨停/3连板 8天4板, 一带一路 6涨停/3连板 8天4板
+[2026-12-25 16:01:29] pool: pool=24 -> zt_pool_20261225.json
+[2026-12-25 16:01:29] sent(local): {"zt":24,"dt":66,"lb":8,"max":4,"reopen":16,"up":735,"down":4788,"phase":"冰点","score":31,"prevZT":62}
+[2026-12-25 16:01:29] flow: klineHost=https://push2delay.eastmoney.com
+[2026-12-25 16:01:30] flow: clist=https://push2delay.eastmoney.com boards=495
+[2026-12-25 16:01:50] flow: etfs=13
+[2026-12-25 16:01:56] flow: flow ok=495 fail=0
+[2026-12-25 16:01:56] flow: history boards=497 dates=107 today=2026-12-25
+[2026-12-25 16:01:56] flow: etf_daily today=2026-12-25
+[2026-12-25 16:01:56] flow: DONE
+[2026-12-25 16:01:56] flowCount=495
+[2026-12-25 16:01:56] strength: ok 20261225 boards 12 groups 1 hy 1 pool 24
+[2026-12-25 16:01:56] strength: -- 明细题材 --
+[2026-12-25 16:01:56] strength:   华为概念         score100  9涨停  4连板 8天4板   龙头 广东鸿图 4板 tags=4
+[2026-12-25 16:01:56] strength:   机器人概念        score 87  7涨停  4连板 8天4板   龙头 广东鸿图 4板 tags=4
+[2026-12-25 16:01:56] strength:   数字经济         score 84  7涨停  3连板 8天4板   龙头 龙蟠科技 1板 tags=4
+[2026-12-25 16:01:56] strength:   人工智能         score 84  7涨停  3连板 8天4板   龙头 海量数据 1板 tags=4
+[2026-12-25 16:01:57] strength:   无人机          score 82  7涨停  2连板 8天4板   龙头 广东鸿图 4板 tags=4
+[2026-12-25 16:01:57] strength:   区块链          score 80  6涨停  3连板 8天4板   龙头 安妮股份 1板 tags=3
+[2026-12-25 16:01:57] strength:   一带一路         score 80  6涨停  3连板 8天4板   龙头 龙蟠科技 1板 tags=4
+[2026-12-25 16:01:57] strength:   数据安全         score 78  6涨停  2连板 8天4板   龙头 海量数据 1板 tags=4
+[2026-12-25 16:01:57] strength:   网络安全         score 78  6涨停  2连板 8天4板   龙头 安妮股份 1板 tags=3
+[2026-12-25 16:01:57] strength:   低空经济         score 77  5涨停  3连板 8天4板   龙头 广东鸿图 4板 tags=4
+[2026-12-25 16:01:57] strength: -- 合并后主线组 --
+[2026-12-25 16:01:57] strength:   华为概念         score100 17涨停  5连板 最高4板 龙头 广东鸿图 4板 子:机器人概念,数字经济,人工智能,无人机,区块链,一带一路,数据安全,网络安全,低空经济,数据要素,储能
+[2026-12-25 16:01:57] strength: -- 行业 --
+[2026-12-25 16:01:57] strength:   其他         score100 24涨停 龙头 爱丽家居 4板
+[2026-12-25 16:01:57] strength: -- 高度 --
+[2026-12-25 16:01:57] strength:   4板 4家: 爱丽家居(-)、恒宝股份(华为概念)、天融信(华为概念)、广东鸿图(华为概念)
+[2026-12-25 16:01:57] strength:   3板 1家: 大庆华科(-)
+[2026-12-25 16:01:57] strength:   2板 3家: 东方嘉盛(华为概念)、三峡新材(-)、中化装备(华为概念)
+[2026-12-25 16:01:57] kline: mode=refresh lmt=NaN total=496 todo=0
+[2026-12-25 16:01:57] kline: done boards=0 new=0 fail=0 size=0.00MB
+[2026-12-25 16:01:59] push main: To https://github.com/linmiao073/fundflow-dashboard.git
+[2026-12-25 16:01:59] push main:  ! [rejected]        main -> main (fetch first)
+[2026-12-25 16:01:59] push main: error: failed to push some refs to 'https://github.com/linmiao073/fundflow-dashboard.git'
+[2026-12-25 16:01:59] push main: hint: Updates were rejected because the remote contains work that you do not
+[2026-12-25 16:01:59] push main: hint: have locally. This is usually caused by another repository pushing to
+[2026-12-25 16:01:59] push main: hint: the same ref. If you want to integrate the remote changes, use
+[2026-12-25 16:01:59] push main: hint: 'git pull' before pushing again.
+[2026-12-25 16:01:59] push main: hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+[2026-12-25 16:02:05] push gh-pages: To https://github.com/linmiao073/fundflow-dashboard.git
+[2026-12-25 16:02:05] push gh-pages:  + 18bbffd...32b6c5a main -> gh-pages (forced update)
+[2026-12-25 16:02:05] === done (flowOK=True, date=20261225) ===
+[2026-12-28 16:00:01] sandbox base = 443d029cf52a32ab98529bf54f395ce1
+[2026-12-28 16:00:01] === start ===
+[2026-12-28 16:00:01] zt: 20261228 涨停=44 连板=8 最高=5 炸板=16 题材词=123 首位=机器人x4
+[2026-12-28 16:00:18] risk: risk scan done: 44 pool, 8 warned, fail 0
+[2026-12-28 16:00:18] risk:   [high] 603969 银龙股份 — 处罚/立案
+[2026-12-28 16:00:18] risk:   [high] 002579 中京电子 — 处罚/立案
+[2026-12-28 16:00:18] risk:   [high] 003036 泰坦股份 — 处罚/立案
+[2026-12-28 16:00:18] risk:   [high] 603595 东尼电子 — ST/风险警示
+[2026-12-28 16:00:18] risk:   [mid] 603256 宏和科技 — 监管问询
+[2026-12-28 16:00:18] risk:   [mid] 603169 兰石重装 — 监管问询
+[2026-12-28 16:00:18] risk:   [mid] 600665 天地源 — 诉讼/仲裁
+[2026-12-28 16:00:18] risk:   [mid] 600120 浙江东方 — 监管问询
+[2026-12-28 16:00:18] concept: mode=full
+[2026-12-28 16:00:18] concept:   conceptMap retry 1: gnSection not found len=404
+[2026-12-28 16:00:20] concept:   conceptMap retry 2: gnSection not found len=404
+[2026-12-28 16:00:24] concept:   conceptMap retry 3: gnSection not found len=404
+[2026-12-28 16:00:30] concept:   !! 概念榜取不到，沿用上次清单 4 个
+[2026-12-28 16:00:30] concept: concepts: 4 量子: 
+[2026-12-28 16:01:24] concept: done items=8 (+hot 4) fail=0 date=2026-12-28 size=0.19MB
+[2026-12-28 16:01:24] concept: hot-fail: 网络安全 | 光纤概念 | 人形机器人 | 量子科技 | 固态电池 | 共封装光学(CPO) | 工业母机 | 光刻机 | 华为昇腾 | 科创次新股 | 可控核聚变 | 数据安全 | 猪肉 | F5G概念 | 创新药
+[2026-12-28 16:01:24] trade date = 20261228
+[2026-12-28 16:01:26] breadth: ok 2026-12-28 boards 90 up 2030 down 3355 ratio 37.7
+[2026-12-28 16:01:26] breadth:   通用设备       up 95 dn151  -0.1%  新锐股份
+[2026-12-28 16:01:26] breadth:   电力         up 82 dn 19  0.82%  杭州热电
+[2026-12-28 16:01:26] breadth:   专用设备       up 82 dn115  0.06%  远信工业
+[2026-12-28 16:01:26] breadth:   电池         up 68 dn 37  1.14%  ST南都
+[2026-12-28 16:01:26] breadth:   电网设备       up 66 dn 63  0.11%  远东股份
+[2026-12-28 16:01:26] breadth:   化学制品       up 65 dn113  -0.5%  达威股份
+[2026-12-28 16:01:26] breadth:   建筑装饰       up 64 dn 71  -0.11%  ST龙元
+[2026-12-28 16:01:26] breadth:   军工装备       up 55 dn 27  1.18%  *ST航图
+[2026-12-28 16:01:26] breadth: -- 最弱 --
+[2026-12-28 16:01:26] breadth:   汽车零部件      up 45 dn225  -1.66%
+[2026-12-28 16:01:26] breadth:   半导体        up 54 dn136  -0.96%
+[2026-12-28 16:01:26] breadth:   软件开发       up 28 dn109  -1.2%
+[2026-12-28 16:01:26] breadth:   IT服务       up 27 dn101  -1.34%
+[2026-12-28 16:01:26] breadth:   医疗器械       up 35 dn106  -0.92%
+[2026-12-28 16:01:26] index(em): index_market(em) items= 4 breadth= {'up': 2030, 'down': 3355, 'flat': None, 'pct': None}
+[2026-12-28 16:01:31] ths: limit_up_pool skip: status_code=-1
+[2026-12-28 16:01:31] ths: date=20261228 themes=12 xuanxue=0 boardTheme=6 dtBoards=6 shortReason=False
+[2026-12-28 16:01:31] ths: top: 储能 10涨停/2连板 9天5板, 机器人概念 8涨停/3连板 9天5板, 高端装备 9涨停/2连板 3天2板, 2026中报预增 9涨停/2连板 2天2板, 华为概念 8涨停/2连板 9天5板, 新能源汽车 8涨停/2连板 3天2板
+[2026-12-28 16:01:31] pool: pool=44 -> zt_pool_20261228.json
+[2026-12-28 16:01:31] sent(local): {"zt":44,"dt":46,"lb":8,"max":5,"reopen":16,"up":2030,"down":3355,"phase":"分歧","score":43,"prevZT":24}
+[2026-12-28 16:01:31] flow: klineHost=https://push2delay.eastmoney.com
+[2026-12-28 16:01:33] flow: clist https://push2delay.eastmoney.com fail: fetch failed
+[2026-12-28 16:01:36] flow: clist https://push2.eastmoney.com fail: fetch failed
+[2026-12-28 16:01:36] flow: cache boards=496
+[2026-12-28 16:01:52] flow: etfs=13
+[2026-12-28 16:01:57] flow: flow ok=494 fail=2
+[2026-12-28 16:01:57] flow: history boards=497 dates=108 today=2026-12-28
+[2026-12-28 16:01:57] flow: etf_daily today=2026-12-28
+[2026-12-28 16:01:57] flow: DONE
+[2026-12-28 16:01:58] flowCount=494
+[2026-12-28 16:01:58] strength: ok 20261228 boards 12 groups 11 hy 1 pool 44
+[2026-12-28 16:01:58] strength: -- 明细题材 --
+[2026-12-28 16:01:58] strength:   储能           score100 10涨停  2连板 9天5板   龙头 梅雁吉祥 2板 tags=1
+[2026-12-28 16:01:58] strength:   机器人概念        score 95  8涨停  3连板 9天5板   龙头 秦川机床 2板 tags=4
+[2026-12-28 16:01:58] strength:   华为概念         score 92  8涨停  2连板 9天5板   龙头 榕基软件 2板 tags=4
+[2026-12-28 16:01:58] strength:   一带一路         score 90  8涨停  1连板 9天5板   龙头 兰石重装 1板 tags=5
+[2026-12-28 16:01:58] strength:   数字经济         score 89  7涨停  2连板 9天5板   龙头 榕基软件 2板 tags=4
+[2026-12-28 16:01:58] strength:   网络安全         score 87  6涨停  3连板 9天5板   龙头 榕基软件 2板 tags=4
+[2026-12-28 16:01:58] strength:   5G           score 86  7涨停  1连板 9天5板   龙头 宏和科技 1板 tags=4
+[2026-12-28 16:01:58] strength:   高端装备         score 59  9涨停  2连板 3天2板   龙头 秦川机床 2板 tags=4
+[2026-12-28 16:01:58] strength:   2026中报预增     score 59  9涨停  2连板 2天2板   龙头 浙江东方 2板 tags=1
+[2026-12-28 16:01:58] strength:   新能源汽车        score 56  8涨停  2连板 3天2板   龙头 秦川机床 2板 tags=4
+[2026-12-28 16:01:58] strength: -- 合并后主线组 --
+[2026-12-28 16:01:58] strength:   储能           score100 10涨停  2连板 最高5板 龙头 梅雁吉祥 2板 子:-
+[2026-12-28 16:01:58] strength:   华为概念         score100 10涨停  2连板 最高5板 龙头 榕基软件 2板 子:5G
+[2026-12-28 16:01:58] strength:   机器人概念        score 95  8涨停  3连板 最高5板 龙头 华宏科技 2板 子:-
+[2026-12-28 16:01:58] strength:   一带一路         score 90  8涨停  1连板 最高5板 龙头 远信工业 1板 子:-
+[2026-12-28 16:01:58] strength:   数字经济         score 89  7涨停  2连板 最高5板 龙头 榕基软件 2板 子:-
+[2026-12-28 16:01:58] strength:   网络安全         score 87  6涨停  3连板 最高5板 龙头 榕基软件 2板 子:-
+[2026-12-28 16:01:58] strength:   高端装备         score 59  9涨停  2连板 最高2板 龙头 华宏科技 2板 子:-
+[2026-12-28 16:01:58] strength:   2026中报预增     score 59  9涨停  2连板 最高2板 龙头 浙江东方 2板 子:-
+[2026-12-28 16:01:58] strength:   新能源汽车        score 56  8涨停  2连板 最高2板 龙头 华宏科技 2板 子:-
+[2026-12-28 16:01:58] strength:   风电           score 53  8涨停  1连板 最高2板 龙头 秦川机床 2板 子:-
+[2026-12-28 16:01:58] strength:   海峡两岸         score 52  7涨停  2连板 最高2板 龙头 榕基软件 2板 子:-
+[2026-12-28 16:01:58] strength: -- 行业 --
+[2026-12-28 16:01:58] strength:   其他         score100 44涨停 龙头 秦川机床 2板
+[2026-12-28 16:01:58] strength: -- 高度 --
+[2026-12-28 16:01:58] strength:   5板 1家: 天融信(通用票·)
+[2026-12-28 16:01:58] strength:   2板 7家: 秦川机床(多题材·)、梅雁吉祥(储能)、华宏科技(多题材·)、浙江东方(2026中报预增)、正川股份(-)、榕基软件(多题材·)
+[2026-12-28 16:01:58] kline: mode=refresh lmt=NaN total=496 todo=0
+[2026-12-28 16:01:58] kline: done boards=0 new=0 fail=0 size=0.00MB
+[2026-12-28 16:02:32] push main: To https://github.com/linmiao073/fundflow-dashboard.git
+[2026-12-28 16:02:32] push main:  ! [rejected]        main -> main (fetch first)
+[2026-12-28 16:02:32] push main: error: failed to push some refs to 'https://github.com/linmiao073/fundflow-dashboard.git'
+[2026-12-28 16:02:32] push main: hint: Updates were rejected because the remote contains work that you do not
+[2026-12-28 16:02:32] push main: hint: have locally. This is usually caused by another repository pushing to
+[2026-12-28 16:02:32] push main: hint: the same ref. If you want to integrate the remote changes, use
+[2026-12-28 16:02:33] push main: hint: 'git pull' before pushing again.
+[2026-12-28 16:02:33] push main: hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+[2026-12-28 16:02:39] push gh-pages: To https://github.com/linmiao073/fundflow-dashboard.git
+[2026-12-28 16:02:39] push gh-pages:  + 37ee9fa...32b6c5a main -> gh-pages (forced update)
+[2026-12-28 16:02:39] === done (flowOK=True, date=20261228) ===
+[2026-12-29 16:00:01] sandbox base = 443d029cf52a32ab98529bf54f395ce1
+[2026-12-29 16:00:01] === start ===
+[2026-12-29 16:00:01] zt: 20261229 涨停=60 连板=13 最高=6 炸板=31 题材词=152 首位=网络安全x13
+[2026-12-29 16:00:04] sandbox base = 443d029cf52a32ab98529bf54f395ce1
+[2026-12-29 16:00:04] === start ===
+[2026-12-29 16:00:04] zt: 20261229 涨停=60 连板=13 最高=6 炸板=31 题材词=152 首位=网络安全x13
+[2026-12-29 16:00:24] risk: risk scan done: 60 pool, 16 warned, fail 0
+[2026-12-29 16:00:24] risk:   [high] 605255 天普股份 — 风险提示/澄清·处罚/立案·停牌
+[2026-12-29 16:00:24] risk:   [high] 605179 一鸣食品 — 处罚/立案
+[2026-12-29 16:00:24] risk:   [high] 002593 日上集团 — 处罚/立案
+[2026-12-29 16:00:24] risk:   [mid] 688561 奇安信 — 诉讼/仲裁
+[2026-12-29 16:00:24] risk:   [mid] 003004 声迅股份 — 股权变动
+[2026-12-29 16:00:24] risk:   [mid] 000402 金融街 — 股权变动
+[2026-12-29 16:00:24] risk:   [mid] 605188 国光连锁 — 监管问询
+[2026-12-29 16:00:24] risk:   [mid] 603065 宿迁联盛 — 股权变动
+[2026-12-29 16:00:24] risk:   [mid] 600706 曲江文旅 — 股权变动
+[2026-12-29 16:00:24] risk:   [mid] 000032 深桑达A — 诉讼/仲裁
+[2026-12-29 16:00:24] risk:   [mid] 000590 古汉医药 — 诉讼/仲裁
+[2026-12-29 16:00:25] risk:   [mid] 002708 光洋股份 — 减持/冻结
+[2026-12-29 16:00:25] risk:   [mid] 600665 天地源 — 诉讼/仲裁
+[2026-12-29 16:00:25] risk:   [mid] 603169 兰石重装 — 监管问询
+[2026-12-29 16:00:25] risk:   [mid] 000721 西安饮食 — 业绩风险
+[2026-12-29 16:00:25] risk:   [mid] 002583 海能达 — 诉讼/仲裁
+[2026-12-29 16:00:25] concept: mode=full
+[2026-12-29 16:00:25] concept:   conceptMap retry 1: gnSection not found len=404
+[2026-12-29 16:00:26] risk: risk scan done: 60 pool, 16 warned, fail 0
+[2026-12-29 16:00:26] risk:   [high] 605255 天普股份 — 风险提示/澄清·处罚/立案·停牌
+[2026-12-29 16:00:26] risk:   [high] 605179 一鸣食品 — 处罚/立案
+[2026-12-29 16:00:26] risk:   [high] 002593 日上集团 — 处罚/立案
+[2026-12-29 16:00:26] risk:   [mid] 688561 奇安信 — 诉讼/仲裁
+[2026-12-29 16:00:26] risk:   [mid] 003004 声迅股份 — 股权变动
+[2026-12-29 16:00:26] risk:   [mid] 000402 金融街 — 股权变动
+[2026-12-29 16:00:26] risk:   [mid] 605188 国光连锁 — 监管问询
+[2026-12-29 16:00:26] risk:   [mid] 603065 宿迁联盛 — 股权变动
+[2026-12-29 16:00:26] risk:   [mid] 600706 曲江文旅 — 股权变动
+[2026-12-29 16:00:26] risk:   [mid] 000032 深桑达A — 诉讼/仲裁
+[2026-12-29 16:00:26] risk:   [mid] 000590 古汉医药 — 诉讼/仲裁
+[2026-12-29 16:00:26] risk:   [mid] 002708 光洋股份 — 减持/冻结
+[2026-12-29 16:00:26] risk:   [mid] 600665 天地源 — 诉讼/仲裁
+[2026-12-29 16:00:26] risk:   [mid] 603169 兰石重装 — 监管问询
+[2026-12-29 16:00:26] risk:   [mid] 000721 西安饮食 — 业绩风险
+[2026-12-29 16:00:26] risk:   [mid] 002583 海能达 — 诉讼/仲裁
+[2026-12-29 16:00:26] concept: mode=full
+[2026-12-29 16:00:26] concept:   conceptMap retry 1: gnSection not found len=404
+[2026-12-29 16:00:27] concept:   conceptMap retry 2: gnSection not found len=404
+[2026-12-29 16:00:28] concept:   conceptMap retry 2: gnSection not found len=404
+[2026-12-29 16:00:31] concept:   conceptMap retry 3: gnSection not found len=404
+[2026-12-29 16:00:32] concept:   conceptMap retry 3: gnSection not found len=404
+[2026-12-29 16:00:37] concept:   !! 概念榜取不到，沿用上次清单 8 个
+[2026-12-29 16:00:37] concept: concepts: 8 量子: 
+[2026-12-29 16:00:38] concept:   !! 概念榜取不到，沿用上次清单 8 个
+[2026-12-29 16:00:38] concept: concepts: 8 量子: 
+[2026-12-29 16:01:35] concept: done items=4 (+hot 0) fail=4 date=2026-12-28 size=0.11MB
+[2026-12-29 16:01:35] concept: hot-fail: 网络安全 | 人形机器人 | 量子科技 | 电子身份证 | 华为昇腾 | 共封装光学(CPO) | 机器人概念 | 数字货币 | 数据安全 | 减速器 | 芯片概念 | 光刻机 | 白酒概念 | 商业航天 | AI应用 | 可控核聚变 | ST板块 | 算力租赁 | 固态电池
+[2026-12-29 16:01:35] concept: failed: 机器人概念 | ST板块 | PCB概念 | 转基因
+[2026-12-29 16:01:35] trade date = 20261229
+[2026-12-29 16:01:35] zt-hist: 20261229 涨停=60 连板=13 最高=6 炸板=31 题材词=152 首位=网络安全x13
+[2026-12-29 16:01:36] zt-hist: 20261228 涨停=44 连板=8 最高=5 炸板=16 题材词=123 首位=机器人x4
+[2026-12-29 16:01:36] zt-hist: 20261225 涨停=24 连板=8 最高=4 炸板=16 题材词=70 首位=AI安全x3
+[2026-12-29 16:01:36] concept: done items=4 (+hot 0) fail=4 date=2026-12-28 size=0.11MB
+[2026-12-29 16:01:36] concept: hot-fail: 网络安全 | 人形机器人 | 量子科技 | 电子身份证 | 华为昇腾 | 共封装光学(CPO) | 机器人概念 | 数字货币 | 数据安全 | 减速器 | 芯片概念 | 光刻机 | 白酒概念 | 商业航天 | AI应用 | 可控核聚变 | ST板块 | 算力租赁 | 固态电池
+[2026-12-29 16:01:36] concept: failed: 机器人概念 | ST板块 | PCB概念 | 转基因
+[2026-12-29 16:01:36] trade date = 20261229
+[2026-12-29 16:01:36] zt-hist: 20261229 涨停=60 连板=13 最高=6 炸板=31 题材词=152 首位=网络安全x13
+[2026-12-29 16:01:37] zt-hist: 20261224 涨停=62 连板=17 最高=4 炸板=34 题材词=161 首位=人形机器人x19
+[2026-12-29 16:01:37] zt-hist: 20261228 涨停=44 连板=8 最高=5 炸板=16 题材词=123 首位=机器人x4
+[2026-12-29 16:01:37] zt-hist: 20261223 涨停=32 连板=13 最高=5 炸板=20 题材词=96 首位=“羊”字辈x2
+[2026-12-29 16:01:37] zt-hist: 20261225 涨停=24 连板=8 最高=4 炸板=16 题材词=70 首位=AI安全x3
+[2026-12-29 16:01:38] zt-hist: 20261222 涨停=31 连板=13 最高=4 炸板=17 题材词=86 首位=人形机器人x5
+[2026-12-29 16:01:38] zt-hist: 20261224 涨停=62 连板=17 最高=4 炸板=34 题材词=161 首位=人形机器人x19
+[2026-12-29 16:01:38] zt-hist: 20261221 涨停=86 连板=12 最高=6 炸板=44 题材词=197 首位=数据安全x12
+[2026-12-29 16:01:38] zt-hist: 20261223 涨停=32 连板=13 最高=5 炸板=20 题材词=96 首位=“羊”字辈x2
+[2026-12-29 16:01:39] zt-hist: 20261218 涨停=50 连板=15 最高=5 炸板=31 题材词=143 首位=海南自贸港x5
+[2026-12-29 16:01:39] zt-hist: 20261222 涨停=31 连板=13 最高=4 炸板=17 题材词=86 首位=人形机器人x5
+[2026-12-29 16:01:39] zt-hist: 20261217 涨停=47 连板=10 最高=6 炸板=23 题材词=125 首位=人形机器人x9
+[2026-12-29 16:01:40] zt-hist: 20261221 涨停=86 连板=12 最高=6 炸板=44 题材词=197 首位=数据安全x12
+[2026-12-29 16:01:40] zt-hist: 20261216 涨停=32 连板=8 最高=5 炸板=18 题材词=92 首位=人形机器人x8
+[2026-12-29 16:01:40] zt-hist: 20261218 涨停=50 连板=15 最高=5 炸板=31 题材词=143 首位=海南自贸港x5
+[2026-12-29 16:01:40] zt-hist: 20261215 涨停=40 连板=11 最高=4 炸板=22 题材词=109 首位=人形机器人x8
+[2026-12-29 16:01:41] zt-hist: 20261217 涨停=47 连板=10 最高=6 炸板=23 题材词=125 首位=人形机器人x9
+[2026-12-29 16:01:41] zt-hist: 20261214 涨停=50 连板=19 最高=7 炸板=26 题材词=135 首位=DeepSeek概念x5
+[2026-12-29 16:01:41] zt-hist: 20261216 涨停=32 连板=8 最高=5 炸板=18 题材词=92 首位=人形机器人x8
+[2026-12-29 16:01:41] zt-hist: 20261211 涨停=57 连板=20 最高=6 炸板=18 题材词=134 首位=DeepSeek概念x6
+[2026-12-29 16:01:42] zt-hist: 20261215 涨停=40 连板=11 最高=4 炸板=22 题材词=109 首位=人形机器人x8
+[2026-12-29 16:01:42] zt-hist: 20261210 涨停=59 连板=21 最高=5 炸板=15 题材词=165 首位=人形机器人x4
+[2026-12-29 16:01:42] zt-hist: 20261214 涨停=50 连板=19 最高=7 炸板=26 题材词=135 首位=DeepSeek概念x5
+[2026-12-29 16:01:42] zt-hist: 20261209 涨停=53 连板=23 最高=6 炸板=29 题材词=146 首位=人形机器人x8
+[2026-12-29 16:01:43] zt-hist: 20261211 涨停=57 连板=20 最高=6 炸板=18 题材词=134 首位=DeepSeek概念x6
+[2026-12-29 16:01:43] zt-hist: 20261208 涨停=108 连板=21 最高=5 炸板=46 题材词=270 首位=人形机器人x12
+[2026-12-29 16:01:43] zt-hist: 20261210 涨停=59 连板=21 最高=5 炸板=15 题材词=165 首位=人形机器人x4
+[2026-12-29 16:01:43] zt-hist: 20261207 涨停=51 连板=16 最高=5 炸板=28 题材词=145 首位=量子科技x4
+[2026-12-29 16:01:44] zt-hist: 20261209 涨停=53 连板=23 最高=6 炸板=29 题材词=146 首位=人形机器人x8
+[2026-12-29 16:01:44] zt-hist: 20261204 涨停=37 连板=16 最高=4 炸板=25 题材词=101 首位=量子科技x6
+[2026-12-29 16:01:44] zt-hist: 20261208 涨停=108 连板=21 最高=5 炸板=46 题材词=270 首位=人形机器人x12
+[2026-12-29 16:01:44] zt-hist: 20261203 涨停=87 连板=23 最高=7 炸板=32 题材词=207 首位=网络安全x8
+[2026-12-29 16:01:45] zt-hist: 20261207 涨停=51 连板=16 最高=5 炸板=28 题材词=145 首位=量子科技x4
+[2026-12-29 16:01:45] zt-hist: 20261202 涨停=83 连板=40 最高=6 炸板=36 题材词=187 首位=华为昇腾x13
+[2026-12-29 16:01:45] zt-hist: 20261204 涨停=37 连板=16 最高=4 炸板=25 题材词=101 首位=量子科技x6
+[2026-12-29 16:01:45] zt-hist: 20261201 涨停=64 连板=24 最高=5 炸板=27 题材词=154 首位=稀土永磁x7
+[2026-12-29 16:01:46] zt-hist: 20261203 涨停=87 连板=23 最高=7 炸板=32 题材词=207 首位=网络安全x8
+[2026-12-29 16:01:46] zt-hist: 20261130 涨停=221 连板=147 最高=8 炸板=142 题材词=457 首位=人形机器人x38
+[2026-12-29 16:01:46] zt-hist: 20261202 涨停=83 连板=40 最高=6 炸板=36 题材词=187 首位=华为昇腾x13
+[2026-12-29 16:01:47] zt-hist: 20261127 涨停=413 连板=38 最高=7 炸板=255 题材词=755 首位=人形机器人x38
+[2026-12-29 16:01:47] zt-hist: 20261201 涨停=64 连板=24 最高=5 炸板=27 题材词=154 首位=稀土永磁x7
+[2026-12-29 16:01:47] zt-hist: 20261126 涨停=65 连板=23 最高=7 炸板=39 题材词=171 首位=商业航天x6
+[2026-12-29 16:01:47] zt-hist: 20261130 涨停=221 连板=147 最高=8 炸板=142 题材词=457 首位=人形机器人x38
+[2026-12-29 16:01:48] zt-hist: 20261125 涨停=51 连板=20 最高=6 炸板=25 题材词=122 首位=流感x6
+[2026-12-29 16:01:48] zt-hist: 20261127 涨停=413 连板=38 最高=7 炸板=255 题材词=755 首位=人形机器人x38
+[2026-12-29 16:01:48] zt-hist: 20261124 涨停=55 连板=32 最高=4 炸板=28 题材词=140 首位=人形机器人x11
+[2026-12-29 16:01:48] zt-hist: 20261126 涨停=65 连板=23 最高=7 炸板=39 题材词=171 首位=商业航天x6
+[2026-12-29 16:01:49] zt-hist: 20261125 涨停=51 连板=20 最高=6 炸板=25 题材词=122 首位=流感x6
+[2026-12-29 16:01:49] zt-hist: 20261124 涨停=55 连板=32 最高=4 炸板=28 题材词=140 首位=人形机器人x11
+[2026-12-29 16:01:50] breadth: ok 2026-12-29 boards 90 up 3472 down 1954 ratio 64.0
+[2026-12-29 16:01:50] breadth:   通用设备       up201 dn 51  1.6%  开勒股份
+[2026-12-29 16:01:50] breadth:   汽车零部件      up184 dn 82  1.23%  星源卓镁
+[2026-12-29 16:01:51] breadth:   专用设备       up144 dn 55  1.24%  爱司凯
+[2026-12-29 16:01:51] breadth:   半导体        up144 dn 48  1.03%  国芯科技
+[2026-12-29 16:01:51] breadth:   软件开发       up130 dn  8  4.14%  永信至诚
+[2026-12-29 16:01:51] breadth:   IT服务       up117 dn 12  2.87%  志晟信息
+[2026-12-29 16:01:51] breadth:   化学制品       up104 dn 72  0.31%  达威股份
+[2026-12-29 16:01:51] breadth:   电网设备       up101 dn 33  1.1%  长城科技
+[2026-12-29 16:01:51] breadth: -- 最弱 --
+[2026-12-29 16:01:51] breadth:   电池         up 13 dn 92  -2.52%
+[2026-12-29 16:01:51] breadth:   电力         up 29 dn 74  -0.75%
+[2026-12-29 16:01:51] breadth:   光伏设备       up 15 dn 55  -1.62%
+[2026-12-29 16:01:51] breadth:   工业金属       up 13 dn 41  -0.8%
+[2026-12-29 16:01:51] breadth:   钢铁         up  8 dn 36  -1.17%
+[2026-12-29 16:01:51] index(em): Traceback (most recent call last):
+[2026-12-29 16:01:51] index(em):   File "C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\emit_em_index.py", line 75, in <module>
+[2026-12-29 16:01:51] index(em):     main()
+[2026-12-29 16:01:51] index(em):     ~~~~^^
+[2026-12-29 16:01:51] index(em):   File "C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\emit_em_index.py", line 45, in main
+[2026-12-29 16:01:51] index(em):     pct = fetch_pct()
+[2026-12-29 16:01:51] index(em):   File "C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\emit_em_index.py", line 31, in fetch_pct
+[2026-12-29 16:01:51] index(em):     with urllib.request.urlopen(req, timeout=12) as r:
+[2026-12-29 16:01:51] index(em):          ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[2026-12-29 16:01:51] index(em):   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\urllib\request.py", line 189, in urlopen
+[2026-12-29 16:01:51] index(em):     return opener.open(url, data, timeout)
+[2026-12-29 16:01:51] index(em):            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+[2026-12-29 16:01:51] index(em):   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\urllib\request.py", line 489, in open
+[2026-12-29 16:01:51] index(em):     response = self._open(req, data)
+[2026-12-29 16:01:51] index(em):   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\urllib\request.py", line 506, in _open
+[2026-12-29 16:01:51] index(em):     result = self._call_chain(self.handle_open, protocol, protocol +
+[2026-12-29 16:01:51] index(em):                               '_open', req)
+[2026-12-29 16:01:51] index(em):   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\urllib\request.py", line 466, in _call_chain
+[2026-12-29 16:01:51] index(em):     result = func(*args)
+[2026-12-29 16:01:51] index(em):   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\urllib\request.py", line 1379, in https_open
+[2026-12-29 16:01:51] index(em):     return self.do_open(http.client.HTTPSConnection, req,
+[2026-12-29 16:01:51] index(em):            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-29 16:01:51] index(em):                         context=self._context)
+[2026-12-29 16:01:51] index(em):                         ^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-29 16:01:51] index(em):   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\urllib\request.py", line 1335, in do_open
+[2026-12-29 16:01:51] index(em):     r = h.getresponse()
+[2026-12-29 16:01:51] index(em):   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\http\client.py", line 1478, in getresponse
+[2026-12-29 16:01:51] index(em):     response.begin()
+[2026-12-29 16:01:51] index(em):     ~~~~~~~~~~~~~~^^
+[2026-12-29 16:01:51] index(em):   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\http\client.py", line 343, in begin
+[2026-12-29 16:01:51] index(em):     version, status, reason = self._read_status()
+[2026-12-29 16:01:51] index(em):                               ~~~~~~~~~~~~~~~~~^^
+[2026-12-29 16:01:51] index(em):   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\http\client.py", line 312, in _read_status
+[2026-12-29 16:01:51] index(em):     raise RemoteDisconnected("Remote end closed connection without"
+[2026-12-29 16:01:51] index(em):                              " response")
+[2026-12-29 16:01:51] index(em): http.client.RemoteDisconnected: Remote end closed connection without response
+[2026-12-29 16:01:52] breadth: ok 2026-12-29 boards 90 up 3472 down 1954 ratio 64.0
+[2026-12-29 16:01:52] breadth:   通用设备       up201 dn 51  1.6%  开勒股份
+[2026-12-29 16:01:52] breadth:   汽车零部件      up184 dn 82  1.23%  星源卓镁
+[2026-12-29 16:01:52] breadth:   专用设备       up144 dn 55  1.24%  爱司凯
+[2026-12-29 16:01:52] breadth:   半导体        up144 dn 48  1.03%  国芯科技
+[2026-12-29 16:01:52] breadth:   软件开发       up130 dn  8  4.14%  永信至诚
+[2026-12-29 16:01:52] breadth:   IT服务       up117 dn 12  2.87%  志晟信息
+[2026-12-29 16:01:52] breadth:   化学制品       up104 dn 72  0.31%  达威股份
+[2026-12-29 16:01:52] breadth:   电网设备       up101 dn 33  1.1%  长城科技
+[2026-12-29 16:01:52] breadth: -- 最弱 --
+[2026-12-29 16:01:52] breadth:   电池         up 13 dn 92  -2.52%
+[2026-12-29 16:01:52] breadth:   电力         up 29 dn 74  -0.75%
+[2026-12-29 16:01:52] breadth:   光伏设备       up 15 dn 55  -1.62%
+[2026-12-29 16:01:52] breadth:   工业金属       up 13 dn 41  -0.8%
+[2026-12-29 16:01:52] breadth:   钢铁         up  8 dn 36  -1.17%
+[2026-12-29 16:01:52] index(em): Traceback (most recent call last):
+[2026-12-29 16:01:52] index(em):   File "C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\emit_em_index.py", line 75, in <module>
+[2026-12-29 16:01:52] index(em):     main()
+[2026-12-29 16:01:52] index(em):     ~~~~^^
+[2026-12-29 16:01:52] index(em):   File "C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\emit_em_index.py", line 45, in main
+[2026-12-29 16:01:52] index(em):     pct = fetch_pct()
+[2026-12-29 16:01:52] index(em):   File "C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\emit_em_index.py", line 31, in fetch_pct
+[2026-12-29 16:01:52] index(em):     with urllib.request.urlopen(req, timeout=12) as r:
+[2026-12-29 16:01:52] index(em):          ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[2026-12-29 16:01:52] index(em):   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\urllib\request.py", line 189, in urlopen
+[2026-12-29 16:01:52] index(em):     return opener.open(url, data, timeout)
+[2026-12-29 16:01:52] index(em):            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+[2026-12-29 16:01:52] index(em):   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\urllib\request.py", line 489, in open
+[2026-12-29 16:01:52] index(em):     response = self._open(req, data)
+[2026-12-29 16:01:52] index(em):   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\urllib\request.py", line 506, in _open
+[2026-12-29 16:01:52] index(em):     result = self._call_chain(self.handle_open, protocol, protocol +
+[2026-12-29 16:01:52] index(em):                               '_open', req)
+[2026-12-29 16:01:52] index(em):   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\urllib\request.py", line 466, in _call_chain
+[2026-12-29 16:01:52] index(em):     result = func(*args)
+[2026-12-29 16:01:52] index(em):   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\urllib\request.py", line 1379, in https_open
+[2026-12-29 16:01:52] index(em):     return self.do_open(http.client.HTTPSConnection, req,
+[2026-12-29 16:01:52] index(em):            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-29 16:01:52] index(em):                         context=self._context)
+[2026-12-29 16:01:52] index(em):                         ^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-29 16:01:52] index(em):   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\urllib\request.py", line 1335, in do_open
+[2026-12-29 16:01:52] index(em):     r = h.getresponse()
+[2026-12-29 16:01:52] index(em):   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\http\client.py", line 1478, in getresponse
+[2026-12-29 16:01:52] index(em):     response.begin()
+[2026-12-29 16:01:52] index(em):     ~~~~~~~~~~~~~~^^
+[2026-12-29 16:01:52] index(em):   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\http\client.py", line 343, in begin
+[2026-12-29 16:01:52] index(em):     version, status, reason = self._read_status()
+[2026-12-29 16:01:52] index(em):                               ~~~~~~~~~~~~~~~~~^^
+[2026-12-29 16:01:52] index(em):   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\http\client.py", line 312, in _read_status
+[2026-12-29 16:01:52] index(em):     raise RemoteDisconnected("Remote end closed connection without"
+[2026-12-29 16:01:52] index(em):                              " response")
+[2026-12-29 16:01:52] index(em): http.client.RemoteDisconnected: Remote end closed connection without response
+[2026-12-29 16:01:56] ths: limit_up_pool skip: status_code=-1
+[2026-12-29 16:01:56] ths: date=20261229 themes=12 xuanxue=0 boardTheme=7 dtBoards=6 shortReason=False
+[2026-12-29 16:01:56] ths: top: 机器人概念 23涨停/9连板 10天6板, 数字经济 19涨停/6连板 10天6板, 新能源汽车 18涨停/6连板 11天5板, 信创 21涨停/2连板 10天6板, 人工智能 21涨停/2连板 10天6板, 专精特新 18涨停/3连板 4天2板
+[2026-12-29 16:01:56] pool: pool=60 -> zt_pool_20261229.json
+[2026-12-29 16:01:57] sent(local): {"zt":60,"dt":15,"lb":13,"max":6,"reopen":31,"up":3472,"down":1954,"phase":"修复","score":64,"prevZT":44}
+[2026-12-29 16:01:57] flow: klineHost=https://push2delay.eastmoney.com
+[2026-12-29 16:01:57] ths: limit_up_pool skip: status_code=-1
+[2026-12-29 16:01:57] ths: date=20261229 themes=12 xuanxue=0 boardTheme=7 dtBoards=6 shortReason=False
+[2026-12-29 16:01:57] ths: top: 机器人概念 23涨停/9连板 10天6板, 数字经济 19涨停/6连板 10天6板, 新能源汽车 18涨停/6连板 11天5板, 信创 21涨停/2连板 10天6板, 人工智能 21涨停/2连板 10天6板, 专精特新 18涨停/3连板 4天2板
+[2026-12-29 16:01:57] pool: pool=60 -> zt_pool_20261229.json
+[2026-12-29 16:01:58] sent(local): {"zt":60,"dt":15,"lb":13,"max":6,"reopen":31,"up":3472,"down":1954,"phase":"修复","score":64,"prevZT":44}
+[2026-12-29 16:01:58] flow: klineHost=https://push2delay.eastmoney.com
+[2026-12-29 16:01:59] flow: clist https://push2delay.eastmoney.com fail: fetch failed
+[2026-12-29 16:02:00] flow: clist https://push2delay.eastmoney.com fail: fetch failed
+[2026-12-29 16:02:01] flow: clist https://push2.eastmoney.com fail: fetch failed
+[2026-12-29 16:02:01] flow: cache boards=495
+[2026-12-29 16:02:02] flow: clist https://push2.eastmoney.com fail: fetch failed
+[2026-12-29 16:02:02] flow: cache boards=495
+[2026-12-29 16:02:17] flow: etfs=0
+[2026-12-29 16:02:18] flow: etfs=0
+[2026-12-29 16:02:22] flow: flow ok=495 fail=0
+[2026-12-29 16:02:22] flow: history boards=497 dates=117 today=2026-12-29
+[2026-12-29 16:02:22] flow: DONE
+[2026-12-29 16:02:23] flowCount=495
+[2026-12-29 16:02:23] strength: ok 20261229 boards 12 groups 4 hy 1 pool 60
+[2026-12-29 16:02:23] strength: -- 明细题材 --
+[2026-12-29 16:02:23] strength:   机器人概念        score100 23涨停  9连板 10天6板  龙头 铁流股份 5板 tags=2
+[2026-12-29 16:02:23] strength:   数字经济         score 81 19涨停  6连板 10天6板  龙头 日发精机 2板 tags=3
+[2026-12-29 16:02:23] strength:   信创           score 80 21涨停  2连板 10天6板  龙头 普联软件 1板 tags=5
+[2026-12-29 16:02:23] strength:   人工智能         score 80 21涨停  2连板 10天6板  龙头 普联软件 1板 tags=5
+[2026-12-29 16:02:23] strength:   新能源汽车        score 77 18涨停  6连板 11天5板  龙头 铁流股份 5板 tags=2
+[2026-12-29 16:02:23] strength:   网络安全         score 73 17涨停  3连板 10天6板  龙头 通鼎互联 2板 tags=2
+[2026-12-29 16:02:23] strength:   DeepSeek概念   score 72 17涨停  2连板 10天6板  龙头 奇安信 1板 tags=5
+[2026-12-29 16:02:23] strength:   数据要素         score 69 15涨停  3连板 10天6板  龙头 欣贺股份 2板 tags=2
+[2026-12-29 16:02:23] strength:   商业航天         score 69 14涨停  4连板 10天6板  龙头 兰石重装 2板 tags=3
+[2026-12-29 16:02:23] strength:   低空经济         score 69 14涨停  4连板 10天6板  龙头 光洋股份 2板 tags=4
+[2026-12-29 16:02:23] strength: -- 合并后主线组 --
+[2026-12-29 16:02:23] strength:   机器人概念        score100 29涨停 10连板 最高6板 龙头 铁流股份 5板 子:新能源汽车,比亚迪概念
+[2026-12-29 16:02:23] strength:   信创           score 95 32涨停  6连板 最高6板 龙头 光洋股份 2板 子:人工智能,网络安全,DeepSeek概念,商业航天,低空经济
+[2026-12-29 16:02:23] strength:   数字经济         score 77 22涨停  6连板 最高6板 龙头 日发精机 2板 子:数据要素
+[2026-12-29 16:02:23] strength:   专精特新         score 45 18涨停  3连板 最高2板 龙头 通鼎互联 2板 子:-
+[2026-12-29 16:02:23] strength: -- 行业 --
+[2026-12-29 16:02:23] strength:   其他         score100 60涨停 龙头 铁流股份 5板
+[2026-12-29 16:02:23] strength: -- 高度 --
+[2026-12-29 16:02:23] strength:   6板 1家: 天融信(通用票·)
+[2026-12-29 16:02:23] strength:   5板 1家: 铁流股份(机器人概念)
+[2026-12-29 16:02:23] strength:   3板 1家: 秦川机床(机器人概念)
+[2026-12-29 16:02:23] strength:   2板 10家: 光洋股份(多题材·)、天地源(-)、兰石重装(多题材·)、通鼎互联(多题材·)、日发精机(多题材·)、启明星辰(通用票·)
+[2026-12-29 16:02:23] kline: mode=refresh lmt=NaN total=495 todo=0
+[2026-12-29 16:02:23] kline: done boards=0 new=0 fail=0 size=0.00MB
+[2026-12-29 16:02:24] flow: flow ok=495 fail=0
+[2026-12-29 16:02:24] flow: history boards=497 dates=117 today=2026-12-29
+[2026-12-29 16:02:24] flow: DONE
+[2026-12-29 16:02:24] flowCount=495
+[2026-12-29 16:02:24] strength: ok 20261229 boards 12 groups 4 hy 1 pool 60
+[2026-12-29 16:02:24] strength: -- 明细题材 --
+[2026-12-29 16:02:24] strength:   机器人概念        score100 23涨停  9连板 10天6板  龙头 铁流股份 5板 tags=2
+[2026-12-29 16:02:24] strength:   数字经济         score 81 19涨停  6连板 10天6板  龙头 日发精机 2板 tags=3
+[2026-12-29 16:02:24] strength:   信创           score 80 21涨停  2连板 10天6板  龙头 普联软件 1板 tags=5
+[2026-12-29 16:02:24] strength:   人工智能         score 80 21涨停  2连板 10天6板  龙头 普联软件 1板 tags=5
+[2026-12-29 16:02:24] strength:   新能源汽车        score 77 18涨停  6连板 11天5板  龙头 铁流股份 5板 tags=2
+[2026-12-29 16:02:24] strength:   网络安全         score 73 17涨停  3连板 10天6板  龙头 通鼎互联 2板 tags=2
+[2026-12-29 16:02:24] strength:   DeepSeek概念   score 72 17涨停  2连板 10天6板  龙头 奇安信 1板 tags=5
+[2026-12-29 16:02:24] strength:   数据要素         score 69 15涨停  3连板 10天6板  龙头 欣贺股份 2板 tags=2
+[2026-12-29 16:02:24] strength:   商业航天         score 69 14涨停  4连板 10天6板  龙头 兰石重装 2板 tags=3
+[2026-12-29 16:02:24] strength:   低空经济         score 69 14涨停  4连板 10天6板  龙头 光洋股份 2板 tags=4
+[2026-12-29 16:02:24] strength: -- 合并后主线组 --
+[2026-12-29 16:02:24] strength:   机器人概念        score100 29涨停 10连板 最高6板 龙头 铁流股份 5板 子:新能源汽车,比亚迪概念
+[2026-12-29 16:02:24] strength:   信创           score 95 32涨停  6连板 最高6板 龙头 通鼎互联 2板 子:人工智能,网络安全,DeepSeek概念,商业航天,低空经济
+[2026-12-29 16:02:24] strength:   数字经济         score 77 22涨停  6连板 最高6板 龙头 日发精机 2板 子:数据要素
+[2026-12-29 16:02:24] strength:   专精特新         score 45 18涨停  3连板 最高2板 龙头 通鼎互联 2板 子:-
+[2026-12-29 16:02:24] strength: -- 行业 --
+[2026-12-29 16:02:24] strength:   其他         score100 60涨停 龙头 铁流股份 5板
+[2026-12-29 16:02:24] strength: -- 高度 --
+[2026-12-29 16:02:24] strength:   6板 1家: 天融信(通用票·)
+[2026-12-29 16:02:24] strength:   5板 1家: 铁流股份(机器人概念)
+[2026-12-29 16:02:24] strength:   3板 1家: 秦川机床(机器人概念)
+[2026-12-29 16:02:24] strength:   2板 10家: 光洋股份(多题材·)、天地源(-)、兰石重装(多题材·)、通鼎互联(多题材·)、日发精机(多题材·)、启明星辰(通用票·)
+[2026-12-29 16:02:24] kline: mode=refresh lmt=NaN total=495 todo=0
+[2026-12-29 16:02:24] kline: done boards=0 new=0 fail=0 size=0.00MB
+[2026-12-29 16:02:40] push main:       0 [main] sh (62148) C:\Program Files\Git\usr\bin\sh.exe: *** fatal error - add_item ("\??\C:\Program Files\Git", "/", ...) failed, errno 1
+[2026-12-29 16:02:55] push main: bash: line 1: /dev/tty: No such device or address
+[2026-12-29 16:02:55] push main: error: failed to execute prompt script (exit code 1)
+[2026-12-29 16:02:55] push main: fatal: could not read Username for 'https://github.com': No such file or directory
+[2026-12-29 16:02:57] push main: To https://github.com/linmiao073/fundflow-dashboard.git
+[2026-12-29 16:02:57] push main:  ! [rejected]        main -> main (fetch first)
+[2026-12-29 16:02:57] push main: error: failed to push some refs to 'https://github.com/linmiao073/fundflow-dashboard.git'
+[2026-12-29 16:02:57] push main: hint: Updates were rejected because the remote contains work that you do not
+[2026-12-29 16:02:57] push main: hint: have locally. This is usually caused by another repository pushing to
+[2026-12-29 16:02:57] push main: hint: the same ref. If you want to integrate the remote changes, use
+[2026-12-29 16:02:57] push main: hint: 'git pull' before pushing again.
+[2026-12-29 16:02:57] push main: hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+[2026-12-29 16:03:08] push gh-pages: To https://github.com/linmiao073/fundflow-dashboard.git
+[2026-12-29 16:03:08] push gh-pages:  + fd6cbe0...1e61853 main -> gh-pages (forced update)
+[2026-12-29 16:03:08] === done (flowOK=True, date=20261229) ===
+[2026-12-29 16:03:09] push gh-pages: To https://github.com/linmiao073/fundflow-dashboard.git
+[2026-12-29 16:03:09] push gh-pages:  ! [remote rejected] main -> gh-pages (cannot lock ref 'refs/heads/gh-pages': is at 1e61853ab012d724b811b30e14cc70b9c05f9f5b but expected fd6cbe0fbafd9bc912ab794f08adfed410dd6b4c)
+[2026-12-29 16:03:09] push gh-pages: error: failed to push some refs to 'https://github.com/linmiao073/fundflow-dashboard.git'
+[2026-12-29 16:03:09] === done (flowOK=True, date=20261229) ===

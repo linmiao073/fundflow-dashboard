@@ -1,25 +1,45 @@
 {
- "date": "20261228",
- "generatedAt": "2026-12-28T18:57:12.415Z",
+ "date": "20261229",
+ "generatedAt": "2026-12-29T08:03:57.795Z",
  "source": "ths-pool + em-dtpool(fallback)",
- "ztCount": 44,
- "dtCount": 46,
- "zbCount": 16,
- "zbr": 27,
- "maxLbc": 5,
- "lianban": 8,
+ "ztCount": 60,
+ "dtCount": 15,
+ "zbCount": 31,
+ "zbr": 34,
+ "maxLbc": 6,
+ "lianban": 13,
  "lbcHist": {
-  "1": 36,
-  "2": 7,
-  "5": 1
+  "1": 47,
+  "2": 10,
+  "3": 1,
+  "5": 1,
+  "6": 1
  },
  "high": [
   {
    "name": "天融信",
    "code": "002212",
+   "lbc": 6,
+   "fbt": "1798508259",
+   "fund": 348137790,
+   "board": "",
+   "zbc": 0
+  },
+  {
+   "name": "铁流股份",
+   "code": "603926",
    "lbc": 5,
-   "fbt": "1798421100",
-   "fund": 236143480,
+   "fbt": "1798510412",
+   "fund": 44175201,
+   "board": "",
+   "zbc": 1
+  },
+  {
+   "name": "秦川机床",
+   "code": "000837",
+   "lbc": 3,
+   "fbt": "1798512600",
+   "fund": 41850725,
    "board": "",
    "zbc": 1
   }
@@ -27,16 +47,16 @@
  "boardTop": [],
  "lbBoardTop": [],
  "dtBoardTop": [],
- "reopen": 16,
+ "reopen": 31,
  "breadth": {
-  "up": 2030,
-  "down": 3355,
+  "up": 3472,
+  "down": 1954,
   "flat": null
  },
- "phase": "分歧",
- "phaseReason": "涨停 44 家、连板 8 只、最高 5 板；跌停 46 家；全市场 2030 涨 / 3355 跌。炸板数据备用源缺失，封板质量按中性计。",
- "score": 43,
- "prevZT": 24,
- "dZT": 20,
- "ztPct": 83.3
+ "phase": "修复",
+ "phaseReason": "涨停 60 家、连板 13 只、最高 6 板；跌停 15 家；全市场 3472 涨 / 1954 跌。炸板数据备用源缺失，封板质量按中性计。",
+ "score": 64,
+ "prevZT": 44,
+ "dZT": 16,
+ "ztPct": 36.4
 }
