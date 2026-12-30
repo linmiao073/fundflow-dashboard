@@ -110,6 +110,29 @@ def fetch_ohlc(sym, n=320):
     return []
 
 
+def fetch_ohlc_sina(sym, n=320):
+    """腾讯被 WAF 封时的兜底：新浪日线（不复权，仅用于取收盘价/日期）。"""
+    import urllib.request
+    try:
+        url = ('https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/'
+               'CN_MarketData.getKLineData?symbol=%s&scale=240&ma=no&datalen=%d' % (sym, n))
+        req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0',
+                                                  'Referer': 'https://finance.sina.com.cn/'})
+        arr = json.loads(urllib.request.urlopen(req, timeout=12).read().decode('utf-8', 'ignore'))
+        out = [{'d': it['day'][:10], 'o': float(it['open']), 'c': float(it['close']),
+                'h': float(it['high']), 'l': float(it['low'])} for it in arr if it.get('day')]
+        if out:
+            try:
+                os.makedirs(CACHE, exist_ok=True)
+                json.dump({'bars': out}, open(os.path.join(CACHE, sym + '.json'), 'w', encoding='utf-8'))
+            except Exception:
+                pass
+            return out
+    except Exception:
+        pass
+    return []
+
+
 def load_ohlc_one(sym, need_upto=None):
     if sym in _OHLC_ONE and (need_upto is None or sym in _FETCHED or not need_upto):
         v = _OHLC_ONE[sym]
@@ -124,6 +147,10 @@ def load_ohlc_one(sym, need_upto=None):
     if (v is None or (need_upto and max(v) < need_upto)) and sym not in _FETCHED:
         _FETCHED.add(sym)
         b = fetch_ohlc(sym)
+        if not b or (need_upto and max(x['d'] for x in b) < need_upto):
+            b2 = fetch_ohlc_sina(sym)
+            if b2 and (not b or max(x['d'] for x in b2) > max(x['d'] for x in b)):
+                b = b2
         if b:
             v = {x['d']: x for x in b}
     _OHLC_ONE[sym] = v
@@ -172,6 +199,9 @@ def features(pools, dates, shares, ymd):
         ds = sorted(d for d in k if d <= dstr)
         if len(ds) < 40:
             continue
+        cur_c = (k.get(dstr) or {}).get('c')
+        if not cur_c:
+            continue
         bars = [(d, k[d]['c']) for d in ds]
         g = BG.gene_of(bars, BG.limit_rate(code, r.get('name')))
         if not g:
@@ -183,7 +213,7 @@ def features(pools, dates, shares, ymd):
              'mxDay': mx, 'mxCnt': mxcnt}
         pos, tags, extra = BG.position_penalty(e, g, pr)
         shares_n = shares.get(code)
-        ltsz = shares_n * k[dstr]['c'] / 1e8 if shares_n else None
+        ltsz = shares_n * cur_c / 1e8 if shares_n else None
         sr = round(seal / ltsz * 100, 2) if ltsz else None
         out.append({
             'c': code, 'n': r.get('name'), 'd': ymd,
@@ -196,7 +226,7 @@ def features(pools, dates, shares, ymd):
             'why': (r.get('reason') or '')[:28],
             'n250': g['n250'], 'n60': g['n60'], 'win1': g['win1'], 'prem1': g['prem1'],
             'raw': g['scoreRaw'], 'pos': pos, 'posTags': tags, 'r5': g.get('r5'),
-            'close': k[dstr]['c'], 'rate': BG.limit_rate(code, r.get('name')),
+            'close': cur_c, 'rate': BG.limit_rate(code, r.get('name')),
         })
     return out, mood
 
