@@ -1882,3 +1882,19 @@
 [2026-12-30 16:02:51] pick: 
 [2026-12-30 16:02:51] pick: [pick] 2026-12-28 温度温（昨晋级 25.0%）→ 空仓：温市（昨日 24 只涨停只晋级 6 只，25.0%），不做接力
 [2026-12-30 16:02:51] pick: [pick] 写出 pick.json (17.8KB)
+[2026-12-30 16:02:51] git: [main 13e0275] data: 2026-12-30 fund flow update  20 files changed, 6256 insertions(+), 7816 deletions(-)  create mode 100644 _probe2.js  create mode 100644 collectors/data/zt_em_20261229.json  create mode 100644 collectors/data/zt_em_20261230.json  create mode 100644 update_site.ps1.bak_20261230
+[2026-12-30 16:03:25] push main: To https://github.com/linmiao073/fundflow-dashboard.git  ! [rejected]        main -> main (fetch first) error: failed to push some refs to 'https://github.com/linmiao073/fundflow-dashboard.git' hint: Updates were rejected because the remote contains work that you do not hint: have locally. This is usually caused by another repository pushing to hint: the same ref. If you want to integrate the remote changes, use hint: 'git pull' before pushing again. hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+[2026-12-30 16:03:25] push main: retry after pull --rebase -X ours
+[2026-12-30 16:03:25] pull: error: cannot pull with rebase: You have unstaged changes.
+[2026-12-30 16:03:25] pull: error: Please commit or stash them.
+[2026-12-30 16:03:28] push main retry: To https://github.com/linmiao073/fundflow-dashboard.git
+[2026-12-30 16:03:28] push main retry:  ! [rejected]        main -> main (fetch first)
+[2026-12-30 16:03:28] push main retry: error: failed to push some refs to 'https://github.com/linmiao073/fundflow-dashboard.git'
+[2026-12-30 16:03:28] push main retry: hint: Updates were rejected because the remote contains work that you do not
+[2026-12-30 16:03:28] push main retry: hint: have locally. This is usually caused by another repository pushing to
+[2026-12-30 16:03:28] push main retry: hint: the same ref. If you want to integrate the remote changes, use
+[2026-12-30 16:03:28] push main retry: hint: 'git pull' before pushing again.
+[2026-12-30 16:03:28] push main retry: hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+[2026-12-30 16:03:35] push gh-pages: To https://github.com/linmiao073/fundflow-dashboard.git
+[2026-12-30 16:03:35] push gh-pages:  + 383d94a...13e0275 main -> gh-pages (forced update)
+[2026-12-30 16:03:35] === done (flowOK=True, date=20261230) ===
