@@ -1,4 +1,4 @@
-# update_site.ps1
+﻿# update_site.ps1
 # 收盘后更新看板并发布到 GitHub Pages（无人值守版）。
 #
 # 分两条独立的链，互不阻塞：

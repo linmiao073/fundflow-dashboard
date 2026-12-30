@@ -2,44 +2,42 @@
  "date": "20261229",
  "generatedAt": "2026-12-29T16:30:19.944Z",
  "source": "ths-pool + em-dtpool(fallback)",
- "ztCount": 60,
- "dtCount": 15,
- "zbCount": 31,
- "zbr": 34,
- "maxLbc": 6,
+ "ztCount": 41,
+ "dtCount": 47,
+ "zbCount": 19,
+ "zbr": 32,
+ "maxLbc": 3,
  "lianban": 13,
  "lbcHist": {
-  "1": 47,
+  "1": 28,
   "2": 10,
-  "3": 1,
-  "5": 1,
-  "6": 1
+  "3": 3
  },
  "high": [
   {
-   "name": "天融信",
-   "code": "002212",
-   "lbc": 6,
-   "fbt": "1798508259",
-   "fund": 348137790,
+   "name": "天地源",
+   "code": "600665",
+   "lbc": 3,
+   "fbt": "1798593901",
+   "fund": 32453510,
    "board": "",
    "zbc": 0
   },
   {
-   "name": "铁流股份",
-   "code": "603926",
-   "lbc": 5,
-   "fbt": "1798510412",
-   "fund": 44175201,
+   "name": "榕基软件",
+   "code": "002474",
+   "lbc": 3,
+   "fbt": "1798594206",
+   "fund": 56756040,
    "board": "",
    "zbc": 1
   },
   {
-   "name": "秦川机床",
-   "code": "000837",
+   "name": "启明星辰",
+   "code": "002439",
    "lbc": 3,
-   "fbt": "1798512600",
-   "fund": 41850725,
+   "fbt": "1798595337",
+   "fund": 115799601,
    "board": "",
    "zbc": 1
   }
@@ -47,16 +45,16 @@
  "boardTop": [],
  "lbBoardTop": [],
  "dtBoardTop": [],
- "reopen": 31,
+ "reopen": 19,
  "breadth": {
-  "up": 3472,
-  "down": 1954,
+  "up": 1365,
+  "down": 4131,
   "flat": null
  },
- "phase": "修复",
- "phaseReason": "涨停 60 家、连板 13 只、最高 6 板；跌停 15 家；全市场 3472 涨 / 1954 跌。炸板数据备用源缺失，封板质量按中性计。",
- "score": 64,
- "prevZT": 44,
- "dZT": 16,
- "ztPct": 36.4
+ "phase": "冰点",
+ "phaseReason": "涨停 41 家、连板 13 只、最高 3 板；跌停 47 家；全市场 1365 涨 / 4131 跌。炸板数据备用源缺失，封板质量按中性计。",
+ "score": 38,
+ "prevZT": 60,
+ "dZT": -19,
+ "ztPct": -31.7
 }
