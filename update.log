@@ -1898,3 +1898,466 @@
 [2026-12-30 16:03:35] push gh-pages: To https://github.com/linmiao073/fundflow-dashboard.git
 [2026-12-30 16:03:35] push gh-pages:  + 383d94a...13e0275 main -> gh-pages (forced update)
 [2026-12-30 16:03:35] === done (flowOK=True, date=20261230) ===
+[2026-12-31 16:00:01] sandbox base = 443d029cf52a32ab98529bf54f395ce1
+[2026-12-31 16:00:01] === start ===
+[2026-12-31 16:00:02] zt: 20261231 涨停=76 连板=19 最高=7 炸板=36 题材词=199 首位=网络安全x8
+[2026-12-31 16:00:04] sandbox base = 443d029cf52a32ab98529bf54f395ce1
+[2026-12-31 16:00:04] === start ===
+[2026-12-31 16:00:04] zt: 20261231 涨停=76 连板=19 最高=7 炸板=36 题材词=199 首位=网络安全x8
+[2026-12-31 16:00:29] risk: risk scan done: 76 pool, 14 warned, fail 0
+[2026-12-31 16:00:29] risk:   [high] 605255 天普股份 — 减持/冻结·风险提示/澄清·处罚/立案·停牌
+[2026-12-31 16:00:29] risk:   [high] 002253 川大智胜 — 处罚/立案
+[2026-12-31 16:00:29] risk:   [high] 002827 高争民爆 — 诉讼/仲裁·停牌
+[2026-12-31 16:00:29] risk:   [high] 603458 勘设股份 — 处罚/立案
+[2026-12-31 16:00:29] risk:   [high] 603626 科森科技 — 处罚/立案
+[2026-12-31 16:00:29] risk:   [high] 000948 南天信息 — 处罚/立案
+[2026-12-31 16:00:29] risk:   [mid] 300768 迪普科技 — 业绩风险
+[2026-12-31 16:00:29] risk:   [mid] 688158 优刻得 — 业绩风险
+[2026-12-31 16:00:29] risk:   [mid] 688561 奇安信 — 诉讼/仲裁
+[2026-12-31 16:00:29] risk:   [mid] 301231 荣信文化 — 股权变动
+[2026-12-31 16:00:29] risk:   [mid] 603373 安邦护卫 — 限售解禁
+[2026-12-31 16:00:29] risk:   [mid] 688031 星环科技 — 减持/冻结
+[2026-12-31 16:00:29] risk:   [mid] 003040 楚天龙 — 股权变动
+[2026-12-31 16:00:29] risk:   [mid] 688132 邦彦技术 — 诉讼/仲裁
+[2026-12-31 16:00:29] concept: mode=full
+[2026-12-31 16:00:30] concept:   conceptMap retry 1: gnSection not found len=404
+[2026-12-31 16:00:32] concept:   conceptMap retry 2: gnSection not found len=404
+[2026-12-31 16:00:32] risk: risk scan done: 76 pool, 14 warned, fail 0
+[2026-12-31 16:00:32] risk:   [high] 605255 天普股份 — 减持/冻结·风险提示/澄清·处罚/立案·停牌
+[2026-12-31 16:00:32] risk:   [high] 002253 川大智胜 — 处罚/立案
+[2026-12-31 16:00:32] risk:   [high] 002827 高争民爆 — 诉讼/仲裁·停牌
+[2026-12-31 16:00:32] risk:   [high] 603458 勘设股份 — 处罚/立案
+[2026-12-31 16:00:32] risk:   [high] 603626 科森科技 — 处罚/立案
+[2026-12-31 16:00:32] risk:   [high] 000948 南天信息 — 处罚/立案
+[2026-12-31 16:00:32] risk:   [mid] 300768 迪普科技 — 业绩风险
+[2026-12-31 16:00:32] risk:   [mid] 688158 优刻得 — 业绩风险
+[2026-12-31 16:00:32] risk:   [mid] 688561 奇安信 — 诉讼/仲裁
+[2026-12-31 16:00:32] risk:   [mid] 301231 荣信文化 — 股权变动
+[2026-12-31 16:00:32] risk:   [mid] 603373 安邦护卫 — 限售解禁
+[2026-12-31 16:00:32] risk:   [mid] 688031 星环科技 — 减持/冻结
+[2026-12-31 16:00:32] risk:   [mid] 003040 楚天龙 — 股权变动
+[2026-12-31 16:00:32] risk:   [mid] 688132 邦彦技术 — 诉讼/仲裁
+[2026-12-31 16:00:32] concept: mode=full
+[2026-12-31 16:00:32] concept:   conceptMap retry 1: gnSection not found len=404
+[2026-12-31 16:00:34] concept:   conceptMap retry 2: gnSection not found len=404
+[2026-12-31 16:00:36] concept:   conceptMap retry 3: gnSection not found len=404
+[2026-12-31 16:00:39] concept:   conceptMap retry 3: gnSection not found len=404
+[2026-12-31 16:00:42] concept:   !! 概念榜取不到，沿用上次清单 9 个
+[2026-12-31 16:00:42] concept: concepts: 9 量子: 885730:量子科技
+[2026-12-31 16:00:45] concept:   !! 概念榜取不到，沿用上次清单 9 个
+[2026-12-31 16:00:45] concept: concepts: 9 量子: 885730:量子科技
+[2026-12-31 16:01:40] concept: done items=4 (+hot 0) fail=5 date=2026-12-31 size=0.11MB
+[2026-12-31 16:01:40] concept: hot-fail: 网络安全 | 数据安全 | 人形机器人 | 华为昇腾 | 量子科技 | 共封装光学(CPO) | 机器人概念 | 减速器 | 金属铜 | AI应用 | 商业航天 | 中字头股票 | 光刻机 | 电子身份证 | 数字货币 | 固态电池 | 算力租赁 | 创新药 | 华为欧拉
+[2026-12-31 16:01:40] concept: failed: 中字头股票 | 人形机器人 | 量子科技 | 固态电池 | 共封装光学(CPO)
+[2026-12-31 16:01:40] trade date = 20261231
+[2026-12-31 16:01:40] zt-hist: 20261231 涨停=76 连板=19 最高=7 炸板=36 题材词=199 首位=网络安全x8
+[2026-12-31 16:01:41] zt-hist: 20261230 涨停=41 连板=13 最高=3 炸板=19 题材词=110 首位=网络安全x6
+[2026-12-31 16:01:41] zt-hist: 20261229 涨停=60 连板=13 最高=6 炸板=31 题材词=152 首位=网络安全x13
+[2026-12-31 16:01:42] zt-hist: 20261228 涨停=44 连板=8 最高=5 炸板=16 题材词=123 首位=机器人x4
+[2026-12-31 16:01:42] zt-hist: 20261225 涨停=24 连板=8 最高=4 炸板=16 题材词=70 首位=AI安全x3
+[2026-12-31 16:01:43] concept: done items=4 (+hot 0) fail=5 date=2026-12-31 size=0.11MB
+[2026-12-31 16:01:43] concept: hot-fail: 网络安全 | 数据安全 | 人形机器人 | 华为昇腾 | 量子科技 | 共封装光学(CPO) | 机器人概念 | 减速器 | 金属铜 | AI应用 | 商业航天 | 中字头股票 | 光刻机 | 电子身份证 | 数字货币 | 固态电池 | 算力租赁 | 创新药 | 华为欧拉
+[2026-12-31 16:01:43] concept: failed: 中字头股票 | 人形机器人 | 量子科技 | 固态电池 | 共封装光学(CPO)
+[2026-12-31 16:01:43] trade date = 20261231
+[2026-12-31 16:01:43] zt-hist: 20261231 涨停=76 连板=19 最高=7 炸板=36 题材词=199 首位=网络安全x8
+[2026-12-31 16:01:43] zt-hist: 20261224 涨停=62 连板=17 最高=4 炸板=34 题材词=161 首位=人形机器人x19
+[2026-12-31 16:01:43] zt-hist: 20261230 涨停=41 连板=13 最高=3 炸板=19 题材词=110 首位=网络安全x6
+[2026-12-31 16:01:43] zt-hist: 20261223 涨停=32 连板=13 最高=5 炸板=20 题材词=96 首位=“羊”字辈x2
+[2026-12-31 16:01:44] zt-hist: 20261229 涨停=60 连板=13 最高=6 炸板=31 题材词=152 首位=网络安全x13
+[2026-12-31 16:01:44] zt-hist: 20261222 涨停=31 连板=13 最高=4 炸板=17 题材词=86 首位=人形机器人x5
+[2026-12-31 16:01:44] zt-hist: 20261228 涨停=44 连板=8 最高=5 炸板=16 题材词=123 首位=机器人x4
+[2026-12-31 16:01:44] zt-hist: 20261221 涨停=86 连板=12 最高=6 炸板=44 题材词=197 首位=数据安全x12
+[2026-12-31 16:01:45] zt-hist: 20261225 涨停=24 连板=8 最高=4 炸板=16 题材词=70 首位=AI安全x3
+[2026-12-31 16:01:45] zt-hist: 20261218 涨停=50 连板=15 最高=5 炸板=31 题材词=143 首位=海南自贸港x5
+[2026-12-31 16:01:45] zt-hist: 20261224 涨停=62 连板=17 最高=4 炸板=34 题材词=161 首位=人形机器人x19
+[2026-12-31 16:01:45] zt-hist: 20261217 涨停=47 连板=10 最高=6 炸板=23 题材词=125 首位=人形机器人x9
+[2026-12-31 16:01:46] zt-hist: 20261223 涨停=32 连板=13 最高=5 炸板=20 题材词=96 首位=“羊”字辈x2
+[2026-12-31 16:01:46] zt-hist: 20261216 涨停=32 连板=8 最高=5 炸板=18 题材词=92 首位=人形机器人x8
+[2026-12-31 16:01:46] zt-hist: 20261222 涨停=31 连板=13 最高=4 炸板=17 题材词=86 首位=人形机器人x5
+[2026-12-31 16:01:46] zt-hist: 20261215 涨停=40 连板=11 最高=4 炸板=22 题材词=109 首位=人形机器人x8
+[2026-12-31 16:01:47] zt-hist: 20261221 涨停=86 连板=12 最高=6 炸板=44 题材词=197 首位=数据安全x12
+[2026-12-31 16:01:47] zt-hist: 20261214 涨停=50 连板=19 最高=7 炸板=26 题材词=135 首位=DeepSeek概念x5
+[2026-12-31 16:01:47] zt-hist: 20261218 涨停=50 连板=15 最高=5 炸板=31 题材词=143 首位=海南自贸港x5
+[2026-12-31 16:01:47] zt-hist: 20261211 涨停=57 连板=20 最高=6 炸板=18 题材词=134 首位=DeepSeek概念x6
+[2026-12-31 16:01:48] zt-hist: 20261217 涨停=47 连板=10 最高=6 炸板=23 题材词=125 首位=人形机器人x9
+[2026-12-31 16:01:48] zt-hist: 20261210 涨停=59 连板=21 最高=5 炸板=15 题材词=165 首位=人形机器人x4
+[2026-12-31 16:01:48] zt-hist: 20261216 涨停=32 连板=8 最高=5 炸板=18 题材词=92 首位=人形机器人x8
+[2026-12-31 16:01:48] zt-hist: 20261209 涨停=53 连板=23 最高=6 炸板=29 题材词=146 首位=人形机器人x8
+[2026-12-31 16:01:49] zt-hist: 20261215 涨停=40 连板=11 最高=4 炸板=22 题材词=109 首位=人形机器人x8
+[2026-12-31 16:01:49] zt-hist: 20261208 涨停=108 连板=21 最高=5 炸板=46 题材词=270 首位=人形机器人x12
+[2026-12-31 16:01:49] zt-hist: 20261214 涨停=50 连板=19 最高=7 炸板=26 题材词=135 首位=DeepSeek概念x5
+[2026-12-31 16:01:50] zt-hist: 20261207 涨停=51 连板=16 最高=5 炸板=28 题材词=145 首位=量子科技x4
+[2026-12-31 16:01:50] zt-hist: 20261211 涨停=57 连板=20 最高=6 炸板=18 题材词=134 首位=DeepSeek概念x6
+[2026-12-31 16:01:50] zt-hist: 20261204 涨停=37 连板=16 最高=4 炸板=25 题材词=101 首位=量子科技x6
+[2026-12-31 16:01:50] zt-hist: 20261210 涨停=59 连板=21 最高=5 炸板=15 题材词=165 首位=人形机器人x4
+[2026-12-31 16:01:51] zt-hist: 20261203 涨停=87 连板=23 最高=7 炸板=32 题材词=207 首位=网络安全x8
+[2026-12-31 16:01:51] zt-hist: 20261209 涨停=53 连板=23 最高=6 炸板=29 题材词=146 首位=人形机器人x8
+[2026-12-31 16:01:51] zt-hist: 20261202 涨停=83 连板=40 最高=6 炸板=36 题材词=187 首位=华为昇腾x13
+[2026-12-31 16:01:51] zt-hist: 20261208 涨停=108 连板=21 最高=5 炸板=46 题材词=270 首位=人形机器人x12
+[2026-12-31 16:01:52] zt-hist: 20261201 涨停=64 连板=24 最高=5 炸板=27 题材词=154 首位=稀土永磁x7
+[2026-12-31 16:01:52] zt-hist: 20261207 涨停=51 连板=16 最高=5 炸板=28 题材词=145 首位=量子科技x4
+[2026-12-31 16:01:52] zt-hist: 20261130 涨停=221 连板=147 最高=8 炸板=142 题材词=457 首位=人形机器人x38
+[2026-12-31 16:01:52] zt-hist: 20261204 涨停=37 连板=16 最高=4 炸板=25 题材词=101 首位=量子科技x6
+[2026-12-31 16:01:53] zt-hist: 20261127 涨停=413 连板=38 最高=7 炸板=255 题材词=755 首位=人形机器人x38
+[2026-12-31 16:01:53] zt-hist: 20261203 涨停=87 连板=23 最高=7 炸板=32 题材词=207 首位=网络安全x8
+[2026-12-31 16:01:53] zt-hist: 20261126 涨停=65 连板=23 最高=7 炸板=39 题材词=171 首位=商业航天x6
+[2026-12-31 16:01:53] zt-hist: 20261202 涨停=83 连板=40 最高=6 炸板=36 题材词=187 首位=华为昇腾x13
+[2026-12-31 16:01:54] zt-hist: 20261201 涨停=64 连板=24 最高=5 炸板=27 题材词=154 首位=稀土永磁x7
+[2026-12-31 16:01:54] zt-hist: 20261130 涨停=221 连板=147 最高=8 炸板=142 题材词=457 首位=人形机器人x38
+[2026-12-31 16:01:55] zt-hist: 20261127 涨停=413 连板=38 最高=7 炸板=255 题材词=755 首位=人形机器人x38
+[2026-12-31 16:01:55] zt-hist: 20261126 涨停=65 连板=23 最高=7 炸板=39 题材词=171 首位=商业航天x6
+[2026-12-31 16:01:56] breadth: ok 2026-12-31 boards 90 up 4759 down 711 ratio 87.0
+[2026-12-31 16:01:56] breadth:   汽车零部件      up262 dn 13  2.57%  星源卓镁
+[2026-12-31 16:01:56] breadth:   通用设备       up223 dn 27  2.02%  东华测试
+[2026-12-31 16:01:56] breadth:   专用设备       up173 dn 26  1.81%  威派格
+[2026-12-31 16:01:56] breadth:   半导体        up171 dn 20  2.33%  国芯科技
+[2026-12-31 16:01:56] breadth:   化学制品       up164 dn 18  1.59%  福莱蒽特
+[2026-12-31 16:01:56] breadth:   化学制药       up150 dn  8  1.82%  石药创新
+[2026-12-31 16:01:56] breadth:   软件开发       up139 dn  0  7.71%  众诚科技
+[2026-12-31 16:01:56] breadth:   医疗器械       up133 dn  9  2.09%  康众科技
+[2026-12-31 16:01:56] breadth: -- 最弱 --
+[2026-12-31 16:01:56] breadth:   银行         up  0 dn 41  -1.46%
+[2026-12-31 16:01:56] breadth:   保险         up  3 dn  2  0.34%
+[2026-12-31 16:01:56] breadth:   公路铁路运输     up 16 dn 13  0.16%
+[2026-12-31 16:01:56] breadth:   厨卫电器       up  6 dn  3  -0.77%
+[2026-12-31 16:01:56] breadth:   贸易         up  9 dn  5  1.08%
+[2026-12-31 16:01:56] index(em): Traceback (most recent call last):
+[2026-12-31 16:01:56] index(em):   File "C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\emit_em_index.py", line 75, in <module>
+[2026-12-31 16:01:56] index(em):     main()
+[2026-12-31 16:01:56] index(em):     ~~~~^^
+[2026-12-31 16:01:56] index(em):   File "C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\emit_em_index.py", line 45, in main
+[2026-12-31 16:01:56] index(em):     pct = fetch_pct()
+[2026-12-31 16:01:56] index(em):   File "C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\emit_em_index.py", line 31, in fetch_pct
+[2026-12-31 16:01:56] index(em):     with urllib.request.urlopen(req, timeout=12) as r:
+[2026-12-31 16:01:56] index(em):          ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[2026-12-31 16:01:56] index(em):   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\urllib\request.py", line 189, in urlopen
+[2026-12-31 16:01:56] index(em):     return opener.open(url, data, timeout)
+[2026-12-31 16:01:56] index(em):            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+[2026-12-31 16:01:56] index(em):   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\urllib\request.py", line 489, in open
+[2026-12-31 16:01:56] index(em):     response = self._open(req, data)
+[2026-12-31 16:01:56] index(em):   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\urllib\request.py", line 506, in _open
+[2026-12-31 16:01:56] index(em):     result = self._call_chain(self.handle_open, protocol, protocol +
+[2026-12-31 16:01:56] index(em):                               '_open', req)
+[2026-12-31 16:01:56] index(em):   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\urllib\request.py", line 466, in _call_chain
+[2026-12-31 16:01:56] index(em):     result = func(*args)
+[2026-12-31 16:01:56] index(em):   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\urllib\request.py", line 1379, in https_open
+[2026-12-31 16:01:56] index(em):     return self.do_open(http.client.HTTPSConnection, req,
+[2026-12-31 16:01:56] index(em):            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-31 16:01:56] index(em):                         context=self._context)
+[2026-12-31 16:01:56] index(em):                         ^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-31 16:01:56] index(em):   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\urllib\request.py", line 1335, in do_open
+[2026-12-31 16:01:56] index(em):     r = h.getresponse()
+[2026-12-31 16:01:56] index(em):   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\http\client.py", line 1478, in getresponse
+[2026-12-31 16:01:56] index(em):     response.begin()
+[2026-12-31 16:01:56] index(em):     ~~~~~~~~~~~~~~^^
+[2026-12-31 16:01:56] index(em):   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\http\client.py", line 343, in begin
+[2026-12-31 16:01:56] index(em):     version, status, reason = self._read_status()
+[2026-12-31 16:01:56] index(em):                               ~~~~~~~~~~~~~~~~~^^
+[2026-12-31 16:01:56] index(em):   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\http\client.py", line 312, in _read_status
+[2026-12-31 16:01:56] index(em):     raise RemoteDisconnected("Remote end closed connection without"
+[2026-12-31 16:01:56] index(em):                              " response")
+[2026-12-31 16:01:56] index(em): http.client.RemoteDisconnected: Remote end closed connection without response
+[2026-12-31 16:01:58] breadth: ok 2026-12-31 boards 90 up 4759 down 711 ratio 87.0
+[2026-12-31 16:01:58] breadth:   汽车零部件      up262 dn 13  2.57%  星源卓镁
+[2026-12-31 16:01:58] breadth:   通用设备       up223 dn 27  2.02%  东华测试
+[2026-12-31 16:01:58] breadth:   专用设备       up173 dn 26  1.81%  威派格
+[2026-12-31 16:01:58] breadth:   半导体        up171 dn 20  2.33%  国芯科技
+[2026-12-31 16:01:58] breadth:   化学制品       up164 dn 18  1.59%  福莱蒽特
+[2026-12-31 16:01:58] breadth:   化学制药       up150 dn  8  1.82%  石药创新
+[2026-12-31 16:01:58] breadth:   软件开发       up139 dn  0  7.71%  众诚科技
+[2026-12-31 16:01:58] breadth:   医疗器械       up133 dn  9  2.09%  康众科技
+[2026-12-31 16:01:58] breadth: -- 最弱 --
+[2026-12-31 16:01:58] breadth:   银行         up  0 dn 41  -1.46%
+[2026-12-31 16:01:58] breadth:   保险         up  3 dn  2  0.34%
+[2026-12-31 16:01:58] breadth:   公路铁路运输     up 16 dn 13  0.16%
+[2026-12-31 16:01:58] breadth:   厨卫电器       up  6 dn  3  -0.77%
+[2026-12-31 16:01:58] breadth:   贸易         up  9 dn  5  1.08%
+[2026-12-31 16:01:58] index(em): Traceback (most recent call last):
+[2026-12-31 16:01:58] index(em):   File "C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\emit_em_index.py", line 75, in <module>
+[2026-12-31 16:01:58] index(em):     main()
+[2026-12-31 16:01:58] index(em):     ~~~~^^
+[2026-12-31 16:01:58] index(em):   File "C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\emit_em_index.py", line 45, in main
+[2026-12-31 16:01:58] index(em):     pct = fetch_pct()
+[2026-12-31 16:01:58] index(em):   File "C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\emit_em_index.py", line 31, in fetch_pct
+[2026-12-31 16:01:58] index(em):     with urllib.request.urlopen(req, timeout=12) as r:
+[2026-12-31 16:01:58] index(em):          ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[2026-12-31 16:01:58] index(em):   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\urllib\request.py", line 189, in urlopen
+[2026-12-31 16:01:58] index(em):     return opener.open(url, data, timeout)
+[2026-12-31 16:01:58] index(em):            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+[2026-12-31 16:01:58] index(em):   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\urllib\request.py", line 489, in open
+[2026-12-31 16:01:58] index(em):     response = self._open(req, data)
+[2026-12-31 16:01:58] index(em):   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\urllib\request.py", line 506, in _open
+[2026-12-31 16:01:58] index(em):     result = self._call_chain(self.handle_open, protocol, protocol +
+[2026-12-31 16:01:58] index(em):                               '_open', req)
+[2026-12-31 16:01:58] index(em):   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\urllib\request.py", line 466, in _call_chain
+[2026-12-31 16:01:58] index(em):     result = func(*args)
+[2026-12-31 16:01:58] index(em):   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\urllib\request.py", line 1379, in https_open
+[2026-12-31 16:01:58] index(em):     return self.do_open(http.client.HTTPSConnection, req,
+[2026-12-31 16:01:58] index(em):            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-31 16:01:58] index(em):                         context=self._context)
+[2026-12-31 16:01:58] index(em):                         ^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-31 16:01:58] index(em):   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\urllib\request.py", line 1335, in do_open
+[2026-12-31 16:01:58] index(em):     r = h.getresponse()
+[2026-12-31 16:01:58] index(em):   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\http\client.py", line 1478, in getresponse
+[2026-12-31 16:01:58] index(em):     response.begin()
+[2026-12-31 16:01:58] index(em):     ~~~~~~~~~~~~~~^^
+[2026-12-31 16:01:58] index(em):   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\http\client.py", line 343, in begin
+[2026-12-31 16:01:58] index(em):     version, status, reason = self._read_status()
+[2026-12-31 16:01:58] index(em):                               ~~~~~~~~~~~~~~~~~^^
+[2026-12-31 16:01:58] index(em):   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\http\client.py", line 312, in _read_status
+[2026-12-31 16:01:58] index(em):     raise RemoteDisconnected("Remote end closed connection without"
+[2026-12-31 16:01:58] index(em):                              " response")
+[2026-12-31 16:01:58] index(em): http.client.RemoteDisconnected: Remote end closed connection without response
+[2026-12-31 16:02:01] ths: limit_up_pool skip: status_code=-1
+[2026-12-31 16:02:01] ths: date=20261231 themes=12 xuanxue=1 boardTheme=6 dtBoards=6 shortReason=False
+[2026-12-31 16:02:01] ths: top: 信创 34涨停/9连板 12天7板, 人工智能 35涨停/8连板 12天7板, DeepSeek概念 33涨停/8连板 12天7板, 华为概念 32涨停/8连板 12天7板, 数据安全 29涨停/8连板 12天7板, AI应用 30涨停/7连板 12天7板
+[2026-12-31 16:02:01] ths: 玄学: 奥飞娱乐(1、据2026年11月3日投资者关系活动记录表，公司计划)
+[2026-12-31 16:02:01] pool: pool=76 -> zt_pool_20261231.json
+[2026-12-31 16:02:01] sent(local): {"zt":76,"dt":16,"lb":19,"max":7,"reopen":36,"up":4759,"down":711,"phase":"主升","score":77,"prevZT":41}
+[2026-12-31 16:02:02] ths: limit_up_pool skip: status_code=-1
+[2026-12-31 16:02:02] ths: date=20261231 themes=12 xuanxue=1 boardTheme=6 dtBoards=6 shortReason=False
+[2026-12-31 16:02:02] ths: top: 信创 34涨停/9连板 12天7板, 人工智能 35涨停/8连板 12天7板, DeepSeek概念 33涨停/8连板 12天7板, 华为概念 32涨停/8连板 12天7板, 数据安全 29涨停/8连板 12天7板, AI应用 30涨停/7连板 12天7板
+[2026-12-31 16:02:02] ths: 玄学: 奥飞娱乐(1、据2026年11月3日投资者关系活动记录表，公司计划)
+[2026-12-31 16:02:03] pool: pool=76 -> zt_pool_20261231.json
+[2026-12-31 16:02:03] sent(local): {"zt":76,"dt":16,"lb":19,"max":7,"reopen":36,"up":4759,"down":711,"phase":"主升","score":77,"prevZT":41}
+[2026-12-31 16:02:03] flow: C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\collect_node2.js:37
+[2026-12-31 16:02:03] flow:   if (!klineHost) throw new Error('kline host unavailable');
+[2026-12-31 16:02:03] flow:                         ^
+[2026-12-31 16:02:03] flow: System.Management.Automation.RemoteException
+[2026-12-31 16:02:03] flow: Error: kline host unavailable
+[2026-12-31 16:02:03] flow:     at C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\collect_node2.js:37:25
+[2026-12-31 16:02:03] flow: System.Management.Automation.RemoteException
+[2026-12-31 16:02:03] flow: Node.js v22.23.2
+[2026-12-31 16:02:04] flowCount=495
+[2026-12-31 16:02:04] strength: ok 20261231 boards 12 groups 2 hy 1 pool 76
+[2026-12-31 16:02:04] strength: -- 明细题材 --
+[2026-12-31 16:02:04] strength:   信创           score100 34涨停  9连板 12天7板  龙头 国芯科技 1板 tags=3
+[2026-12-31 16:02:04] strength:   人工智能         score 98 35涨停  8连板 12天7板  龙头 荣信文化 1板 tags=4
+[2026-12-31 16:02:04] strength:   DeepSeek概念   score 97 33涨停  8连板 12天7板  龙头 荣信文化 1板 tags=4
+[2026-12-31 16:02:04] strength:   华为概念         score 96 32涨停  8连板 12天7板  龙头 金溢科技 1板 tags=5
+[2026-12-31 16:02:04] strength:   数据安全         score 91 29涨停  8连板 12天7板  龙头 国芯科技 1板 tags=3
+[2026-12-31 16:02:04] strength:   AI应用         score 89 30涨停  7连板 12天7板  龙头 荣信文化 1板 tags=4
+[2026-12-31 16:02:04] strength:   AI智能体        score 87 28涨停  6连板 12天7板  龙头 荣信文化 1板 tags=4
+[2026-12-31 16:02:04] strength:   数字经济         score 87 25涨停  8连板 12天7板  龙头 征和工业 3板 tags=2
+[2026-12-31 16:02:04] strength:   机器人概念        score 82 25涨停  8连板 12天7板  龙头 征和工业 3板 tags=2
+[2026-12-31 16:02:04] strength:   网络安全         score 80 22涨停  8连板 12天7板  龙头 国芯科技 1板 tags=3
+[2026-12-31 16:02:04] strength: -- 合并后主线组 --
+[2026-12-31 16:02:04] strength:   信创           score100 46涨停 10连板 最高7板 龙头 征和工业 3板 子:人工智能,DeepSeek概念,华为概念,数据安全,AI应用,AI智能体,数字经济,网络安全,数据要素,云计算
+[2026-12-31 16:02:04] strength:   机器人概念        score 67 25涨停  8连板 最高7板 龙头 征和工业 3板 子:-
+[2026-12-31 16:02:04] strength: -- 行业 --
+[2026-12-31 16:02:04] strength:   其他         score100 76涨停 龙头 天普股份 3板
+[2026-12-31 16:02:04] strength: -- 高度 --
+[2026-12-31 16:02:04] strength:   7板 1家: 天融信(通用票·)
+[2026-12-31 16:02:04] strength:   3板 4家: 吉大正元(信创)、中新赛克(信创)、天普股份(-)、征和工业(多题材·)
+[2026-12-31 16:02:04] strength:   2板 14家: 勘设股份(-)、盛龙股份(-)、奇安信(信创)、宁波华翔(机器人概念)、可川科技(-)、证通电子(通用票·)
+[2026-12-31 16:02:04] kline: mode=refresh lmt=NaN total=495 todo=0
+[2026-12-31 16:02:04] kline: done boards=0 new=0 fail=0 size=0.00MB
+[2026-12-31 16:02:05] flow: C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\collect_node2.js:37
+[2026-12-31 16:02:05] flow:   if (!klineHost) throw new Error('kline host unavailable');
+[2026-12-31 16:02:05] flow:                         ^
+[2026-12-31 16:02:05] flow: System.Management.Automation.RemoteException
+[2026-12-31 16:02:05] flow: Error: kline host unavailable
+[2026-12-31 16:02:05] flow:     at C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\collect_node2.js:37:25
+[2026-12-31 16:02:05] flow: System.Management.Automation.RemoteException
+[2026-12-31 16:02:05] flow: Node.js v22.23.2
+[2026-12-31 16:02:05] flowCount=495
+[2026-12-31 16:02:05] strength: ok 20261231 boards 12 groups 2 hy 1 pool 76
+[2026-12-31 16:02:05] strength: -- 明细题材 --
+[2026-12-31 16:02:05] strength:   信创           score100 34涨停  9连板 12天7板  龙头 国芯科技 1板 tags=3
+[2026-12-31 16:02:05] strength:   人工智能         score 98 35涨停  8连板 12天7板  龙头 荣信文化 1板 tags=4
+[2026-12-31 16:02:05] strength:   DeepSeek概念   score 97 33涨停  8连板 12天7板  龙头 荣信文化 1板 tags=4
+[2026-12-31 16:02:05] strength:   华为概念         score 96 32涨停  8连板 12天7板  龙头 金溢科技 1板 tags=5
+[2026-12-31 16:02:05] strength:   数据安全         score 91 29涨停  8连板 12天7板  龙头 国芯科技 1板 tags=3
+[2026-12-31 16:02:05] strength:   AI应用         score 89 30涨停  7连板 12天7板  龙头 荣信文化 1板 tags=4
+[2026-12-31 16:02:05] strength:   AI智能体        score 87 28涨停  6连板 12天7板  龙头 荣信文化 1板 tags=4
+[2026-12-31 16:02:05] strength:   数字经济         score 87 25涨停  8连板 12天7板  龙头 征和工业 3板 tags=2
+[2026-12-31 16:02:05] strength:   机器人概念        score 82 25涨停  8连板 12天7板  龙头 征和工业 3板 tags=2
+[2026-12-31 16:02:05] strength:   网络安全         score 80 22涨停  8连板 12天7板  龙头 国芯科技 1板 tags=3
+[2026-12-31 16:02:05] strength: -- 合并后主线组 --
+[2026-12-31 16:02:05] strength:   信创           score100 46涨停 10连板 最高7板 龙头 征和工业 3板 子:人工智能,DeepSeek概念,华为概念,数据安全,AI应用,AI智能体,数字经济,网络安全,数据要素,云计算
+[2026-12-31 16:02:05] strength:   机器人概念        score 67 25涨停  8连板 最高7板 龙头 征和工业 3板 子:-
+[2026-12-31 16:02:05] strength: -- 行业 --
+[2026-12-31 16:02:05] strength:   其他         score100 76涨停 龙头 天普股份 3板
+[2026-12-31 16:02:05] strength: -- 高度 --
+[2026-12-31 16:02:05] strength:   7板 1家: 天融信(通用票·)
+[2026-12-31 16:02:05] strength:   3板 4家: 吉大正元(信创)、中新赛克(信创)、天普股份(-)、征和工业(多题材·)
+[2026-12-31 16:02:05] strength:   2板 14家: 勘设股份(-)、盛龙股份(-)、奇安信(信创)、宁波华翔(机器人概念)、可川科技(-)、证通电子(通用票·)
+[2026-12-31 16:02:05] kline: mode=refresh lmt=NaN total=495 todo=0
+[2026-12-31 16:02:05] kline: done boards=0 new=0 fail=0 size=0.00MB
+[2026-12-31 16:02:07] share: etf_share date=2026-12-31 host=https://push2.eastmoney.com etfs=1708 days=5
+[2026-12-31 16:02:07] share: 510300 share=682.41亿份 close=4.067 aum=2775亿
+[2026-12-31 16:02:07] shhist: Traceback (most recent call last):
+[2026-12-31 16:02:07] shhist:   File "C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\collect_etf_share_hist.py", line 152, in <module>
+[2026-12-31 16:02:07] shhist:     main()
+[2026-12-31 16:02:07] shhist:     ~~~~^^
+[2026-12-31 16:02:07] shhist:   File "C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\collect_etf_share_hist.py", line 95, in main
+[2026-12-31 16:02:08] shhist:     days = trading_days(START, END)
+[2026-12-31 16:02:08] shhist:   File "C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\collect_etf_share_hist.py", line 41, in trading_days
+[2026-12-31 16:02:08] shhist:     j = json.loads(get(u, {"User-Agent": "Mozilla/5.0"}, 20).decode("utf-8"))
+[2026-12-31 16:02:08] shhist:                    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-31 16:02:08] shhist:   File "C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\collect_etf_share_hist.py", line 34, in get
+[2026-12-31 16:02:08] shhist:     return urllib.request.urlopen(req, timeout=timeout).read()
+[2026-12-31 16:02:08] shhist:            ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-31 16:02:08] shhist:   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\urllib\request.py", line 189, in urlopen
+[2026-12-31 16:02:08] shhist:     return opener.open(url, data, timeout)
+[2026-12-31 16:02:08] shhist:            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+[2026-12-31 16:02:08] shhist:   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\urllib\request.py", line 495, in open
+[2026-12-31 16:02:08] shhist:     response = meth(req, response)
+[2026-12-31 16:02:08] shhist:   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\urllib\request.py", line 604, in http_response
+[2026-12-31 16:02:08] shhist:     response = self.parent.error(
+[2026-12-31 16:02:08] shhist:         'http', request, response, code, msg, hdrs)
+[2026-12-31 16:02:08] shhist:   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\urllib\request.py", line 533, in error
+[2026-12-31 16:02:08] shhist:     return self._call_chain(*args)
+[2026-12-31 16:02:08] shhist:            ~~~~~~~~~~~~~~~~^^^^^^^
+[2026-12-31 16:02:08] shhist:   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\urllib\request.py", line 466, in _call_chain
+[2026-12-31 16:02:08] shhist:     result = func(*args)
+[2026-12-31 16:02:08] shhist:   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\urllib\request.py", line 613, in http_error_default
+[2026-12-31 16:02:08] shhist:     raise HTTPError(req.full_url, code, msg, hdrs, fp)
+[2026-12-31 16:02:08] shhist: urllib.error.HTTPError: HTTP Error 501: Not Implemented
+[2026-12-31 16:02:09] share: etf_share date=2026-12-31 host=https://push2.eastmoney.com etfs=1708 days=5
+[2026-12-31 16:02:09] share: 510300 share=682.41亿份 close=4.067 aum=2775亿
+[2026-12-31 16:02:09] shhist: Traceback (most recent call last):
+[2026-12-31 16:02:09] shhist:   File "C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\collect_etf_share_hist.py", line 152, in <module>
+[2026-12-31 16:02:09] shhist:     main()
+[2026-12-31 16:02:09] shhist:     ~~~~^^
+[2026-12-31 16:02:09] shhist:   File "C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\collect_etf_share_hist.py", line 95, in main
+[2026-12-31 16:02:09] shhist:     days = trading_days(START, END)
+[2026-12-31 16:02:09] shhist:   File "C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\collect_etf_share_hist.py", line 41, in trading_days
+[2026-12-31 16:02:09] shhist:     j = json.loads(get(u, {"User-Agent": "Mozilla/5.0"}, 20).decode("utf-8"))
+[2026-12-31 16:02:09] shhist:                    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-31 16:02:09] shhist:   File "C:\Users\game-netease\AppData\Roaming\LobsterAI\openclaw\state\workspace-stockexpert\scripts\collect_etf_share_hist.py", line 34, in get
+[2026-12-31 16:02:09] shhist:     return urllib.request.urlopen(req, timeout=timeout).read()
+[2026-12-31 16:02:09] shhist:            ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-31 16:02:09] shhist:   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\urllib\request.py", line 189, in urlopen
+[2026-12-31 16:02:09] shhist:     return opener.open(url, data, timeout)
+[2026-12-31 16:02:09] shhist:            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+[2026-12-31 16:02:09] shhist:   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\urllib\request.py", line 495, in open
+[2026-12-31 16:02:09] shhist:     response = meth(req, response)
+[2026-12-31 16:02:09] shhist:   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\urllib\request.py", line 604, in http_response
+[2026-12-31 16:02:09] shhist:     response = self.parent.error(
+[2026-12-31 16:02:09] shhist:         'http', request, response, code, msg, hdrs)
+[2026-12-31 16:02:09] shhist:   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\urllib\request.py", line 533, in error
+[2026-12-31 16:02:09] shhist:     return self._call_chain(*args)
+[2026-12-31 16:02:09] shhist:            ~~~~~~~~~~~~~~~~^^^^^^^
+[2026-12-31 16:02:09] shhist:   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\urllib\request.py", line 466, in _call_chain
+[2026-12-31 16:02:09] shhist:     result = func(*args)
+[2026-12-31 16:02:09] shhist:   File "C:\Users\game-netease\AppData\Roaming\LarkShell\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\urllib\request.py", line 613, in http_error_default
+[2026-12-31 16:02:09] shhist:     raise HTTPError(req.full_url, code, msg, hdrs, fp)
+[2026-12-31 16:02:09] shhist: urllib.error.HTTPError: HTTP Error 501: Not Implemented
+[2026-12-31 16:02:29] subflow: price ok=0 miss=['159361', '513090', '510180', '513500', '510500', '512980', '159201', '159919', '513180', '515080', '159952', '588710', '512690', '512000', '563800', '563020', '563360', '159326', '159792', '513630', '512400', '515030', '588000', '159928', '515180', '512010', '159632', '159819', '159659', '515330', '588170', '510310', '159562', '159995', '512500', '510350', '159740', '512880', '513330', '588060', '159869', '159352', '513120', '159949', '513010', '512170', '159934', '159338', '515450', '512660', '159941', '518800', '513100', '159845', '512890', '159558', '159530', '512480', '515790', '159937', '510050', '510880', '518680', '159992', '513300', '588200', '510330', '513130', '512100', '512200', '159915', '512800', '512050', '159509', '560010', '512580', '512720', '159925', '562500', '159922', '510210', '159570', '563300', '518880', '159516', '159781', '518850', '510300', '513050', '588080', '515880', '159501', '512070']
+[2026-12-31 16:02:29] subflow: WARN no tabs (prices unavailable?), keep previous sub_flow.json
+[2026-12-31 16:02:29] themes3: date=2026-12-31 涨停=76 连板=19 最高=7 主线=8 雷达=0 退潮=0
+[2026-12-31 16:02:29] themes3:   1. 安全/信创         60.0 发酵中  涨停20 板7  --  vrNone pos- 无指数
+[2026-12-31 16:02:29] themes3:   2. 人形机器人         53.6 发酵中  涨停14 板3  --  vrNone pos- 无指数
+[2026-12-31 16:02:29] themes3:   3. 算力/AIDC       43.4 发酵中  涨停11 板3  --  vrNone pos- 无指数
+[2026-12-31 16:02:29] themes3:   4. AI应用          43.1 发酵中  涨停16 板3  --  vrNone pos- 无指数
+[2026-12-31 16:02:29] themes3:   5. 量子科技          41.5 发酵中  涨停 7 板7  --  vrNone pos- 无指数
+[2026-12-31 16:02:29] themes3:   6. 有色金属          23.4 发酵中  涨停 7 板2  --  vrNone pos- 无指数
+[2026-12-31 16:02:29] themes3:   7. 国企改革          17.6 发酵中  涨停 2 板2  --  vrNone pos- 无指数
+[2026-12-31 16:02:29] themes3:   8. 低空经济          13.8 发酵中  涨停 3 板2  --  vrNone pos- 无指数
+[2026-12-31 16:02:29] ladder: 窗口 2026-12-01~2026-12-31（23 个交易日） 最高 3 板 龙头 中新赛克 链条 162 条
+[2026-12-31 16:02:29] ladder:   12.24 周四 涨停62 连板 8 高3 | 3板:广东鸿图 2板:嘉美包装,恒宝股份,东方海洋,爱丽家居,东信和平,合富中国,德豪润达 1板:天融信,大庆华科,三峡新材,中化装备
+[2026-12-31 16:02:29] ladder:   12.25 周五 涨停24 连板 7 高4 | 4板:广东鸿图 3板:恒宝股份,爱丽家居 2板:大庆华科,天融信,中化装备,三峡新材 1板:安妮股份,华宏科技,浙江东方,榕基软件,梅雁吉祥
+[2026-12-31 16:02:29] ladder:   12.28 周一 涨停44 连板 6 高3 | 3板:天融信 2板:浙江东方,华宏科技,梅雁吉祥,榕基软件,安妮股份 1板:通鼎互联,兰石重装,秦川机床,日发精机,欣贺股份,天地源
+[2026-12-31 16:02:29] ladder:   12.29 周二 涨停60 连板 7 高4 | 4板:天融信 2板:欣贺股份,通鼎互联,日发精机,兰石重装,秦川机床,天地源 1板:启明星辰,惠城环保,中新赛克,吉大正元,金融街,古汉医药,天普股份
+[2026-12-31 16:02:29] ladder:   12.30 周三 涨停41 连板 8 高3 | 3板:天地源 2板:中新赛克,古汉医药,惠城环保,启明星辰,吉大正元,金融街,天普股份 1板:电科数字,盛龙股份,中铝国际,勘设股份
+[2026-12-31 16:02:29] ladder:   12.31 周四 涨停76 连板 7 高3 | 3板:中新赛克,吉大正元,天普股份 2板:电科数字,中铝国际,盛龙股份,勘设股份
+[2026-12-31 16:02:30] subflow: price ok=0 miss=['159937', '512890', '513120', '159941', '159928', '512400', '159781', '510050', '159326', '588060', '513050', '588170', '588710', '512690', '512480', '513500', '518680', '588200', '159501', '159530', '563360', '510880', '510500', '512720', '515450', '159509', '159925', '159361', '159352', '510330', '515330', '159949', '515790', '512500', '513090', '512880', '512050', '513630', '512000', '159632', '159338', '159992', '159934', '513330', '510300', '512170', '518850', '588000', '159995', '515880', '588080', '512660', '563800', '159819', '512200', '159659', '518880', '512580', '512070', '159558', '562500', '159922', '513010', '510180', '513100', '563300', '512010', '513300', '512800', '159952', '512100', '515080', '513130', '518800', '510350', '159570', '159915', '159516', '510310', '159869', '515030', '159919', '159201', '159792', '512980', '159562', '563020', '510210', '159845', '560010', '159740', '513180', '515180']
+[2026-12-31 16:02:30] subflow: WARN no tabs (prices unavailable?), keep previous sub_flow.json
+[2026-12-31 16:02:30] themes3: date=2026-12-31 涨停=76 连板=19 最高=7 主线=8 雷达=0 退潮=0
+[2026-12-31 16:02:30] themes3:   1. 安全/信创         60.0 发酵中  涨停20 板7  --  vrNone pos- 无指数
+[2026-12-31 16:02:30] themes3:   2. 人形机器人         53.6 发酵中  涨停14 板3  --  vrNone pos- 无指数
+[2026-12-31 16:02:30] themes3:   3. 算力/AIDC       43.4 发酵中  涨停11 板3  --  vrNone pos- 无指数
+[2026-12-31 16:02:30] themes3:   4. AI应用          43.1 发酵中  涨停16 板3  --  vrNone pos- 无指数
+[2026-12-31 16:02:30] themes3:   5. 量子科技          41.5 发酵中  涨停 7 板7  --  vrNone pos- 无指数
+[2026-12-31 16:02:30] themes3:   6. 有色金属          23.4 发酵中  涨停 7 板2  --  vrNone pos- 无指数
+[2026-12-31 16:02:30] themes3:   7. 国企改革          17.6 发酵中  涨停 2 板2  --  vrNone pos- 无指数
+[2026-12-31 16:02:30] themes3:   8. 低空经济          13.8 发酵中  涨停 3 板2  --  vrNone pos- 无指数
+[2026-12-31 16:02:30] ladder: 窗口 2026-12-01~2026-12-31（23 个交易日） 最高 3 板 龙头 中新赛克 链条 162 条
+[2026-12-31 16:02:30] ladder:   12.24 周四 涨停62 连板 8 高3 | 3板:广东鸿图 2板:嘉美包装,恒宝股份,东方海洋,爱丽家居,东信和平,合富中国,德豪润达 1板:天融信,大庆华科,三峡新材,中化装备
+[2026-12-31 16:02:30] ladder:   12.25 周五 涨停24 连板 7 高4 | 4板:广东鸿图 3板:恒宝股份,爱丽家居 2板:大庆华科,天融信,中化装备,三峡新材 1板:安妮股份,华宏科技,浙江东方,榕基软件,梅雁吉祥
+[2026-12-31 16:02:30] ladder:   12.28 周一 涨停44 连板 6 高3 | 3板:天融信 2板:浙江东方,华宏科技,梅雁吉祥,榕基软件,安妮股份 1板:通鼎互联,兰石重装,秦川机床,日发精机,欣贺股份,天地源
+[2026-12-31 16:02:30] ladder:   12.29 周二 涨停60 连板 7 高4 | 4板:天融信 2板:欣贺股份,通鼎互联,日发精机,兰石重装,秦川机床,天地源 1板:启明星辰,惠城环保,中新赛克,吉大正元,金融街,古汉医药,天普股份
+[2026-12-31 16:02:30] ladder:   12.30 周三 涨停41 连板 8 高3 | 3板:天地源 2板:中新赛克,古汉医药,惠城环保,启明星辰,吉大正元,金融街,天普股份 1板:电科数字,盛龙股份,中铝国际,勘设股份
+[2026-12-31 16:02:30] ladder:   12.31 周四 涨停76 连板 7 高3 | 3板:中新赛克,吉大正元,天普股份 2板:电科数字,中铝国际,盛龙股份,勘设股份
+[2026-12-31 16:02:33] fish: OK ponds=20 date=2026-12-31 up=43 down=5
+[2026-12-31 16:02:33] fish:  1 电子信息          +4.12%   1490.1亿 score=99 streak=1 | 网宿科技 +19.99% / 同有科技 +19.98% / 绿盟科技 +13.90%
+[2026-12-31 16:02:33] fish:  2 有色            +2.83%    531.9亿 score=94 streak=3 | 西部矿业 +9.99% / 江西铜业 +9.56% / 紫金矿业 +8.90%
+[2026-12-31 16:02:33] fish:  3 汽车            +2.87%    315.0亿 score=94 streak=1 | 宁波华翔 +10.01% / 模塑科技 +10.00% / 峰璟股份 +8.70%
+[2026-12-31 16:02:33] fish:  4 电子器件          +2.04%    737.3亿 score=89 streak=1 | 长盈精密 +17.11% / 国民技术 +15.78% / 深华发Ａ +9.22%
+[2026-12-31 16:02:33] fish:  5 机械设备          +1.61%    574.9亿 score=83 streak=1 | 河钢资源 +8.72% / 双环传动 +6.96% / 三花智控 +5.43%
+[2026-12-31 16:02:33] fish:  6 仪器仪表          +2.81%    134.7亿 score=89 streak=1 | 东华测试 +14.76% / 证通电子 +10.06% / 奥普光电 +10.00%
+[2026-12-31 16:02:33] fish:  7 新能源设备         +2.18%    146.4亿 score=86 streak=1 | 天融信 +9.97% / 上海电气 +5.26% / 麦克奥迪 +5.11%
+[2026-12-31 16:02:33] fish:  8 其他            +2.00%    158.2亿 score=85 streak=1 | 高伟达 +7.73% / 四方精创 +7.46% / 创业慧康 +7.35%
+[2026-12-31 16:02:33] fish:  9 化工            +1.59%    265.4亿 score=81 streak=1 | 北方铜业 +9.96% / 乐凯胶片 +9.94% / 保利联合 +6.25%
+[2026-12-31 16:02:33] fish: 10 电器            +2.46%    125.1亿 score=85 streak=1 | 宁波东力 +10.01% / 科远智慧 +9.98% / 积成电子 +5.55%
+[2026-12-31 16:02:33] fish: 11 商业百货          +2.07%    122.7亿 score=81 streak=1 | 藏格矿业 +10.00% / 宁波中百 +9.97% / 芒果超媒 +6.17%
+[2026-12-31 16:02:33] fish: 12 传媒            +2.17%     66.4亿 score=79 streak=1 | 奥飞娱乐 +10.00% / 天威视讯 +5.58% / 华数传媒 +4.25%
+[2026-12-31 16:02:33] fish: 13 建筑建材          +1.45%    125.1亿 score=74 streak=2 | 延华智能 +10.05% / 先锋新材 +9.89% / 中国海诚 +7.19%
+[2026-12-31 16:02:33] fish: 14 医药            +0.86%    180.9亿 score=68 streak=2 | 智飞生物 +6.54% / 北陆药业 +5.63% / 东宝生物 +5.39%
+[2026-12-31 16:02:33] fish: 15 航空军工          +2.79%     48.9亿 score=80 streak=1 | 航天动力 +6.11% / 航天科技 +5.08% / 中国卫星 +4.01%
+[2026-12-31 16:02:33] fish: 16 煤炭            +1.02%    125.5亿 score=68 streak=2 | 神州数码 +5.17% / 兰花科创 +3.44% / 晋控煤业 +2.26%
+[2026-12-31 16:02:33] fish: 17 大金融           -0.17%    437.5亿 score=52 streak=2 | 锦龙股份 +1.81% / 华泰证券 +1.56% / 国金证券 +1.27%
+[2026-12-31 16:02:33] fish: 18 医疗器械          +2.15%     52.8亿 score=76 streak=1 | 迪安诊断 +5.54% / 博济医药 +5.30% / 戴维医疗 +4.17%
+[2026-12-31 16:02:33] fish: 19 交运            +0.80%    147.3亿 score=65 streak=2 | 申通地铁 +3.48% / 怡 亚 通 +3.44% / 白云机场 +3.21%
+[2026-12-31 16:02:33] fish: 20 电力            +0.86%    129.9亿 score=65 streak=2 | 国网信通 +9.97% / 福能股份 +4.10% / 电投产融 +3.65%
+[2026-12-31 16:02:33] bottom: bottom: 无板块日K数据，跳过底部启动信号（降级，沿用上次 bottom_watch.json）
+[2026-12-31 16:02:33] export: date= 2026-12-31 market points= 30 mainline= 2 region= 0 etf= 13
+[2026-12-31 16:02:33] export: bytes= 81635
+[2026-12-31 16:02:33] fish: OK ponds=20 date=2026-12-31 up=43 down=5
+[2026-12-31 16:02:33] fish:  1 电子信息          +4.12%   1490.1亿 score=99 streak=1 | 网宿科技 +19.99% / 同有科技 +19.98% / 绿盟科技 +13.90%
+[2026-12-31 16:02:33] fish:  2 有色            +2.83%    531.9亿 score=94 streak=3 | 西部矿业 +9.99% / 江西铜业 +9.56% / 紫金矿业 +8.90%
+[2026-12-31 16:02:33] fish:  3 汽车            +2.87%    315.0亿 score=94 streak=1 | 宁波华翔 +10.01% / 模塑科技 +10.00% / 峰璟股份 +8.70%
+[2026-12-31 16:02:33] fish:  4 电子器件          +2.04%    737.3亿 score=89 streak=1 | 长盈精密 +17.11% / 国民技术 +15.78% / 深华发Ａ +9.22%
+[2026-12-31 16:02:33] fish:  5 机械设备          +1.61%    574.9亿 score=83 streak=1 | 河钢资源 +8.72% / 双环传动 +6.96% / 三花智控 +5.43%
+[2026-12-31 16:02:33] fish:  6 仪器仪表          +2.81%    134.7亿 score=89 streak=1 | 东华测试 +14.76% / 证通电子 +10.06% / 奥普光电 +10.00%
+[2026-12-31 16:02:33] fish:  7 新能源设备         +2.18%    146.4亿 score=86 streak=1 | 天融信 +9.97% / 上海电气 +5.26% / 麦克奥迪 +5.11%
+[2026-12-31 16:02:33] fish:  8 其他            +2.00%    158.2亿 score=85 streak=1 | 高伟达 +7.73% / 四方精创 +7.46% / 创业慧康 +7.35%
+[2026-12-31 16:02:33] fish:  9 化工            +1.59%    265.4亿 score=81 streak=1 | 北方铜业 +9.96% / 乐凯胶片 +9.94% / 保利联合 +6.25%
+[2026-12-31 16:02:33] fish: 10 电器            +2.46%    125.1亿 score=85 streak=1 | 宁波东力 +10.01% / 科远智慧 +9.98% / 积成电子 +5.55%
+[2026-12-31 16:02:33] fish: 11 商业百货          +2.07%    122.7亿 score=81 streak=1 | 藏格矿业 +10.00% / 宁波中百 +9.97% / 芒果超媒 +6.17%
+[2026-12-31 16:02:33] fish: 12 传媒            +2.17%     66.4亿 score=79 streak=1 | 奥飞娱乐 +10.00% / 天威视讯 +5.58% / 华数传媒 +4.25%
+[2026-12-31 16:02:33] fish: 13 建筑建材          +1.45%    125.1亿 score=74 streak=2 | 延华智能 +10.05% / 先锋新材 +9.89% / 中国海诚 +7.19%
+[2026-12-31 16:02:33] fish: 14 医药            +0.86%    180.9亿 score=68 streak=2 | 智飞生物 +6.54% / 北陆药业 +5.63% / 东宝生物 +5.39%
+[2026-12-31 16:02:33] fish: 15 航空军工          +2.79%     48.9亿 score=80 streak=1 | 航天动力 +6.11% / 航天科技 +5.08% / 中国卫星 +4.01%
+[2026-12-31 16:02:33] fish: 16 煤炭            +1.02%    125.5亿 score=68 streak=2 | 神州数码 +5.17% / 兰花科创 +3.44% / 晋控煤业 +2.26%
+[2026-12-31 16:02:33] fish: 17 大金融           -0.17%    437.5亿 score=52 streak=2 | 锦龙股份 +1.81% / 华泰证券 +1.56% / 国金证券 +1.27%
+[2026-12-31 16:02:33] fish: 18 医疗器械          +2.15%     52.8亿 score=76 streak=1 | 迪安诊断 +5.54% / 博济医药 +5.30% / 戴维医疗 +4.17%
+[2026-12-31 16:02:33] fish: 19 交运            +0.80%    147.3亿 score=65 streak=2 | 申通地铁 +3.48% / 怡 亚 通 +3.44% / 白云机场 +3.21%
+[2026-12-31 16:02:33] fish: 20 电力            +0.86%    129.9亿 score=65 streak=2 | 国网信通 +9.97% / 福能股份 +4.10% / 电投产融 +3.65%
+[2026-12-31 16:02:33] bottom: bottom: 无板块日K数据，跳过底部启动信号（降级，沿用上次 bottom_watch.json）
+[2026-12-31 16:02:33] export: date= 2026-12-31 market points= 30 mainline= 2 region= 0 etf= 13
+[2026-12-31 16:02:33] export: bytes= 81641
+[2026-12-31 16:02:36] gene: [gene] 候选 97 只，开始取日线 2026-12-31
+[2026-12-31 16:02:36] gene: [gene] 计算完成 97/97
+[2026-12-31 16:02:36] gene: [gene] 温度 冷（昨晋级 0.0%，降级线 12）
+[2026-12-31 16:02:36] gene: [gene] 保留 34 / 观望 0 / 降级 47 / 剔除 16 · A16 B30 C51 · 今日涨停 35 · 龙头 0 · 薄封单 0
+[2026-12-31 16:02:36] gene: [gene] 写出 C:\Users\game-netease\lobsterai\project\fundflow\gene.json (55.3KB)
+[2026-12-31 16:02:36] gene: [gene] 候选 97 只，开始取日线 2026-12-31
+[2026-12-31 16:02:36] gene: [gene] 计算完成 97/97
+[2026-12-31 16:02:36] gene: [gene] 温度 冷（昨晋级 0.0%，降级线 12）
+[2026-12-31 16:02:36] gene: [gene] 保留 34 / 观望 0 / 降级 47 / 剔除 16 · A16 B30 C51 · 今日涨停 35 · 龙头 0 · 薄封单 0
+[2026-12-31 16:02:36] gene: [gene] 写出 C:\Users\game-netease\lobsterai\project\fundflow\gene.json (55.3KB)
+[2026-12-31 16:02:57] pick: [pick] 窗口 20261118~20261229（30 日），流通股本覆盖 491 只
+[2026-12-31 16:02:57] pick: [pick] 训练 20261118~20261214（19 日）／样本外 20261215~20261228（10 日）
+[2026-12-31 16:02:57] pick: 
+[2026-12-31 16:02:57] pick: === 训练集：情绪闸门定在哪 ===
+[2026-12-31 16:02:57] pick:   情绪线18%  出手 12 天  n=33  均  1.34% 胜率 48.5% 最差  -8.64%
+[2026-12-31 16:02:57] pick:   情绪线28%  出手 3 天  n=8   均  3.62% 胜率 75.0% 最差  -8.23%
+[2026-12-31 16:02:57] pick:   → 选中情绪线 28%（其余为空仓日）
+[2026-12-31 16:02:57] pick: 
+[2026-12-31 16:02:57] pick: --- 训练集 ---
+[2026-12-31 16:02:57] pick:   出手 3/19 天
+[2026-12-31 16:02:57] pick:   竞价买→当日收盘卖            n=8   均  3.62% 中位  6.60% 胜率 75.0% 最差  -8.23%
+[2026-12-31 16:02:57] pick:   挂+5%止盈否则收盘           n=8   均  2.10% 中位  5.00% 胜率 75.0% 最差  -8.23%
+[2026-12-31 16:02:57] pick:   竞价买→次日开盘卖            n=8   均  4.38% 中位  6.58% 胜率 87.5% 最差  -9.23%
+[2026-12-31 16:02:57] pick:   基准·全池同口径      n=1545 均  1.20% 胜率 59.0% 最差 -15.37%
+[2026-12-31 16:02:57] pick: 
+[2026-12-31 16:02:57] pick: --- 样本外（阈值未动） ---
+[2026-12-31 16:02:57] pick:   出手 0/10 天
+[2026-12-31 16:02:57] pick:   基准·全池同口径      n=367  均 -0.79% 胜率 43.9% 最差 -19.21%
+[2026-12-31 16:02:57] pick: 
+[2026-12-31 16:02:57] pick: [警示] 热市独立样本：训练 3 天、样本外 0 天。天数太少，边际未获证明。
+[2026-12-31 16:02:57] pick: 
+[2026-12-31 16:02:57] pick: [pick] 2026-12-29 温度冷（昨晋级 15.9%）→ 空仓：冷市（昨日 44 只涨停只晋级 7 只，15.9%），不做接力
+[2026-12-31 16:02:57] pick: [pick] 写出 pick.json (23.5KB)

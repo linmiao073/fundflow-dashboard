@@ -383,5 +383,16 @@
   "lianban": 13,
   "phase": "冰点",
   "score": 38
+ },
+ {
+  "date": "20261231",
+  "ztCount": 76,
+  "dtCount": 16,
+  "zbCount": null,
+  "zbr": null,
+  "maxLbc": 7,
+  "lianban": 19,
+  "phase": "主升",
+  "score": 77
  }
 ]
