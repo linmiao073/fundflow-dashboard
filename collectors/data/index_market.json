@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-31",
-  "dateRaw": "20261231",
-  "src": "eastmoney-delay",
-  "srcLabel": "东财延时行情兜底（宽基涨跌）",
+  "date": "2027-01-01",
+  "dateRaw": "20270101",
+  "src": "tencent-quote",
+  "srcLabel": "腾讯行情兜底（宽基涨跌）",
   "indices": [
     {
       "code": "000016.SH",

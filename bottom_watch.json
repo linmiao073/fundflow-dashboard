@@ -1,13 +1,13 @@
 {
  "date": "2026-12-31",
- "generated": "2027-01-01 02:09",
+ "generated": "2027-01-02 00:53",
  "fresh": {
   "dataDate": "2026-12-31",
   "tradeDate": "2026-12-31",
   "lagDays": 0,
   "lagBoards": 88,
   "universe": 167,
-  "klineUpdated": "2026-12-31"
+  "klineUpdated": "2027-01-01"
  },
  "params": {
   "min_bars": 250,

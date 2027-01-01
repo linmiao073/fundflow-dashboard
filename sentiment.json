@@ -1,9 +1,9 @@
 {
  "date": "20261231",
- "generatedAt": "2026-12-31T17:55:20.915Z",
+ "generatedAt": "2027-01-01T16:38:15.903Z",
  "source": "ths-pool + em-dtpool(fallback)",
  "ztCount": 76,
- "dtCount": 16,
+ "dtCount": 0,
  "zbCount": 36,
  "zbr": 32,
  "maxLbc": 7,
@@ -70,9 +70,9 @@
   "down": 711,
   "flat": null
  },
- "phase": "主升",
- "phaseReason": "涨停 76 家、连板 19 只、最高 7 板；跌停 16 家；全市场 4759 涨 / 711 跌。炸板数据备用源缺失，封板质量按中性计。",
- "score": 77,
+ "phase": "亢奋",
+ "phaseReason": "涨停 76 家、连板 19 只、最高 7 板；跌停 0 家；全市场 4759 涨 / 711 跌。炸板数据备用源缺失，封板质量按中性计。",
+ "score": 88,
  "prevZT": 41,
  "dZT": 35,
  "ztPct": 85.4
